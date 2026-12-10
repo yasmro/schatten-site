@@ -1,6 +1,8 @@
 ---
 // Do / Don't panel of the guides. Fill the `dont` and `do` slots with real
-// components.
+// components. The stages are inert: the examples are pictures rendered without
+// JavaScript, so their controls must not take focus, and their headings must
+// not join the page outline. The guide rules above the panel carry the point.
 import { Icon, Text } from '@yasmro/schatten'
 import { Check, X } from 'lucide-react'
 import { type Locale, ui } from '../i18n/ui'
@@ -18,14 +20,14 @@ const t = ui[Astro.props.locale].detail
       <Icon icon={X} size="sm" color="error" />
       <Text as="span" variant="label" size="sm" color="error">{t.dontLabel}</Text>
     </figcaption>
-    <div class="guide__stage"><slot name="dont" /></div>
+    <div class="guide__stage" inert aria-hidden="true"><slot name="dont" /></div>
   </figure>
   <figure class="guide__side">
     <figcaption class="guide__label">
       <Icon icon={Check} size="sm" color="success" />
       <Text as="span" variant="label" size="sm" color="success">{t.doLabel}</Text>
     </figcaption>
-    <div class="guide__stage"><slot name="do" /></div>
+    <div class="guide__stage" inert aria-hidden="true"><slot name="do" /></div>
   </figure>
 </div>
 

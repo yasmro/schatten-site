@@ -69,6 +69,7 @@ perspectives: design strategist (does the site convey Schatten's value) and bran
 perspective is left out.
 `pnpm review:shots` builds the site and captures the changed pages in en / ja × light / dark,
 with the deployed site as `before`, into the gitignored `.review-shots/`.
+A page whose parts diagram has a marker selector matching nothing is listed under `failed`.
 
 ## Related
 

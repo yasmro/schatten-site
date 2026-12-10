@@ -179,7 +179,9 @@ const categories = groupByCategory(components)
     gap: var(--spacing-2);
     padding: var(--spacing-4);
     overflow: hidden;
-    background: var(--color-surface-hover);
+    /* The page colour, not --color-surface-hover: Avatar, Skeleton and other
+     * muted parts paint that token and would disappear into the band. */
+    background: var(--color-background);
     border-bottom: 1px solid var(--color-border);
     pointer-events: none;
   }

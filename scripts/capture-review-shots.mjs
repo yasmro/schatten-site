@@ -210,6 +210,11 @@ async function shoot(browser, url, file, mode) {
     deviceScaleFactor: 1,
   })
   const page = await context.newPage()
+  // The parts diagram reports a marker whose selector matches nothing.
+  const anatomyErrors = []
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && msg.text().startsWith('[anatomy]')) anatomyErrors.push(msg.text())
+  })
   try {
     // `load`, not `networkidle`: the deployed site's font requests can keep the
     // network busy past any sane timeout. Fonts are awaited explicitly below.
@@ -217,6 +222,7 @@ async function shoot(browser, url, file, mode) {
     if (!res?.ok()) return { ok: false, reason: `HTTP ${res?.status()}` }
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: file, fullPage: true, animations: 'disabled' })
+    if (anatomyErrors.length) return { ok: false, reason: anatomyErrors.join('; ') }
     return { ok: true }
   } catch (e) {
     return { ok: false, reason: String(e.message ?? e).split('\n')[0] }
