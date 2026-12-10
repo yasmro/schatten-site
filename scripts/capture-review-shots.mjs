@@ -15,7 +15,15 @@
 // A diff with no visual files exits 0 without building.
 
 import { execFileSync } from 'node:child_process'
-import { createReadStream, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import {
+  createReadStream,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join } from 'node:path'
 
@@ -51,6 +59,8 @@ const PAGE_RULES = [
   [/^src\/components\/foundations\/ZIndex\./, ['/foundations/z-index/']],
   [/^src\/components\/foundations\//, ['/foundations/color/', '/foundations/spacing/']],
   [/^src\/i18n\/foundations\.ts$/, ['/foundations/', '/foundations/color/']],
+  // guides.ts is resolved per component from the diff (guidePages); this is
+  // the fallback for edits outside any component's entry (types, order).
   [
     /^src\/i18n\/guides\.ts$|^src\/components\/(?:ComponentDemo|GuideExample|DoDont|CodeBlock)\./,
     ['/components/button/'],
@@ -69,12 +79,62 @@ export const SHOT_MATRIX = [
   { mode: 'dark', locale: 'ja' },
 ]
 
+export const GUIDES_FILE = 'src/i18n/guides.ts'
+
+// A component's entry in guides.ts: a two-space-indented key whose name is
+// the page slug (`  dropdownmenu: {` → /components/dropdownmenu/).
+const GUIDE_KEY_RE = /^ {2}'?([a-z0-9-]+)'?: \{/
+
+/**
+ * The component pages whose guide entries contain the changed lines.
+ *
+ * @param {string} text guides.ts at HEAD
+ * @param {number[]} lines 1-based line numbers changed at HEAD
+ * @returns {string[]} pages; empty when no line falls inside an entry
+ */
+export function guidePages(text, lines) {
+  const source = text.split('\n')
+  const pages = new Set()
+  for (const line of lines) {
+    for (let i = Math.min(line, source.length) - 1; i >= 0; i--) {
+      const key = GUIDE_KEY_RE.exec(source[i])
+      if (key) {
+        pages.add(`/components/${key[1]}/`)
+        break
+      }
+      // Reached the top level (`}` closing the previous export, a new export):
+      // the line is not inside a component entry.
+      if (/^\S/.test(source[i]) && i !== line - 1) break
+    }
+  }
+  return [...pages]
+}
+
+/**
+ * Line numbers at HEAD that a `git diff -U0` touches. A pure deletion counts as
+ * the line it was removed after, so the entry it sat in is still found.
+ *
+ * @param {string} diff output of `git diff -U0`
+ * @returns {number[]}
+ */
+export function changedLines(diff) {
+  const lines = []
+  for (const [, start, count] of diff.matchAll(/^@@ [^+]*\+(\d+)(?:,(\d+))? @@/gm)) {
+    const n = count === undefined ? 1 : Number(count)
+    const first = Number(start)
+    if (n === 0) lines.push(Math.max(first, 1))
+    for (let i = 0; i < n; i++) lines.push(first + i)
+  }
+  return lines
+}
+
 /**
  * @param {string[]} files repo-relative paths
- * @param {{ limit?: number }} [options]
+ * @param {{ limit?: number, pagesFor?: (file: string) => string[] | null }} [options]
+ *   `pagesFor` overrides the rule for a file when it returns a non-empty list
  * @returns {{ visualFiles: string[], pages: string[], omitted: string[] }}
  */
-export function selectPages(files, { limit = 4 } = {}) {
+export function selectPages(files, { limit = 4, pagesFor = () => null } = {}) {
   const visualFiles = []
   const pages = new Set()
   for (const file of files) {
@@ -86,7 +146,8 @@ export function selectPages(files, { limit = 4 } = {}) {
     const rule = PAGE_RULES.find(([re]) => re.test(file))
     if (!rule) continue
     visualFiles.push(file)
-    for (const p of rule[1]) pages.add(p)
+    const specific = pagesFor(file)
+    for (const p of specific?.length ? specific : rule[1]) pages.add(p)
   }
   const all = [...pages]
   return { visualFiles, pages: all.slice(0, limit), omitted: all.slice(limit) }
@@ -174,7 +235,15 @@ async function main() {
     .filter((file) => !DEPENDENCY_FILES.includes(file) || bumpsLibrary(args.base, file))
   const selection = args.pages
     ? { visualFiles: changed, pages: args.pages, omitted: [] }
-    : selectPages(changed)
+    : selectPages(changed, {
+        pagesFor: (file) => {
+          if (file !== GUIDES_FILE) return null
+          const diff = execFileSync('git', ['diff', '-U0', `${args.base}...HEAD`, '--', file], {
+            encoding: 'utf8',
+          })
+          return guidePages(readFileSync(file, 'utf8'), changedLines(diff))
+        },
+      })
 
   rmSync(OUT_DIR, { recursive: true, force: true })
   mkdirSync(OUT_DIR, { recursive: true })

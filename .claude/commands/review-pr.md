@@ -161,6 +161,7 @@ PR をセルフレビューする。前半のチェックリストは **観察�
    を実行する。スクリプト ([scripts/capture-review-shots.mjs](../../scripts/capture-review-shots.mjs))
    は、サイトをビルドして空きポートで配信し、変更に対応するページを `.review-shots/` に
    書き出す。1 ページにつき、英語・日本語 × ライト・ダークの 4 枚で、最大 4 ページ。
+   ガイド `src/i18n/guides.ts` の変更は、差分の行を含むコンポーネントのページを撮る。
    公開中のサイト (`main` の今の姿) も同じ条件で `before.*` として撮る。見たいページを
    指定するときは `--pages /brand/,/foundations/color/` を付ける。
    `manifest.json` の `visualFiles` が空なら②は対象外なので、ここで終える。
