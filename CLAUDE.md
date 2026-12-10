@@ -13,7 +13,7 @@ In order of preference:
    `Card*` / `Callout` / `Separator` / `Icon` / … imported from `@yasmro/schatten` and
    used directly in `.astro` templates. Astro renders them to HTML at build time; add
    a `client:` directive **only** where the component must be interactive in the
-   browser (today: `LiveDemo`, `ComponentDemo`, `MotionDemo`, `CopyToast`). Typography goes through `<Text as=… variant=… size=…>`
+   browser (today: `LiveDemo`, `ComponentDemo`, `ComponentVariants`, `DetailTabs`, `MotionDemo`, `CopyToast`). Typography goes through `<Text as=… variant=… size=…>`
    rather than a styled `<h2>` / `<p>`.
 2. **Raw `.st-*` markup only where the markup itself is the subject** — the
    "Vanilla HTML" pane of the landing's proof block. Nowhere else.
@@ -42,13 +42,13 @@ Two mechanics that follow from "React components inside Astro":
 |---|---|---|
 | `/foundations/` | index of the foundation pages | `src/i18n/foundations.ts` |
 | `/foundations/[slug]/` | color, typography, spacing, radius, elevation, motion, z-index | `foundations.ts` + the package (`src/lib/library.mjs`); content in `src/components/foundations/` |
-| `/components/` | index by category | installed package + `src/i18n/guides.ts` |
-| `/components/[slug]/` | side menu, demo, usage, guide, Storybook icon link | `guides.ts`, `ComponentDemo.tsx`, `GuideExample.tsx` |
+| `/components/` | index by category, each card with a static thumbnail | installed package + `src/i18n/guides.ts`, `ComponentPreview.tsx` |
+| `/components/[slug]/` | side menu, breadcrumb, Storybook icon link; tabs: overview (demo, variants, usage, props), guidelines (parts diagram, then guides), accessibility | `guides.ts`, `anatomy.ts`, `a11y.ts`, `ComponentAnatomy.tsx`, `ComponentDemo.tsx`, `ComponentVariants.tsx`, `GuideExample.tsx`, props from the package's `.d.ts` (`src/lib/props.ts`) |
 | `/brand/` | brand concept | `src/i18n/ui.ts` |
 
 Storybook is for verifying and testing behaviour, so the site links to it but does not
-send readers there for usage. A component the package ships without an entry in `guides.ts`
-and `ComponentDemo.tsx` fails the build, and so does a semantic colour or colour scale missing
+send readers there for usage. A component the package ships without an entry in `guides.ts`,
+`anatomy.ts` (and its diagram in `ComponentAnatomy.tsx`), `a11y.ts`, `ComponentDemo.tsx` and `ComponentPreview.tsx` fails the build, and so does a semantic colour or colour scale missing
 from `foundations.ts`; a library bump that adds one needs the entry.
 
 ## Gates

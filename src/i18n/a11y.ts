@@ -1,0 +1,1127 @@
+// Per-component accessibility copy for the Accessibility tab of /components/[slug]:
+// what Schatten already does, what the consumer still has to do, the keyboard
+// interaction, and the related WCAG 2.2 success criteria. en + ja side by side.
+// Strings carry inline <code> and are injected with `set:html` — authored
+// constants, never user input.
+//
+// Scope: every claim rests on the installed package — its TSDoc, its compiled
+// output, or the documented keyboard behaviour of the Radix primitive a
+// component is built on. Contrast ratios and target sizes are not claimed.
+import type { Localized } from './guides'
+
+/** WCAG 2.2 success criteria referenced below, by number. */
+export const wcagCriteria = {
+  '1.1.1': { en: 'Non-text Content', ja: '非テキストコンテンツ' },
+  '1.3.1': { en: 'Info and Relationships', ja: '情報及び関係性' },
+  '1.3.5': { en: 'Identify Input Purpose', ja: '入力目的の特定' },
+  '1.4.1': { en: 'Use of Color', ja: '色の使用' },
+  '1.4.13': {
+    en: 'Content on Hover or Focus',
+    ja: 'ホバー又はフォーカスで表示されるコンテンツ',
+  },
+  '2.1.1': { en: 'Keyboard', ja: 'キーボード' },
+  '2.1.2': { en: 'No Keyboard Trap', ja: 'キーボードトラップなし' },
+  '2.2.1': { en: 'Timing Adjustable', ja: 'タイミング調整可能' },
+  '2.4.3': { en: 'Focus Order', ja: 'フォーカス順序' },
+  '2.4.6': { en: 'Headings and Labels', ja: '見出し及びラベル' },
+  '2.4.7': { en: 'Focus Visible', ja: 'フォーカスの可視化' },
+  '3.3.1': { en: 'Error Identification', ja: 'エラーの特定' },
+  '3.3.2': { en: 'Labels or Instructions', ja: 'ラベル又は説明' },
+  '3.3.3': { en: 'Error Suggestion', ja: 'エラー修正の提案' },
+  '4.1.2': {
+    en: 'Name, Role, Value',
+    ja: '名前 (name) ・役割 (role) 及び値 (value)',
+  },
+  '4.1.3': { en: 'Status Messages', ja: 'ステータスメッセージ' },
+} as const satisfies Record<string, Localized>
+
+export type WcagId = keyof typeof wcagCriteria
+
+export interface ComponentA11y {
+  /** What the component already does — no extra work for the consumer. */
+  builtIn: readonly Localized[]
+  /** What the consumer must still do when using it. */
+  yourJob: readonly Localized[]
+  /** Keyboard interaction. Omit for non-interactive components. `key` is e.g. 'Tab', 'Space', 'Enter', 'Esc', '↑ / ↓', 'Home / End'. */
+  keys?: readonly { key: string; action: Localized }[]
+  wcag: readonly WcagId[]
+}
+
+export const a11y: Record<string, ComponentA11y> = {
+  avatar: {
+    builtIn: [
+      {
+        en: 'While the image is shown, <code>alt</code> is its alternative text and the avatar’s accessible name.',
+        ja: '画像を表示している間は、<code>alt</code> が画像の代替テキストになり、Avatar のアクセシブルネームになる。',
+      },
+      {
+        en: 'When the image is missing or fails to load, the <code>fallback</code> initials are shown instead.',
+        ja: '画像がないときや読み込めないときは、代わりに <code>fallback</code> のイニシャルを表示する。',
+      },
+      {
+        en: 'In development, passing <code>src</code> without <code>alt</code> logs a warning.',
+        ja: '開発時に <code>alt</code> を付けずに <code>src</code> を渡すと、警告を出す。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Pass the person’s name as <code>alt</code>. Pass <code>alt=""</code> only when a visible name sits next to the avatar.',
+        ja: '<code>alt</code> には人の名前を渡す。隣に名前が表示されているときだけ <code>alt=""</code> にする。',
+      },
+      {
+        en: 'Initials do not replace the person’s name. When only the fallback can show, place the name next to the avatar or pass <code>aria-label</code>.',
+        ja: 'イニシャルは人の名前の代わりにならない。フォールバックだけが表示されるときは、隣に名前を置くか <code>aria-label</code> を渡す。',
+      },
+    ],
+    wcag: ['1.1.1'],
+  },
+  badge: {
+    builtIn: [
+      {
+        en: 'The <code>icon</code> is hidden from assistive technology. The label text carries the meaning.',
+        ja: '<code>icon</code> のアイコンは支援技術からは隠れる。意味はラベルの文字で伝わる。',
+      },
+      {
+        en: 'A Badge with an icon and no text gets <code>role="img"</code>.',
+        ja: '文字がなくアイコンだけの Badge には、<code>role="img"</code> が付く。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'State the condition in the label text. Color and icon alone do not tell every user whether it is an error or a success.',
+        ja: '状態はラベルの文字で書く。色やアイコンだけでは、エラーか成功かがすべての利用者には伝わらない。',
+      },
+      {
+        en: 'Give an icon-only Badge an <code>aria-label</code>. Without it, the image has no name.',
+        ja: 'アイコンだけの Badge には <code>aria-label</code> を付ける。付けないと、名前のない画像になる。',
+      },
+      {
+        en: 'A Badge is not interactive. For an action, use a Button.',
+        ja: 'Badge は操作できない。操作には Button を使う。',
+      },
+    ],
+    wcag: ['1.1.1', '1.4.1'],
+  },
+  button: {
+    builtIn: [
+      {
+        en: 'Renders a native <code>&lt;button&gt;</code>, so it takes focus and responds to Enter and Space with no extra code.',
+        ja: 'ネイティブの <code>&lt;button&gt;</code> を描画する。追加のコードなしで、フォーカスでき、Enter と Space で押せる。',
+      },
+      {
+        en: 'The <code>icon</code> is hidden from assistive technology.',
+        ja: '<code>icon</code> のアイコンは支援技術からは隠れる。',
+      },
+      {
+        en: '<code>isLoading</code> disables the Button and sets <code>aria-busy</code>. Its spinner is read as “Loading”.',
+        ja: '<code>isLoading</code> は Button を無効にし、<code>aria-busy</code> を付ける。スピナーは「Loading」と読み上げられる。',
+      },
+      {
+        en: 'Shows a focus ring when focused from the keyboard.',
+        ja: 'キーボードでフォーカスしたときに、フォーカスリングを表示する。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'An icon-only Button has no visible label, so give it an <code>aria-label</code>.',
+        ja: 'アイコンだけの Button には表示ラベルがないので、<code>aria-label</code> を指定する。',
+      },
+      {
+        en: 'To go to another page, use a link. <code>variant="link"</code> keeps the button role, so render an <code>&lt;a&gt;</code> through <code>asChild</code>.',
+        ja: 'ページを移動する操作にはリンクを使う。<code>variant="link"</code> でも role はボタンのままなので、<code>asChild</code> で <code>&lt;a&gt;</code> を描画する。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter / Space',
+        action: { en: 'Activates the Button.', ja: 'Button を押す。' },
+      },
+    ],
+    wcag: ['1.1.1', '2.1.1', '2.4.7', '4.1.2'],
+  },
+  callout: {
+    builtIn: [
+      {
+        en: 'The variant icon is hidden from assistive technology.',
+        ja: 'variant に応じたアイコンは、支援技術からは隠れる。',
+      },
+      {
+        en: 'It has no ARIA role by default, so a Callout present from the start is read as ordinary content.',
+        ja: '標準では ARIA の role を持たない。最初から表示されている Callout は通常の内容として読まれる。',
+      },
+      {
+        en: 'With <code>onClose</code>, it adds a close button named “Close”.',
+        ja: '<code>onClose</code> を渡すと、「Close」という名前の閉じるボタンを付ける。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'State the meaning in <code>title</code> or the body text. The color and icon of the variant do not reach every user.',
+        ja: '意味は <code>title</code> か本文の文字で書く。variant の色とアイコンだけでは、すべての利用者には伝わらない。',
+      },
+      {
+        en: 'For a Callout that appears at runtime, pass <code>role="alert"</code> when it is urgent. Otherwise render it inside a <code>role="status"</code> element that stays mounted.',
+        ja: '途中で現れる Callout は、緊急なら <code>role="alert"</code> を渡す。そうでなければ、表示したままの <code>role="status"</code> の要素の中に置く。',
+      },
+    ],
+    wcag: ['1.4.1', '4.1.3'],
+  },
+  card: {
+    builtIn: [
+      {
+        en: 'Renders <code>&lt;div&gt;</code> elements with no role, so it adds nothing for assistive technology to read.',
+        ja: 'role のない <code>&lt;div&gt;</code> だけを描画する。支援技術が読む情報は増やさない。',
+      },
+      {
+        en: '<code>CardTitle</code> is a <code>&lt;div&gt;</code>, not a heading, so it does not change the page’s heading levels.',
+        ja: '<code>CardTitle</code> は見出し要素ではなく <code>&lt;div&gt;</code> なので、ページの見出しのレベルを変えない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'When the title belongs in the document outline, nest a heading of the right level inside <code>CardTitle</code>.',
+        ja: 'タイトルを文書の見出しにするときは、<code>CardTitle</code> の中に適切なレベルの見出し要素を入れる。',
+      },
+      {
+        en: 'To expose the Card as a landmark, pass <code>role="region"</code> and point <code>aria-labelledby</code> at the <code>id</code> of <code>CardTitle</code>.',
+        ja: 'Card をランドマークにするときは <code>role="region"</code> を渡す。<code>aria-labelledby</code> には <code>CardTitle</code> の <code>id</code> を指定する。',
+      },
+    ],
+    wcag: ['1.3.1', '2.4.6'],
+  },
+  checkbox: {
+    builtIn: [
+      {
+        en: 'Built on Radix Checkbox. It is exposed as <code>role="checkbox"</code>, and <code>indeterminate</code> sets <code>aria-checked="mixed"</code>.',
+        ja: 'Radix の Checkbox を使っている。<code>role="checkbox"</code> として公開し、<code>indeterminate</code> では <code>aria-checked="mixed"</code> にする。',
+      },
+      {
+        en: '<code>label</code> is tied to the control with <code>htmlFor</code>, so clicking the text toggles it too.',
+        ja: '<code>label</code> は <code>htmlFor</code> でコントロールと関連付く。文字をクリックしても切り替わる。',
+      },
+      {
+        en: 'Inside a Field, it takes the description, error, required and disabled states from the Field. Without its own <code>label</code>, the Field label names it.',
+        ja: 'Field の中では、説明・エラー・必須・無効の状態を Field から受け取る。自身の <code>label</code> がなければ、Field のラベルが名前になる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Give every Checkbox a name: its own <code>label</code>, a Field label, or <code>aria-label</code>.',
+        ja: 'すべての Checkbox に名前を付ける。自身の <code>label</code>、Field のラベル、<code>aria-label</code> のいずれかを使う。',
+      },
+      {
+        en: 'For several related checkboxes, wrap them in a FieldSet and state the question in <code>legend</code>.',
+        ja: '関連する複数の Checkbox は FieldSet で包み、<code>legend</code> に設問を書く。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: { en: 'Moves focus to the Checkbox.', ja: 'Checkbox にフォーカスを移す。' },
+      },
+      {
+        key: 'Space',
+        action: { en: 'Checks or unchecks it.', ja: 'チェックを付ける、または外す。' },
+      },
+    ],
+    wcag: ['2.1.1', '3.3.2', '4.1.2'],
+  },
+  datecalendar: {
+    builtIn: [
+      {
+        en: 'Each month is a <code>role="grid"</code> table. Each day is a button named by the full date, weekday included, in the <code>locale</code> language.',
+        ja: '各月は <code>role="grid"</code> の表で描画する。各日はボタンで、曜日を含む日付が <code>locale</code> の言語で名前になる。',
+      },
+      {
+        en: 'Today carries <code>aria-current="date"</code>, and the selected day carries <code>aria-selected</code>.',
+        ja: '今日には <code>aria-current="date"</code>、選択中の日には <code>aria-selected</code> を付ける。',
+      },
+      {
+        en: 'The month heading is a live region, so a screen reader announces the new month when it changes.',
+        ja: '月の見出しはライブリージョンなので、月が変わるとスクリーンリーダーが新しい月を読み上げる。',
+      },
+      {
+        en: 'Days marked by <code>isDateDisabled</code> stay focusable so keyboard users can pass through them, but cannot be selected.',
+        ja: '<code>isDateDisabled</code> で選べなくした日も、キーボードで通過できるようフォーカスは受け取る。選択はできない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the calendar: place it in a Field with a <code>label</code>, or pass <code>aria-label</code>.',
+        ja: 'カレンダーに名前を付ける。<code>label</code> のある Field の中に置くか、<code>aria-label</code> を渡す。',
+      },
+      {
+        en: 'When you set <code>locale</code>, pass <code>labels</code> in the same language. The button names are English by default.',
+        ja: '<code>locale</code> を指定したら、<code>labels</code> も同じ言語で渡す。ボタンの名前は、標準では英語になる。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves focus between the month buttons and one day in the grid.',
+          ja: '前月・翌月のボタンと、表の中の 1 つの日の間でフォーカスを移す。',
+        },
+      },
+      {
+        key: '← / →',
+        action: { en: 'Moves to the previous or next day.', ja: '前日・翌日に移る。' },
+      },
+      {
+        key: '↑ / ↓',
+        action: {
+          en: 'Moves to the same weekday in the previous or next week.',
+          ja: '前の週・次の週の同じ曜日に移る。',
+        },
+      },
+      {
+        key: 'PageUp / PageDown',
+        action: {
+          en: 'Moves to the previous or next month. With Shift, moves by a year.',
+          ja: '前月・翌月に移る。Shift を押しながらだと、1 年ずつ移る。',
+        },
+      },
+      {
+        key: 'Home / End',
+        action: {
+          en: 'Moves to the first or last day of the week.',
+          ja: '週の最初・最後の日に移る。',
+        },
+      },
+      {
+        key: 'Enter / Space',
+        action: { en: 'Selects the focused day.', ja: 'フォーカスのある日を選ぶ。' },
+      },
+    ],
+    wcag: ['2.1.1', '4.1.2', '4.1.3'],
+  },
+  datepicker: {
+    builtIn: [
+      {
+        en: 'Inside a Field, the Field label names the input. In DateRangePicker it names the <code>role="group"</code>, and the two inputs are named “Start date” and “End date” by default.',
+        ja: 'Field の中では、Field のラベルが入力欄の名前になる。DateRangePicker では、Field のラベルが <code>role="group"</code> の名前になる。2 つの入力欄の名前は標準で「Start date」と「End date」になる。',
+      },
+      {
+        en: 'The calendar button and the panel it opens are named “Choose date” by default.',
+        ja: 'カレンダーのボタンと、それが開くパネルの名前は、標準で「Choose date」になる。',
+      },
+      {
+        en: 'Opening with the button or Alt+↓ moves focus to the selected day. Esc returns focus to the input or button that opened the panel.',
+        ja: 'ボタンか Alt + ↓ で開くと、選択中の日にフォーカスが移る。Esc で閉じると、開いたときの入力欄かボタンにフォーカスが戻る。',
+      },
+      {
+        en: 'A typed date that is not valid sets <code>aria-invalid</code> on the input once focus leaves it.',
+        ja: '無効な日付を入力すると、フォーカスが離れたあとで入力欄に <code>aria-invalid</code> を付ける。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Place the picker in a Field with a <code>label</code>. Outside a Field, pass <code>aria-label</code>.',
+        ja: '<code>label</code> のある Field の中に置く。Field の外では <code>aria-label</code> を渡す。',
+      },
+      {
+        en: 'With a non-English <code>locale</code>, pass <code>labels</code> in the same language. The button and input names are English by default.',
+        ja: '英語以外の <code>locale</code> では、<code>labels</code> も同じ言語で渡す。ボタンや入力欄の名前は、標準では英語になる。',
+      },
+      {
+        en: 'State the expected format, such as <code>YYYY-MM-DD</code>, in the Field <code>description</code>. The placeholder disappears once the user types.',
+        ja: '<code>YYYY-MM-DD</code> などの入力形式は、Field の <code>description</code> に書く。プレースホルダーは入力すると消える。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Alt + ↓',
+        action: {
+          en: 'In the input, opens the calendar and moves focus to the selected day.',
+          ja: '入力欄で押すと、カレンダーを開き、選択中の日にフォーカスを移す。',
+        },
+      },
+      {
+        key: '← / → / ↑ / ↓',
+        action: {
+          en: 'In the calendar, moves by day or by week, as in DateCalendar.',
+          ja: 'カレンダーの中で、DateCalendar と同じく日単位・週単位で移る。',
+        },
+      },
+      {
+        key: 'Enter / Space',
+        action: { en: 'Picks the focused day.', ja: 'フォーカスのある日を選ぶ。' },
+      },
+      {
+        key: 'Esc',
+        action: {
+          en: 'Closes the panel and returns focus to the input or button that opened it.',
+          ja: 'パネルを閉じ、開いたときの入力欄かボタンにフォーカスを戻す。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '2.4.3', '3.3.1', '3.3.2', '4.1.2'],
+  },
+  dialog: {
+    builtIn: [
+      {
+        en: '<code>title</code> becomes the dialog’s accessible name, and <code>description</code> its description.',
+        ja: '<code>title</code> がダイアログのアクセシブルネームに、<code>description</code> が説明になる。',
+      },
+      {
+        en: 'On open, focus moves to the first focusable element in the body, or else to the action button. While open, Tab stays inside the dialog.',
+        ja: '開くと、本文の最初のフォーカス可能な要素にフォーカスが移る。本文になければ、実行ボタンに移る。開いている間、Tab での移動はダイアログの中にとどまる。',
+      },
+      {
+        en: 'While open, the rest of the page is hidden from assistive technology.',
+        ja: '開いている間、ページのほかの部分は支援技術から隠れる。',
+      },
+      {
+        en: 'While a footer button has <code>isLoading</code>, neither Esc, the overlay nor the close button dismisses the dialog.',
+        ja: 'フッターのボタンが <code>isLoading</code> の間は、Esc・オーバーレイ・閉じるボタンのどれでも閉じない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Dialog has no trigger of its own, so it does not move focus back when it closes. After it closes, focus the element that opened it.',
+        ja: 'Dialog は自身のトリガーを持たないので、閉じてもフォーカスを元に戻さない。閉じたあと、ダイアログを開いた要素にフォーカスを戻す。',
+      },
+      {
+        en: 'Write the question or task in <code>title</code>, and name <code>actionButton</code> after the action, such as “Delete”.',
+        ja: '<code>title</code> には問いや作業の内容を書く。<code>actionButton</code> には「削除」のように操作の名前を付ける。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab / Shift + Tab',
+        action: {
+          en: 'Moves focus between the elements in the dialog.',
+          ja: 'ダイアログの中の要素の間でフォーカスを移す。',
+        },
+      },
+      {
+        key: 'Enter / Space',
+        action: { en: 'Activates the focused button.', ja: 'フォーカスのあるボタンを押す。' },
+      },
+      {
+        key: 'Esc',
+        action: {
+          en: 'Closes the dialog, unless a footer button is loading.',
+          ja: 'ダイアログを閉じる。フッターのボタンが処理中のときは閉じない。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '2.1.2', '2.4.3', '4.1.2'],
+  },
+  dropdownmenu: {
+    builtIn: [
+      {
+        en: 'Built on Radix DropdownMenu. The menu and its items carry the <code>menu</code>, <code>menuitem</code>, <code>menuitemcheckbox</code> and <code>menuitemradio</code> roles.',
+        ja: 'Radix の DropdownMenu を使っている。メニューと項目には <code>menu</code> / <code>menuitem</code> / <code>menuitemcheckbox</code> / <code>menuitemradio</code> の role が付く。',
+      },
+      {
+        en: 'By default, focus stays in the menu while it is open. Closing returns focus to the trigger.',
+        ja: '標準では、開いている間フォーカスはメニューの中にとどまる。閉じるとトリガーにフォーカスが戻る。',
+      },
+      {
+        en: 'Item icons are hidden from assistive technology.',
+        ja: '項目のアイコンは支援技術からは隠れる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'For an icon-only trigger, give its Button an <code>aria-label</code>.',
+        ja: 'アイコンだけのトリガーには、その Button に <code>aria-label</code> を付ける。',
+      },
+      {
+        en: 'When an item’s children are not plain text, pass <code>textValue</code> so typeahead still matches.',
+        ja: '項目の中身がプレーンテキストでないときは、文字入力で項目を探せるよう <code>textValue</code> を渡す。',
+      },
+      {
+        en: '<code>DropdownMenuShortcut</code> only displays the keys. Implement the shortcut itself in your app.',
+        ja: '<code>DropdownMenuShortcut</code> はキーを表示するだけで、ショートカットは登録しない。キー操作は利用側で実装する。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter / Space',
+        action: {
+          en: 'On the trigger, opens the menu and focuses the first item. On an item, activates it.',
+          ja: 'トリガーではメニューを開き、最初の項目にフォーカスを移す。項目ではその項目を実行する。',
+        },
+      },
+      {
+        key: '↑ / ↓',
+        action: {
+          en: 'Moves to the previous or next item. ↓ on the trigger opens the menu.',
+          ja: '前後の項目に移る。トリガーで ↓ を押すと、メニューを開く。',
+        },
+      },
+      {
+        key: '→ / ←',
+        action: {
+          en: 'On an item with a submenu, opens or closes the submenu.',
+          ja: 'サブメニューを持つ項目で、サブメニューを開く・閉じる。',
+        },
+      },
+      {
+        key: 'Esc',
+        action: {
+          en: 'Closes the menu and returns focus to the trigger.',
+          ja: 'メニューを閉じ、トリガーにフォーカスを戻す。',
+        },
+      },
+      {
+        key: 'A–Z',
+        action: {
+          en: 'Moves to the item whose text starts with the typed letter.',
+          ja: '入力した文字で始まる項目に移る。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '2.4.3', '4.1.2'],
+  },
+  emptystate: {
+    builtIn: [
+      {
+        en: '<code>title</code> renders as a heading element, <code>&lt;h2&gt;</code> by default.',
+        ja: '<code>title</code> は見出し要素として描画する。標準は <code>&lt;h2&gt;</code>。',
+      },
+      {
+        en: 'The icon is decorative and hidden from assistive technology.',
+        ja: 'アイコンは飾りとして扱い、支援技術からは隠れる。',
+      },
+      {
+        en: 'It has no role, so an empty state present from the start is read as ordinary content.',
+        ja: 'role を持たないので、最初から表示されている EmptyState は通常の内容として読まれる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>headingLevel</code> to fit the page outline.',
+        ja: '<code>headingLevel</code> はページの見出し構造に合わせて指定する。',
+      },
+      {
+        en: 'Say what is empty in <code>title</code>. The icon carries no meaning.',
+        ja: '何がないのかは <code>title</code> に書く。アイコンは意味を伝えない。',
+      },
+      {
+        en: 'When it appears at runtime, wrap it in a <code>role="status"</code> element that stays mounted.',
+        ja: 'EmptyState が途中で現れるなら、表示したままの <code>role="status"</code> の要素で包む。',
+      },
+    ],
+    wcag: ['1.1.1', '1.3.1', '4.1.3'],
+  },
+  field: {
+    builtIn: [
+      {
+        en: '<code>label</code> renders a <code>&lt;label&gt;</code> tied to the control with <code>htmlFor</code>.',
+        ja: '<code>label</code> は、<code>htmlFor</code> でコントロールと関連付いた <code>&lt;label&gt;</code> を描画する。',
+      },
+      {
+        en: '<code>description</code> and <code>error</code> are linked to the control with <code>aria-describedby</code>.',
+        ja: '<code>description</code> と <code>error</code> は、<code>aria-describedby</code> でコントロールに関連付く。',
+      },
+      {
+        en: 'The error state sets <code>aria-invalid</code> on the control, and <code>required</code> sets <code>aria-required</code>.',
+        ja: 'エラー状態ではコントロールに <code>aria-invalid</code> を付け、<code>required</code> では <code>aria-required</code> を付ける。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Give every control a <code>label</code>. A placeholder disappears as soon as the user types, so it cannot replace one.',
+        ja: 'すべてのコントロールに <code>label</code> を付ける。プレースホルダーは入力すると消えるので、ラベルの代わりにならない。',
+      },
+      {
+        en: 'Write <code>error</code> so it says how to fix the value.',
+        ja: '<code>error</code> には値の直し方が分かる文を書く。',
+      },
+      {
+        en: 'The error text is not announced when it appears. After a failed submit, move focus to the first field in error.',
+        ja: 'エラーの文は、表示されただけでは読み上げられない。送信に失敗したら、エラーのある最初のフィールドにフォーカスを移す。',
+      },
+      {
+        en: 'The <code>tooltip</code> text is not linked to the control. Put anything needed to fill in the field in <code>description</code>.',
+        ja: '<code>tooltip</code> の文はコントロールに関連付かない。入力に必要な情報は <code>description</code> に書く。',
+      },
+    ],
+    wcag: ['1.3.1', '3.3.1', '3.3.2', '3.3.3', '4.1.2'],
+  },
+  fieldset: {
+    builtIn: [
+      {
+        en: 'Renders a native <code>&lt;fieldset&gt;</code>, so <code>legend</code> names the group for assistive technology.',
+        ja: 'ネイティブの <code>&lt;fieldset&gt;</code> を描画する。<code>legend</code> がグループの名前として支援技術に伝わる。',
+      },
+      {
+        en: '<code>description</code> and the group <code>error</code> are linked to the fieldset with <code>aria-describedby</code>.',
+        ja: '<code>description</code> とグループの <code>error</code> は、<code>aria-describedby</code> で fieldset に関連付く。',
+      },
+      {
+        en: '<code>disabled</code> uses the native attribute, which disables every control inside.',
+        ja: '<code>disabled</code> はネイティブの属性を使うので、中のすべてのコントロールが無効になる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>legend</code> when the fields form one question, such as an address.',
+        ja: '住所のように、ひとつの設問を構成するフィールドには <code>legend</code> を付ける。',
+      },
+      {
+        en: 'Still give each Field inside its own <code>label</code>. The legend names the group, not each control.',
+        ja: '中の各 Field にも <code>label</code> を付ける。legend はグループの名前で、個々のコントロールの名前にはならない。',
+      },
+    ],
+    wcag: ['1.3.1', '3.3.2'],
+  },
+  icon: {
+    builtIn: [
+      {
+        en: 'With no label, it is decorative and carries <code>aria-hidden="true"</code>.',
+        ja: 'ラベルがなければ装飾として扱い、<code>aria-hidden="true"</code> を付ける。',
+      },
+      {
+        en: 'With <code>aria-label</code> or <code>aria-labelledby</code>, it carries <code>role="img"</code> and is read by that name.',
+        ja: '<code>aria-label</code> か <code>aria-labelledby</code> があれば <code>role="img"</code> を付け、その名前で読まれる。',
+      },
+      {
+        en: 'An empty <code>aria-label</code> does not count as a label.',
+        ja: '空の <code>aria-label</code> はラベルとして扱わない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'When the icon carries meaning on its own, give it an <code>aria-label</code>.',
+        ja: 'アイコン単体で意味を伝えるときは、<code>aria-label</code> を付ける。',
+      },
+      {
+        en: 'An Icon is not interactive. For a clickable icon, use <code>&lt;Button icon={…} /&gt;</code> with an <code>aria-label</code>.',
+        ja: 'Icon は操作できない。クリックできるアイコンには、<code>aria-label</code> を付けた <code>&lt;Button icon={…} /&gt;</code> を使う。',
+      },
+    ],
+    wcag: ['1.1.1'],
+  },
+  input: {
+    builtIn: [
+      {
+        en: 'Renders a native <code>&lt;input&gt;</code>. Inside a Field, the Field label names it.',
+        ja: 'ネイティブの <code>&lt;input&gt;</code> を描画する。Field の中では、Field のラベルが名前になる。',
+      },
+      {
+        en: 'Inside a Field, it takes <code>aria-describedby</code>, <code>aria-invalid</code> and <code>aria-required</code> from the Field.',
+        ja: 'Field の中では、<code>aria-describedby</code> / <code>aria-invalid</code> / <code>aria-required</code> を Field から受け取る。',
+      },
+      {
+        en: 'The <code>iconLeft</code> and <code>iconRight</code> icons are hidden from assistive technology.',
+        ja: '<code>iconLeft</code> と <code>iconRight</code> のアイコンは、支援技術からは隠れる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Place Input inside a Field with a <code>label</code>, or pass <code>aria-label</code>.',
+        ja: 'Input は <code>label</code> のある Field の中に置くか、<code>aria-label</code> を渡す。',
+      },
+      {
+        en: 'The <code>textLeft</code> and <code>textRight</code> text is not part of the input’s name. When the unit matters, put it in the label too.',
+        ja: '<code>textLeft</code> と <code>textRight</code> の文字は、入力欄の名前に含まれない。単位が重要なら、ラベルにも書く。',
+      },
+      {
+        en: 'For the user’s own data, such as an email address, set <code>autoComplete</code> so the browser can fill it in.',
+        ja: 'メールアドレスなど利用者自身の情報の欄には、<code>autoComplete</code> を指定する。ブラウザーが自動で入力できるようになる。',
+      },
+    ],
+    wcag: ['1.3.1', '1.3.5', '3.3.2', '4.1.2'],
+  },
+  popover: {
+    builtIn: [
+      {
+        en: 'Built on Radix Popover. The trigger carries <code>aria-expanded</code> and <code>aria-controls</code>, and the panel is <code>role="dialog"</code>.',
+        ja: 'Radix の Popover を使っている。トリガーには <code>aria-expanded</code> と <code>aria-controls</code> が付き、パネルは <code>role="dialog"</code> になる。',
+      },
+      {
+        en: 'Opening moves focus into the panel. Esc closes it and returns focus to the trigger.',
+        ja: '開くとパネルにフォーカスが移る。Esc で閉じると、トリガーにフォーカスが戻る。',
+      },
+      {
+        en: 'It is non-modal by default: Tab can leave the panel, and the page stays usable.',
+        ja: '標準ではモーダルではない。Tab でパネルの外に出られ、ページも操作できる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the panel with <code>aria-label</code> or <code>aria-labelledby</code> on <code>PopoverContent</code>. Popover has no title part.',
+        ja: '<code>PopoverContent</code> に <code>aria-label</code> か <code>aria-labelledby</code> を渡し、パネルに名前を付ける。Popover にはタイトル用のコンポーネントがない。',
+      },
+      {
+        en: 'For an icon-only trigger, give its Button an <code>aria-label</code>.',
+        ja: 'アイコンだけのトリガーには、その Button に <code>aria-label</code> を付ける。',
+      },
+      {
+        en: 'Set <code>modal</code> when focus must stay in the panel until it closes.',
+        ja: '閉じるまでフォーカスをパネルの中にとどめたいときは、<code>modal</code> を指定する。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter / Space',
+        action: {
+          en: 'On the trigger, opens or closes the panel.',
+          ja: 'トリガーで、パネルを開く・閉じる。',
+        },
+      },
+      {
+        key: 'Tab / Shift + Tab',
+        action: {
+          en: 'Moves focus between the elements in the panel. Unless <code>modal</code> is set, focus can leave it.',
+          ja: 'パネルの中の要素の間でフォーカスを移す。<code>modal</code> でなければ、パネルの外にも移る。',
+        },
+      },
+      {
+        key: 'Esc',
+        action: {
+          en: 'Closes the panel and returns focus to the trigger.',
+          ja: 'パネルを閉じ、トリガーにフォーカスを戻す。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '2.4.3', '4.1.2'],
+  },
+  radio: {
+    builtIn: [
+      {
+        en: 'Built on Radix RadioGroup. The group is <code>role="radiogroup"</code>, and only one radio in it is in the Tab order.',
+        ja: 'Radix の RadioGroup を使っている。グループは <code>role="radiogroup"</code> で、Tab キーで止まるラジオボタンは 1 つだけになる。',
+      },
+      {
+        en: 'Inside a Field, the Field label names the group through <code>aria-labelledby</code>.',
+        ja: 'Field の中では、<code>aria-labelledby</code> で Field のラベルがグループの名前になる。',
+      },
+      {
+        en: 'Each Radio’s <code>label</code> is tied to it with <code>htmlFor</code>.',
+        ja: '各 Radio の <code>label</code> は、<code>htmlFor</code> でそのラジオボタンと関連付く。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the group: place RadioGroup in a Field with a <code>label</code>, or pass <code>aria-label</code>.',
+        ja: 'グループに名前を付ける。RadioGroup を <code>label</code> のある Field の中に置くか、<code>aria-label</code> を渡す。',
+      },
+      {
+        en: 'Give every Radio a <code>label</code>.',
+        ja: 'すべての Radio に <code>label</code> を付ける。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves focus to the selected radio, or to the first one when none is selected.',
+          ja: '選択中のラジオボタンにフォーカスを移す。選択がなければ、最初のものに移る。',
+        },
+      },
+      {
+        key: '↑ / ↓ / ← / →',
+        action: {
+          en: 'Moves to the previous or next radio and selects it.',
+          ja: '前後のラジオボタンに移り、それを選ぶ。',
+        },
+      },
+      {
+        key: 'Space',
+        action: {
+          en: 'Selects the focused radio.',
+          ja: 'フォーカスのあるラジオボタンを選ぶ。',
+        },
+      },
+    ],
+    wcag: ['1.3.1', '2.1.1', '4.1.2'],
+  },
+  select: {
+    builtIn: [
+      {
+        en: 'Built on Radix Select. The trigger is <code>role="combobox"</code>, and focus returns to it when the list closes.',
+        ja: 'Radix の Select を使っている。トリガーは <code>role="combobox"</code> で、一覧を閉じるとトリガーにフォーカスが戻る。',
+      },
+      {
+        en: 'Inside a Field, the Field label names the trigger, which also takes <code>aria-describedby</code>, <code>aria-invalid</code> and <code>aria-required</code> from the Field.',
+        ja: 'Field の中では、Field のラベルがトリガーの名前になる。<code>aria-describedby</code> / <code>aria-invalid</code> / <code>aria-required</code> も Field から受け取る。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Always put the trigger in <code>&lt;Field label="…"&gt;</code> or pass <code>aria-label</code>. The placeholder and the selected value never become its name.',
+        ja: 'トリガーは必ず <code>&lt;Field label="…"&gt;</code> の中に置くか、<code>aria-label</code> を渡す。プレースホルダーや選択中の値は名前にならない。',
+      },
+      {
+        en: 'When an item’s children are not plain text, pass <code>textValue</code> so typeahead still matches.',
+        ja: '項目の中身がプレーンテキストでないときは、文字入力で項目を探せるよう <code>textValue</code> を渡す。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter / Space',
+        action: {
+          en: 'On the trigger, opens the list. On an item, selects it and closes the list.',
+          ja: 'トリガーでは一覧を開く。項目ではその項目を選んで一覧を閉じる。',
+        },
+      },
+      {
+        key: '↑ / ↓',
+        action: {
+          en: 'On the trigger, opens the list. In the list, moves to the previous or next item.',
+          ja: 'トリガーでは一覧を開く。一覧の中では前後の項目に移る。',
+        },
+      },
+      {
+        key: 'Esc',
+        action: {
+          en: 'Closes the list without changing the value, and returns focus to the trigger.',
+          ja: '値を変えずに一覧を閉じ、トリガーにフォーカスを戻す。',
+        },
+      },
+      {
+        key: 'A–Z',
+        action: {
+          en: 'In the list, moves to the item whose text starts with the typed letter.',
+          ja: '一覧の中で、入力した文字で始まる項目に移る。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '3.3.2', '4.1.2'],
+  },
+  separator: {
+    builtIn: [
+      {
+        en: 'By default it is decorative and hidden from assistive technology.',
+        ja: '標準では装飾として扱い、支援技術からは隠れる。',
+      },
+      {
+        en: 'With <code>decorative={false}</code>, it is exposed as <code>role="separator"</code>.',
+        ja: '<code>decorative={false}</code> では、<code>role="separator"</code> として公開する。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>decorative={false}</code> only when the line marks a real boundary between sections.',
+        ja: '線が内容の区切りそのものを示すときだけ、<code>decorative={false}</code> にする。',
+      },
+      {
+        en: 'Do not rely on the line alone to show structure. Mark sections with headings.',
+        ja: '線だけで内容の構造を示さない。セクションの区切りは見出しで示す。',
+      },
+    ],
+    wcag: ['1.3.1'],
+  },
+  skeleton: {
+    builtIn: [
+      {
+        en: 'It carries <code>aria-hidden="true"</code> and has no role, so screen readers skip it.',
+        ja: '<code>aria-hidden="true"</code> が付き、role を持たないので、スクリーンリーダーは読み飛ばす。',
+      },
+      {
+        en: 'The shimmer animation stops under <code>prefers-reduced-motion: reduce</code>.',
+        ja: '<code>prefers-reduced-motion: reduce</code> の環境では、光が流れるアニメーションを止める。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Announce loading on the container with <code>role="status"</code> and <code>aria-busy="true"</code>.',
+        ja: '読み込み中であることは、親要素に <code>role="status"</code> と <code>aria-busy="true"</code> を付けて伝える。',
+      },
+      {
+        en: 'Set <code>aria-busy</code> back to <code>false</code> when the content arrives.',
+        ja: '内容が表示されたら、<code>aria-busy</code> を <code>false</code> に戻す。',
+      },
+    ],
+    wcag: ['4.1.3'],
+  },
+  spinner: {
+    builtIn: [
+      {
+        en: 'It renders <code>role="status"</code> with a visually hidden <code>label</code>, “Loading” by default.',
+        ja: '<code>role="status"</code> を描画し、画面には表示しない <code>label</code> を持つ。標準値は「Loading」。',
+      },
+      {
+        en: 'The animated graphic is hidden from assistive technology.',
+        ja: 'アニメーションの図形は、支援技術からは隠れる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>label</code> to say what is loading, in the language of the page.',
+        ja: '<code>label</code> には読み込んでいる対象をページの言語で書く。',
+      },
+      {
+        en: 'For a Button, use its <code>isLoading</code> instead of placing a Spinner beside it.',
+        ja: 'Button の処理中は、隣に Spinner を置かず <code>isLoading</code> を使う。',
+      },
+    ],
+    wcag: ['4.1.3'],
+  },
+  switch: {
+    builtIn: [
+      {
+        en: 'Built on Radix Switch. It is exposed as <code>role="switch"</code> together with its on or off state.',
+        ja: 'Radix の Switch を使っている。<code>role="switch"</code> として、オン・オフの状態とともに公開する。',
+      },
+      {
+        en: '<code>label</code> is tied to the control with <code>htmlFor</code>, so clicking the text toggles it too.',
+        ja: '<code>label</code> は <code>htmlFor</code> でコントロールと関連付く。文字をクリックしても切り替わる。',
+      },
+      {
+        en: 'Inside a Field, it takes the description, error, required and disabled states from the Field. Without its own <code>label</code>, the Field label names it.',
+        ja: 'Field の中では、説明・エラー・必須・無効の状態を Field から受け取る。自身の <code>label</code> がなければ、Field のラベルが名前になる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the setting in <code>label</code>, and keep the label the same in both states. The state is announced separately.',
+        ja: '<code>label</code> には設定の名前を書き、オンでもオフでも文言を変えない。状態は別に読み上げられる。',
+      },
+      {
+        en: 'Give every Switch a name: its own <code>label</code>, a Field label, or <code>aria-label</code>.',
+        ja: 'すべての Switch に名前を付ける。自身の <code>label</code>、Field のラベル、<code>aria-label</code> のいずれかを使う。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: { en: 'Moves focus to the Switch.', ja: 'Switch にフォーカスを移す。' },
+      },
+      {
+        key: 'Space / Enter',
+        action: { en: 'Turns the setting on or off.', ja: '設定をオン・オフする。' },
+      },
+    ],
+    wcag: ['2.1.1', '3.3.2', '4.1.2'],
+  },
+  table: {
+    builtIn: [
+      {
+        en: 'Renders native <code>&lt;table&gt;</code> elements, so rows, columns and header cells reach assistive technology.',
+        ja: 'ネイティブの <code>&lt;table&gt;</code> 要素を描画する。行・列・見出しセルの構造が支援技術に伝わる。',
+      },
+      {
+        en: '<code>TableCaption</code> renders a <code>&lt;caption&gt;</code>, which names the table.',
+        ja: '<code>TableCaption</code> は <code>&lt;caption&gt;</code> を描画し、これがテーブルの名前になる。',
+      },
+      {
+        en: 'Attributes such as <code>aria-sort</code> pass straight through to the element.',
+        ja: '<code>aria-sort</code> などの属性は、そのまま要素に渡る。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the table with <code>TableCaption</code>.',
+        ja: 'テーブルの名前は <code>TableCaption</code> で示す。',
+      },
+      {
+        en: 'Pass <code>scope="col"</code> or <code>scope="row"</code> to <code>TableHead</code>. Table does not set it for you.',
+        ja: '<code>TableHead</code> に <code>scope="col"</code> または <code>scope="row"</code> を渡す。Table は自動では設定しない。',
+      },
+      {
+        en: '<code>hoverable</code> and <code>selected</code> change only the look, and <code>selected</code> does not set <code>aria-selected</code>. If a row is interactive, put a real button or link in it.',
+        ja: '<code>hoverable</code> と <code>selected</code> は見た目だけを変え、<code>selected</code> は <code>aria-selected</code> を付けない。行を操作できるようにするなら、ボタンやリンクを置く。',
+      },
+      {
+        en: 'When you add sorting, set <code>aria-sort</code> on the <code>TableHead</code> of the sorted column.',
+        ja: '並べ替えを加えるときは、並べ替えた列の <code>TableHead</code> に <code>aria-sort</code> を付ける。',
+      },
+    ],
+    wcag: ['1.3.1'],
+  },
+  tabs: {
+    builtIn: [
+      {
+        en: 'Built on Radix Tabs. It carries the <code>tablist</code>, <code>tab</code> and <code>tabpanel</code> roles, and each panel is named by its tab.',
+        ja: 'Radix の Tabs を使っている。<code>tablist</code> / <code>tab</code> / <code>tabpanel</code> の role が付き、各パネルの名前には対応するタブが使われる。',
+      },
+      {
+        en: 'Only the active tab is in the Tab order. The arrow keys move between tabs.',
+        ja: 'Tab キーで止まるのは選択中のタブだけで、タブの間は矢印キーで移る。',
+      },
+      {
+        en: 'The sliding indicator and the tab icons are hidden from assistive technology.',
+        ja: '選択中を示すバーとタブのアイコンは、支援技術からは隠れる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Use <code>activationMode="manual"</code> when switching a panel is slow, so arrow keys do not load the panel of each tab they pass.',
+        ja: 'パネルの切り替えに時間がかかるときは <code>activationMode="manual"</code> にする。矢印キーで通過するだけのタブのパネルを読み込まずに済む。',
+      },
+      {
+        en: 'When the page has several sets of tabs, name each <code>TabsList</code> with <code>aria-label</code>.',
+        ja: 'ページに複数の Tabs があるときは、それぞれの <code>TabsList</code> に <code>aria-label</code> で名前を付ける。',
+      },
+      {
+        en: 'Do not use Tabs to move between pages. Use links for navigation.',
+        ja: 'ページ間の移動に Tabs は使わない。移動にはリンクを使う。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves focus to the active tab. The next Tab moves into its panel.',
+          ja: '選択中のタブにフォーカスを移す。次の Tab でパネルに移る。',
+        },
+      },
+      {
+        key: '← / →',
+        action: {
+          en: 'Moves to the previous or next tab. In the default automatic mode, also shows its panel. Vertical tabs use ↑ / ↓.',
+          ja: '前後のタブに移る。標準の automatic ではそのパネルも表示する。縦向きのタブでは ↑ / ↓ を使う。',
+        },
+      },
+      {
+        key: 'Home / End',
+        action: { en: 'Moves to the first or last tab.', ja: '最初・最後のタブに移る。' },
+      },
+      {
+        key: 'Enter / Space',
+        action: {
+          en: 'With <code>activationMode="manual"</code>, shows the panel of the focused tab.',
+          ja: '<code>activationMode="manual"</code> では、フォーカスのあるタブのパネルを表示する。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '2.4.7', '4.1.2'],
+  },
+  text: {
+    builtIn: [
+      {
+        en: '<code>as</code> sets the real element, so a heading rendered as <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> can be navigated as a heading.',
+        ja: '<code>as</code> で実際の要素が決まる。<code>&lt;h1&gt;</code>〜<code>&lt;h6&gt;</code> にした見出しは、支援技術で見出しとして移動できる。',
+      },
+      {
+        en: 'The look (<code>variant</code>, <code>size</code>) is set apart from the element, so the outline need not follow the font size.',
+        ja: '見た目（<code>variant</code> と <code>size</code>）は要素と別に決まる。文書構造を文字の大きさに合わせる必要はない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Choose <code>as</code> from the document outline, and do not skip heading levels.',
+        ja: '<code>as</code> は文書構造で選び、見出しのレベルを飛ばさない。',
+      },
+      {
+        en: '<code>variant="label"</code> renders a <code>&lt;label&gt;</code> by default. When the text does not label a control, pass <code>as="span"</code>.',
+        ja: '<code>variant="label"</code> は標準で <code>&lt;label&gt;</code> を描画する。コントロールのラベルでないときは <code>as="span"</code> を渡す。',
+      },
+      {
+        en: '<code>truncate</code> cuts the text off on screen. Make the full text readable somewhere else as well.',
+        ja: '<code>truncate</code> で省略した部分は、画面には表示されない。全文をほかの場所でも読めるようにする。',
+      },
+    ],
+    wcag: ['1.3.1', '2.4.6'],
+  },
+  textarea: {
+    builtIn: [
+      {
+        en: 'Renders a native <code>&lt;textarea&gt;</code>. Inside a Field, the Field label names it.',
+        ja: 'ネイティブの <code>&lt;textarea&gt;</code> を描画する。Field の中では、Field のラベルが名前になる。',
+      },
+      {
+        en: 'Inside a Field, it takes <code>aria-describedby</code>, <code>aria-invalid</code> and <code>aria-required</code> from the Field.',
+        ja: 'Field の中では、<code>aria-describedby</code> / <code>aria-invalid</code> / <code>aria-required</code> を Field から受け取る。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Place Textarea inside a Field with a <code>label</code>, or pass <code>aria-label</code>.',
+        ja: 'Textarea は <code>label</code> のある Field の中に置くか、<code>aria-label</code> を渡す。',
+      },
+      {
+        en: 'Put limits such as the maximum length in the Field <code>description</code>, which is linked to the Textarea.',
+        ja: '文字数の上限などの案内は、Field の <code>description</code> に書く。この文は Textarea に関連付く。',
+      },
+    ],
+    wcag: ['1.3.1', '3.3.2', '4.1.2'],
+  },
+  toast: {
+    builtIn: [
+      {
+        en: 'Toasts appear in a polite live region, so a screen reader announces them without cutting off what it is reading.',
+        ja: 'Toast は polite のライブリージョンに表示する。スクリーンリーダーは読み上げ中の内容を遮らずに読み上げる。',
+      },
+      {
+        en: 'The timer that closes a toast pauses while the pointer is over the toasts and while the browser tab is hidden.',
+        ja: 'ポインターが Toast の上にある間と、ブラウザーのタブが隠れている間は、自動で閉じるまでの時間が止まる。',
+      },
+      {
+        en: 'The variant icon is hidden from assistive technology, and the close button is named “Close”.',
+        ja: 'variant のアイコンは支援技術からは隠れる。閉じるボタンの名前は「Close」になる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Do not make a toast the only way to reach an action. It closes after 5 seconds by default.',
+        ja: '操作の手段を Toast だけにしない。Toast は標準で 5 秒後に閉じる。',
+      },
+      {
+        en: 'Give <code>toast.loading</code> a <code>title</code>. Without it, a screen reader has nothing to announce.',
+        ja: '<code>toast.loading</code> には <code>title</code> を渡す。渡さないと、スクリーンリーダーが読み上げる内容がない。',
+      },
+      {
+        en: 'When an action’s <code>label</code> is not a string, pass <code>altText</code>. It becomes the button’s accessible name.',
+        ja: 'アクションの <code>label</code> が文字列でないときは <code>altText</code> を渡す。これがボタンのアクセシブルネームになる。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Alt + T',
+        action: {
+          en: 'Moves focus to the list of toasts.',
+          ja: 'Toast の一覧にフォーカスを移す。',
+        },
+      },
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves between the action and close buttons in the toasts.',
+          ja: 'Toast の中のアクションボタンと閉じるボタンの間でフォーカスを移す。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '2.2.1', '4.1.3'],
+  },
+  tooltip: {
+    builtIn: [
+      {
+        en: 'Built on Radix Tooltip. It opens after a delay on hover, and at once on keyboard focus.',
+        ja: 'Radix の Tooltip を使っている。ホバーでは少し待ってから開き、キーボードでフォーカスしたときはすぐに開く。',
+      },
+      {
+        en: 'While it is open, the trigger carries <code>aria-describedby</code>, so the text is read as the trigger’s description.',
+        ja: '開いている間はトリガーに <code>aria-describedby</code> が付き、テキストはトリガーの説明として読まれる。',
+      },
+      {
+        en: 'Esc closes it, and the pointer can move onto the tooltip without closing it.',
+        ja: 'Esc で閉じられる。ポインターをツールチップの上に動かしても閉じない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'The tooltip is a description, not a name. Give an icon-only trigger an <code>aria-label</code>.',
+        ja: 'ツールチップは説明で、名前にはならない。アイコンだけのトリガーには <code>aria-label</code> を付ける。',
+      },
+      {
+        en: 'Put a focusable element, such as a Button, in <code>TooltipTrigger</code>, so keyboard users can open the tooltip.',
+        ja: '<code>TooltipTrigger</code> には Button などフォーカスできる要素を入れる。キーボードでも開けるようになる。',
+      },
+      {
+        en: 'Do not put required information in a Tooltip. On a touch screen there is no hover to reveal it.',
+        ja: 'タッチ操作の画面ではホバーできず表示されないので、必須の情報は Tooltip に入れない。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: {
+          en: 'Focusing the trigger opens the tooltip. Moving focus away closes it.',
+          ja: 'トリガーにフォーカスすると開き、フォーカスが離れると閉じる。',
+        },
+      },
+      {
+        key: 'Esc',
+        action: { en: 'Closes the tooltip.', ja: 'ツールチップを閉じる。' },
+      },
+    ],
+    wcag: ['1.4.13', '2.1.1', '4.1.2'],
+  },
+}
