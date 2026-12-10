@@ -18,7 +18,8 @@ generated at build time from the package's per-component CSS subpaths, `/foundat
 token manifest and token CSS, and the version badge is the installed package version. A component
 without a guide (`src/i18n/guides.ts`) and demo (`src/components/ComponentDemo.tsx`), or a semantic
 colour or colour scale without an entry in `src/i18n/foundations.ts`, fails the build, so a library
-release that adds one needs the entry before it can merge.
+release that adds one needs the entry before it can merge. The package's `DESIGN.md` (for AI agents)
+is republished unchanged at `/DESIGN.md`; a package without it fails the build too.
 
 A new library release reaches the site as a Dependabot bump PR. CI runs the gates below; merging
 to `main` deploys.

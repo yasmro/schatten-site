@@ -112,6 +112,14 @@ export const foundationsIndex = {
     'すべてのコンポーネントが使う公開デザイントークンと、その使い方。トークンの一覧は、ビルド時に npm パッケージから生成している。',
   ),
   back: l('All foundations', 'ファンデーション一覧'),
+  designMd: {
+    title: l('DESIGN.md for AI agents', 'AI エージェント向けの DESIGN.md'),
+    body: l(
+      "The npm package @yasmro/schatten ships DESIGN.md: Schatten's tokens and the rules for building with them, written in the DESIGN.md format Google published. Give it to an AI agent in a project that uses Schatten, to tell it to build UI from the public tokens and components. After install it is at node_modules/@yasmro/schatten/DESIGN.md, and this site serves the same file at /DESIGN.md.",
+      'npm パッケージ @yasmro/schatten には DESIGN.md が入っている。Schatten のトークンと組み方の決まりを、Google が公開した DESIGN.md の形式で書いたファイルだ。Schatten を使うプロジェクトで AI エージェントに読ませると、公開トークンとコンポーネントで UI を組むよう伝えられる。インストールすると node_modules/@yasmro/schatten/DESIGN.md に置かれ、このサイトの /DESIGN.md でも同じファイルを読める。',
+    ),
+    link: l('Open DESIGN.md', 'DESIGN.md を開く'),
+  },
 }
 
 // ---- Color ----------------------------------------------------------------

@@ -45,11 +45,13 @@ Two mechanics that follow from "React components inside Astro":
 | `/components/` | index by category | installed package + `src/i18n/guides.ts` |
 | `/components/[slug]/` | side menu, demo, usage, guide, Storybook icon link | `guides.ts`, `ComponentDemo.tsx`, `GuideExample.tsx` |
 | `/brand/` | brand concept | `src/i18n/ui.ts` |
+| `/DESIGN.md` | the package's `DESIGN.md`, served unchanged (linked from `/foundations/`) | `src/pages/DESIGN.md.ts` + the package |
 
 Storybook is for verifying and testing behaviour, so the site links to it but does not
 send readers there for usage. A component the package ships without an entry in `guides.ts`
 and `ComponentDemo.tsx` fails the build, and so does a semantic colour or colour scale missing
-from `foundations.ts`; a library bump that adds one needs the entry.
+from `foundations.ts`; a library bump that adds one needs the entry. A package without
+`DESIGN.md` also fails the build.
 
 ## Gates
 

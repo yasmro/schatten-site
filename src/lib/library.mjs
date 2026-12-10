@@ -4,7 +4,7 @@
 //
 // Plain .mjs on purpose: scripts/check-storybook-links.mjs runs under bare
 // Node and must derive the SAME component list the pages render.
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
@@ -15,6 +15,25 @@ function distDir() {
   // `./schatten.css` is an unconditional export, so require.resolve sees it
   // even though the JS entries are `import`-only.
   return dirname(require.resolve('@yasmro/schatten/schatten.css'))
+}
+
+/**
+ * The package's `DESIGN.md` (Google's DESIGN.md format, for consumers' AI
+ * agents), served unchanged at `/DESIGN.md`. The library generates it from its
+ * token CSS; the site only republishes it. A package without it fails the
+ * build, as a component without a guide does.
+ *
+ * @returns {string}
+ */
+export function readDesignMd() {
+  const path = join(distDir(), '..', 'DESIGN.md')
+  if (!existsSync(path)) {
+    throw new Error(
+      `@yasmro/schatten ${libraryVersion()} ships no DESIGN.md (looked for ${path}). ` +
+        'The site publishes it at /DESIGN.md, so it needs a library release that includes it.',
+    )
+  }
+  return readFileSync(path, 'utf8')
 }
 
 /** Version of the installed library — what the site describes. */
