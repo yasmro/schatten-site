@@ -13,7 +13,8 @@
     "check": "astro check",
     "check:links": "node scripts/check-storybook-links.mjs",
     "lint": "biome check .",
-    "lint:fix": "biome check --write ."
+    "lint:fix": "biome check --write .",
+    "review:shots": "node scripts/capture-review-shots.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.1",
@@ -28,6 +29,7 @@
     "@biomejs/biome": "2.4.4",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "playwright": "1.65.1",
     "typescript": "~5.9.3"
   }
 }
