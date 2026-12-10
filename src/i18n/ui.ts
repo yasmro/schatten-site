@@ -590,8 +590,8 @@ export const ui: Record<Locale, Strings> = {
     detail: {
       usageTitle: '使い方',
       guideTitle: 'ガイドライン',
-      doLabel: 'Do',
-      dontLabel: 'Don’t',
+      doLabel: '良い例',
+      dontLabel: '悪い例',
       storybookCta: 'Storybook で開く',
       breadcrumbLabel: 'パンくずリスト',
       tabs: { overview: '概要', guidelines: 'ガイドライン', accessibility: 'アクセシビリティ' },
