@@ -61,6 +61,15 @@ pnpm check:links   # every /components link resolves on the deployed Storybook (
 pnpm build
 ```
 
+## Review
+
+`/review-pr [PR番号]` (`.claude/commands/review-pr.md`) reviews from two of the library's
+perspectives: design strategist (does the site convey Schatten's value) and branding artist
+(a fresh agent judges screenshots against `docs/brand-concept.md`). The staff-engineer
+perspective is left out.
+`pnpm review:shots` builds the site and captures the changed pages in en / ja × light / dark,
+with the deployed site as `before`, into the gitignored `.review-shots/`.
+
 ## Related
 
 - Library conventions (component API, CSS API, tokens): `.claude/rules/` in
