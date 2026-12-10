@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path'
 const require = createRequire(import.meta.url)
 
 /** Absolute path of the installed package's `dist/`. */
-function distDir() {
+export function distDir() {
   // `./schatten.css` is an unconditional export, so require.resolve sees it
   // even though the JS entries are `import`-only.
   return dirname(require.resolve('@yasmro/schatten/schatten.css'))

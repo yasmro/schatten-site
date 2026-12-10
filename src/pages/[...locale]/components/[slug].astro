@@ -1,27 +1,43 @@
 ---
-// One page per lv1 / lv2 the installed package ships: a live example, usage, the
-// guide (src/i18n/guides.ts), and an icon link to Storybook, which is where
-// behaviour is verified and tested.
+// One page per lv1 / lv2 the installed package ships, in three tabs:
+// - overview: live demo, variants (ComponentVariants.tsx), usage, and the props
+//   table generated from the package's type declarations (src/lib/props.ts)
+// - guidelines: the anatomy diagram (ComponentAnatomy.tsx + src/i18n/anatomy.ts),
+//   then src/i18n/guides.ts with Do / Don't panels
+// - accessibility: src/i18n/a11y.ts
+// plus an icon link to Storybook, which is where behaviour is verified and tested.
 //
-// Built from Schatten's React components, rendered to static HTML. Only the
-// demo hydrates. See CLAUDE.md.
+// Built from Schatten's React components, rendered to static HTML. The tab bar
+// and the demo hydrate; the variants and the tables do not. See CLAUDE.md.
 import {
   Badge,
   Card,
   CardContent,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Text,
 } from '@yasmro/schatten'
 import { ExternalLink } from 'lucide-react'
 import CodeBlock from '../../../components/CodeBlock.astro'
+import ComponentAnatomy, { isAnatomyMock } from '../../../components/ComponentAnatomy'
 import ComponentDemo from '../../../components/ComponentDemo'
+import ComponentVariants, { hasVariants } from '../../../components/ComponentVariants'
+import DetailTabs from '../../../components/DetailTabs'
 import DoDont from '../../../components/DoDont.astro'
 import GuideExample from '../../../components/GuideExample'
 import LinkButton from '../../../components/LinkButton'
 import SideNav from '../../../components/SideNav.astro'
 import Base from '../../../layouts/Base.astro'
+import { a11y, wcagCriteria } from '../../../i18n/a11y'
+import { anatomy } from '../../../i18n/anatomy'
 import { groupByCategory, guides } from '../../../i18n/guides'
 import { defaultLocale, type Locale, locales, localePath, ui } from '../../../i18n/ui'
 import { listComponents } from '../../../lib/library.mjs'
+import { propTables } from '../../../lib/props'
 import { storybookDocsUrl } from '../../../lib/storybook-links.mjs'
 
 export async function getStaticPaths() {
@@ -30,6 +46,12 @@ export async function getStaticPaths() {
     components.map(({ slug, name, level }) => {
       if (!guides[slug]) {
         throw new Error(`no guide for "${slug}" — add it to src/i18n/guides.ts`)
+      }
+      if (!a11y[slug]) {
+        throw new Error(`no accessibility notes for "${slug}" — add them to src/i18n/a11y.ts`)
+      }
+      if (!anatomy[slug]) {
+        throw new Error(`no anatomy for "${slug}" — add it to src/i18n/anatomy.ts`)
       }
       return {
         params: { locale: locale === defaultLocale ? undefined : locale, slug },
@@ -47,7 +69,14 @@ const { locale, slug, name, level } = Astro.props as {
 }
 const t = ui[locale]
 const guide = guides[slug]
-const navGroups = groupByCategory(await listComponents()).map(({ id, items }) => ({
+const access = a11y[slug]
+const parts = anatomy[slug]
+const components = await listComponents()
+const tables = propTables(
+  name,
+  components.map((c) => c.name),
+)
+const navGroups = groupByCategory(components).map(({ id, items }) => ({
   title: t.components.categories[id],
   items: items.map((item) => ({
     href: `${localePath(locale)}components/${item.slug}/`,
@@ -67,14 +96,19 @@ const navGroups = groupByCategory(await listComponents()).map(({ id, items }) =>
     <SideNav label={t.common.navComponents} groups={navGroups} />
     <main class="page detail">
     <section class="detail__intro">
-      <LinkButton
-        variant="tertiary"
-        size="sm"
-        href={`${localePath(locale)}components/`}
-        className="docs__back"
-      >
-        {t.detail.backLabel}
-      </LinkButton>
+      <nav aria-label={t.detail.breadcrumbLabel}>
+        <ol class="crumbs">
+          <li>
+            <a href={localePath(locale)}><Text as="span" size="sm" color="muted">Schatten</Text></a>
+          </li>
+          <li>
+            <a href={`${localePath(locale)}components/`}>
+              <Text as="span" size="sm" color="muted">{t.components.title}</Text>
+            </a>
+          </li>
+          <li aria-current="page"><Text as="span" size="sm">{name}</Text></li>
+        </ol>
+      </nav>
       <div class="detail__title">
         <Text as="h1" variant="heading" size="2xl" family="serif">{name}</Text>
         <Badge variant="neutral" appearance="outline" size="sm">
@@ -95,40 +129,205 @@ const navGroups = groupByCategory(await listComponents()).map(({ id, items }) =>
       </Text>
     </section>
 
-    <Card>
-      <CardContent className="detail__stage">
-        <ComponentDemo client:load slug={slug} copy={t.demo} />
-      </CardContent>
-    </Card>
+    <DetailTabs client:load labels={t.detail.tabs}>
+      <div slot="overview" class="detail__tab">
+        <Card>
+          <CardContent className="detail__stage">
+            <ComponentDemo client:load slug={slug} copy={t.demo} />
+          </CardContent>
+        </Card>
 
-    <section class="detail__section">
-      <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.usageTitle}</Text>
-      <CodeBlock code={guide.usage} lang="tsx" />
-    </section>
+        {
+          hasVariants(slug) && (
+            <section class="detail__section">
+              <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.variantsTitle}</Text>
+              <ComponentVariants client:visible slug={slug} copy={t.demo} labels={t.detail.variantLabels} />
+            </section>
+          )
+        }
 
-    <section class="detail__section">
-      <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.guideTitle}</Text>
-      {
-        guide.sections.map((section) => (
-          <article class="guide">
-            <Text as="h3" variant="heading" size="md">{section.title[locale]}</Text>
-            <ul class="guide__rules">
-              {section.rules.map((rule) => (
-                <li>
-                  <Text as="span" size="md" leading="relaxed" set:html={rule[locale]} />
-                </li>
-              ))}
-            </ul>
-            {section.example && (
-              <DoDont locale={locale}>
-                <GuideExample slot="dont" id={section.example} side="dont" copy={t.demo} />
-                <GuideExample slot="do" id={section.example} side="do" copy={t.demo} />
-              </DoDont>
+        <section class="detail__section">
+          <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.usageTitle}</Text>
+          <CodeBlock code={guide.usage} lang="tsx" />
+        </section>
+
+        <section class="detail__section">
+          <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.propsTitle}</Text>
+          <Text as="p" size="sm" color="muted" leading="relaxed" set:html={t.detail.propsLead} />
+          {
+            tables.map((table) => (
+              <div class="props">
+                {tables.length > 1 && (
+                  <Text as="h3" variant="heading" size="md"><code>{table.part}</code></Text>
+                )}
+                {table.rows.length > 0 ? (
+                  <div class="props__scroll">
+                    <Table size="sm">
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead scope="col">{t.detail.propsColumns.name}</TableHead>
+                          <TableHead scope="col">{t.detail.propsColumns.type}</TableHead>
+                          <TableHead scope="col">{t.detail.propsColumns.default}</TableHead>
+                          <TableHead scope="col">{t.detail.propsColumns.description}</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {table.rows.map((row) => (
+                          <TableRow>
+                            <TableCell>
+                              <span class="props__name">
+                                <code>{row.name}</code>
+                                {row.required && (
+                                  <Badge variant="warning" size="sm">{t.detail.propsRequired}</Badge>
+                                )}
+                              </span>
+                            </TableCell>
+                            <TableCell><code class="props__type">{row.type}</code></TableCell>
+                            <TableCell>{row.defaultValue ? <code>{row.defaultValue}</code> : '—'}</TableCell>
+                            <TableCell>
+                              <div class="props__doc">
+                                {row.doc.map((block) =>
+                                  block.type === 'p' ? (
+                                    <Text as="p" size="sm" leading="relaxed" set:html={block.html} />
+                                  ) : (
+                                    <ul>
+                                      {block.items.map((item) => (
+                                        <li><Text as="span" size="sm" leading="relaxed" set:html={item} /></li>
+                                      ))}
+                                    </ul>
+                                  ),
+                                )}
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <Text as="p" size="sm" color="muted">{t.detail.propsNone}</Text>
+                )}
+                {table.inheritsDom && (
+                  <Text as="p" size="sm" color="muted">{t.detail.propsInheritsDom}</Text>
+                )}
+              </div>
+            ))
+          }
+        </section>
+      </div>
+
+      <div slot="guidelines" class="detail__tab">
+        <section class="detail__section">
+          <div class="detail__intro">
+            <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.anatomyTitle}</Text>
+            <Text as="p" size="sm" color="muted">{t.detail.anatomyLead}</Text>
+          </div>
+          <figure class="anatomy">
+            <ComponentAnatomy slug={slug} copy={t.demo} parts={parts} />
+            {isAnatomyMock(slug) && (
+              <figcaption><Text as="span" size="sm" color="muted">{t.detail.anatomyMockNote}</Text></figcaption>
             )}
-          </article>
-        ))
-      }
-    </section>
+          </figure>
+          <ol class="anatomy__legend">
+            {parts.map((p, i) => (
+              <li data-anatomy-index={i}>
+                <span class="anatomy__num" aria-hidden="true">{i + 1}</span>
+                <div class="anatomy__entry">
+                  <span class="anatomy__name">
+                    <Text as="span" variant="heading" size="md">{p.name[locale]}</Text>
+                    {p.api && <code class="anatomy__api">{p.api}</code>}
+                  </span>
+                  <Text as="span" size="sm" leading="relaxed" color="muted" set:html={p.desc[locale]} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {
+          guide.sections.map((section) => (
+            <article class="guide">
+              <Text as="h2" variant="heading" size="xl" family="serif">{section.title[locale]}</Text>
+              <ul class="guide__rules">
+                {section.rules.map((rule) => (
+                  <li>
+                    <Text as="span" size="md" leading="relaxed" set:html={rule[locale]} />
+                  </li>
+                ))}
+              </ul>
+              {section.example && (
+                <DoDont locale={locale}>
+                  <GuideExample slot="dont" id={section.example} side="dont" copy={t.demo} />
+                  <GuideExample slot="do" id={section.example} side="do" copy={t.demo} />
+                </DoDont>
+              )}
+            </article>
+          ))
+        }
+      </div>
+
+      <div slot="accessibility" class="detail__tab">
+        <section class="detail__section">
+          <div class="detail__intro">
+            <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.a11yBuiltInTitle}</Text>
+            <Text as="p" size="sm" color="muted">{t.detail.a11yBuiltInLead}</Text>
+          </div>
+          <ul class="guide__rules">
+            {access.builtIn.map((item) => (
+              <li><Text as="span" size="md" leading="relaxed" set:html={item[locale]} /></li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="detail__section">
+          <div class="detail__intro">
+            <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.a11yYourJobTitle}</Text>
+            <Text as="p" size="sm" color="muted">{t.detail.a11yYourJobLead}</Text>
+          </div>
+          <ul class="guide__rules">
+            {access.yourJob.map((item) => (
+              <li><Text as="span" size="md" leading="relaxed" set:html={item[locale]} /></li>
+            ))}
+          </ul>
+        </section>
+
+        {
+          access.keys && access.keys.length > 0 && (
+            <section class="detail__section">
+              <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.a11yKeysTitle}</Text>
+              <Table size="sm">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead scope="col">{t.detail.a11yKeysColumns.key}</TableHead>
+                    <TableHead scope="col">{t.detail.a11yKeysColumns.action}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {access.keys.map(({ key, action }) => (
+                    <TableRow>
+                      <TableCell><kbd class="a11y__key">{key}</kbd></TableCell>
+                      <TableCell><Text as="span" size="sm" set:html={action[locale]} /></TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </section>
+          )
+        }
+
+        <section class="detail__section">
+          <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.a11yWcagTitle}</Text>
+          <ul class="a11y__wcag">
+            {access.wcag.map((id) => (
+              <li>
+                <Badge variant="neutral" appearance="outline" size="sm">{id}</Badge>
+                <Text as="span" size="sm">{wcagCriteria[id][locale]}</Text>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </DetailTabs>
     </main>
   </div>
 </Base>
@@ -187,6 +386,170 @@ const navGroups = groupByCategory(await listComponents()).map(({ id, items }) =>
     margin-top: var(--spacing-4);
   }
 
+  /* Breadcrumb */
+  .crumbs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: var(--spacing-2);
+    color: var(--color-foreground-subtle);
+  }
+
+  .crumbs a {
+    text-decoration: none;
+  }
+
+  .crumbs a:hover .st-text {
+    text-decoration: underline;
+  }
+
+  /* Tabs (DetailTabs.tsx) */
+  .detail__tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+  }
+
+  /* forceMount keeps every panel in the HTML; Radix marks the others inactive. */
+  .detail__panel[data-state='inactive'] {
+    display: none;
+  }
+
+  .detail__tab {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-10);
+  }
+
+  /* Variants (ComponentVariants.tsx) */
+  .variants {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .variants__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4) var(--spacing-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .variants__scroll,
+  .props__scroll {
+    overflow-x: auto;
+  }
+
+  /* Equal columns that fit the panel; the row label column is fixed. */
+  .variants__grid {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: calc(100% - 2 * var(--spacing-5));
+    min-width: 36rem;
+    margin: var(--spacing-2) var(--spacing-5) var(--spacing-4);
+  }
+
+  .variants__grid thead td:first-child,
+  .variants__grid tbody th {
+    width: 7rem;
+  }
+
+  .variants__grid th,
+  .variants__grid td {
+    padding: var(--spacing-3);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .variants__grid thead th {
+    font-weight: inherit;
+  }
+
+  .variants__grid tbody th {
+    font-weight: inherit;
+    white-space: nowrap;
+    padding-left: 0;
+  }
+
+  /* A full-width control in a one-column panel, kept to a field's width. */
+  .variants__field {
+    max-width: 16rem;
+  }
+
+  .variants__grid tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Props */
+  .props {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .props__name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    white-space: nowrap;
+  }
+
+  .props__scroll > .st-table {
+    min-width: 44rem;
+  }
+
+  .props__type {
+    display: inline-block;
+    min-width: 12rem;
+    overflow-wrap: anywhere;
+  }
+
+  .props__doc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .props__doc p,
+  .props__doc ul {
+    margin: 0;
+  }
+
+  .props__doc ul {
+    padding-left: var(--spacing-5);
+  }
+
+  /* Accessibility */
+  .a11y__key {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .a11y__wcag {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .a11y__wcag li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
   .guide__rules {
     list-style: disc;
     margin: 0;
@@ -195,4 +558,358 @@ const navGroups = groupByCategory(await listComponents()).map(({ id, items }) =>
     flex-direction: column;
     gap: var(--spacing-2);
   }
+
+  /* Anatomy: the stage leaves a band above and a gutter on the right for the
+     markers, which the script below positions over the measured parts. */
+  .anatomy {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .anatomy__stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 12rem;
+    padding: var(--spacing-16) var(--spacing-20);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-surface);
+    background: var(--color-background);
+    overflow: hidden;
+  }
+
+  @media (max-width: 40rem) {
+    .anatomy__stage {
+      padding-inline: var(--spacing-4) var(--spacing-16);
+    }
+  }
+
+  .anatomy__subject {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /*
+   * Mock helpers: the open state of an overlay built from Card / Button / Text,
+   * since a portal does not render on the server. Shared by the parts diagrams
+   * (ComponentAnatomy.tsx) and the Do / Don't panels (GuideExample.tsx).
+   */
+  .mock__wide {
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .mock__narrow {
+    width: 100%;
+    max-width: 18rem;
+  }
+
+  .mock__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .mock__stack--start {
+    align-items: flex-start;
+  }
+
+  .mock__stack--center {
+    align-items: center;
+  }
+
+  /* Raised above .st-card, which sets its own display and padding. */
+  .st-card.mock__dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding: var(--spacing-5);
+  }
+
+  .mock__dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+
+  .mock__dialog-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .mock__push {
+    margin-left: auto;
+  }
+
+  .mock__inline {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1-5);
+  }
+
+  .mock__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .st-card.mock__menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-width: 12rem;
+    padding: var(--spacing-1-5);
+  }
+
+  .mock__menu-label,
+  .mock__menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-1-5) var(--spacing-2);
+  }
+
+  .mock__menu-item--between {
+    justify-content: space-between;
+  }
+
+  .st-card.mock__bubble {
+    display: flex;
+    flex-direction: row;
+    min-width: 14rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-3);
+  }
+
+  .st-card.mock__bubble--long {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 18rem;
+    padding: var(--spacing-3);
+  }
+
+  /* Child options under a "select all" checkbox. */
+  .guide__indent {
+    padding-left: var(--spacing-6);
+  }
+
+  .mock__bar {
+    height: 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .mock__bar--short {
+    width: 60%;
+  }
+
+  .anatomy__marks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .anatomy__lines {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .anatomy__lines line {
+    stroke: var(--color-indigo);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .anatomy__lines rect {
+    fill: none;
+    stroke: var(--color-indigo);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .anatomy__lines circle {
+    fill: var(--color-indigo);
+  }
+
+  .anatomy__num {
+    display: inline-flex;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: var(--radius-full);
+    background: var(--color-indigo);
+    color: var(--color-indigo-foreground);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    font-weight: var(--font-bold);
+    line-height: 1;
+  }
+
+  .anatomy__marks .anatomy__num {
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  .anatomy__legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .anatomy__legend li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+
+  .anatomy__legend .anatomy__num {
+    margin-top: var(--spacing-0-5);
+  }
+
+  .anatomy__entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .anatomy__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-2);
+  }
 </style>
+
+<script>
+  // Draws the numbered markers of each anatomy diagram over the parts it
+  // measures, and redraws when the stage changes size — which includes the
+  // guidelines tab being shown, since a hidden stage measures zero.
+  type Side = 'top' | 'right' | 'bottom'
+  type Target = { sel: string; side?: Side; at?: number; frame?: boolean }
+
+  const BAND = 28 // centre of the top / bottom marker rows, from the stage edge
+  const GUTTER = 36 // centre of the right marker column, from the stage edge
+  const MIN_GAP = 28 // closest two markers on one side may sit
+  const FRAME_PAD = 0 // space between a framed part and its dashed outline
+  const SVG = 'http://www.w3.org/2000/svg'
+
+  function draw(stage: HTMLElement) {
+    const marks = stage.querySelector<HTMLElement>('.anatomy__marks')
+    const subject = stage.querySelector<HTMLElement>('.anatomy__subject')
+    if (!marks || !subject) return
+    marks.replaceChildren()
+    const box = stage.getBoundingClientRect()
+    if (box.width === 0) return
+    const targets: Target[] = JSON.parse(stage.dataset.targets ?? '[]')
+
+    const placed = targets.flatMap((target, index) => {
+      const part = subject.querySelector(target.sel)
+      if (!part) return []
+      const r = part.getBoundingClientRect()
+      // A framed part's line starts on its outline, so the outline is the edge.
+      const pad = target.frame ? FRAME_PAD : 0
+      const rect = {
+        left: r.left - box.left - pad,
+        top: r.top - box.top - pad,
+        right: r.right - box.left + pad,
+        bottom: r.bottom - box.top + pad,
+      }
+      const side = target.side ?? 'top'
+      const at = target.at ?? 0.5
+      // The point on the part the line starts from, along the edge facing the marker.
+      const anchor =
+        side === 'right'
+          ? rect.top + (rect.bottom - rect.top) * at
+          : rect.left + (rect.right - rect.left) * at
+      return [{ index, side, rect, anchor, pos: anchor, frame: target.frame ?? false }]
+    })
+
+    // Push markers on the same side apart; each keeps its own anchor.
+    for (const side of ['top', 'right', 'bottom'] as const) {
+      const row = placed.filter((p) => p.side === side).sort((a, b) => a.pos - b.pos)
+      for (let i = 1; i < row.length; i++) {
+        row[i].pos = Math.max(row[i].pos, row[i - 1].pos + MIN_GAP)
+      }
+    }
+
+    const svg = document.createElementNS(SVG, 'svg')
+    svg.setAttribute('class', 'anatomy__lines')
+    svg.setAttribute('width', String(box.width))
+    svg.setAttribute('height', String(box.height))
+    marks.append(svg)
+
+    for (const { rect, frame } of placed) {
+      if (!frame) continue
+      const outline = document.createElementNS(SVG, 'rect')
+      const attrs = {
+        x: rect.left,
+        y: rect.top,
+        width: rect.right - rect.left,
+        height: rect.bottom - rect.top,
+        rx: 4,
+      }
+      for (const [k, v] of Object.entries(attrs)) outline.setAttribute(k, String(v))
+      svg.append(outline)
+    }
+
+    for (const { index, side, rect, anchor, pos } of placed) {
+      const [x1, y1, x2, y2] =
+        side === 'top'
+          ? [anchor, rect.top, pos, BAND]
+          : side === 'bottom'
+            ? [anchor, rect.bottom, pos, box.height - BAND]
+            : [rect.right, anchor, box.width - GUTTER, pos]
+      const line = document.createElementNS(SVG, 'line')
+      for (const [k, v] of Object.entries({ x1, y1, x2, y2 })) line.setAttribute(k, String(v))
+      svg.append(line)
+      const dot = document.createElementNS(SVG, 'circle')
+      for (const [k, v] of Object.entries({ cx: x1, cy: y1, r: 2.5 })) dot.setAttribute(k, String(v))
+      svg.append(dot)
+
+      const num = document.createElement('span')
+      num.className = 'anatomy__num'
+      num.style.left = `${x2}px`
+      num.style.top = `${y2}px`
+      num.textContent = String(index + 1)
+      marks.append(num)
+    }
+  }
+
+  const stages = document.querySelectorAll<HTMLElement>('.anatomy__stage')
+
+  // A selector that matches nothing drops its marker silently, which happens
+  // when a library release renames a class. Report it once, on load, whether or
+  // not the guidelines tab is open; `pnpm review:shots` fails a page on it.
+  for (const stage of stages) {
+    const targets: Target[] = JSON.parse(stage.dataset.targets ?? '[]')
+    const subject = stage.querySelector('.anatomy__subject')
+    targets.forEach((target, index) => {
+      if (!subject?.querySelector(target.sel)) {
+        console.error(`[anatomy] marker ${index + 1}: no element matches "${target.sel}"`)
+      }
+    })
+  }
+
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) draw(entry.target as HTMLElement)
+  })
+  for (const stage of stages) observer.observe(stage)
+  document.fonts?.ready.then(() => {
+    for (const stage of stages) draw(stage)
+  })
+</script>

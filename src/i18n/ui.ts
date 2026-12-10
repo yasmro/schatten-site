@@ -1,3 +1,4 @@
+import type { VariantLabels } from '../components/ComponentVariants'
 import type { CategoryId } from './guides'
 
 // Site copy, both locales. Strings that carry inline markup (<code>…</code>)
@@ -108,12 +109,31 @@ interface ComponentsPage {
 }
 
 interface ComponentDetail {
-  backLabel: string
   usageTitle: string
   guideTitle: string
   doLabel: string
   dontLabel: string
   storybookCta: string
+  breadcrumbLabel: string
+  tabs: { overview: string; guidelines: string; accessibility: string }
+  anatomyTitle: string
+  anatomyLead: string
+  anatomyMockNote: string
+  variantsTitle: string
+  propsTitle: string
+  propsLead: Html
+  propsColumns: { name: string; type: string; default: string; description: string }
+  propsRequired: string
+  propsInheritsDom: string
+  propsNone: string
+  a11yBuiltInTitle: string
+  a11yBuiltInLead: string
+  a11yYourJobTitle: string
+  a11yYourJobLead: string
+  a11yKeysTitle: string
+  a11yKeysColumns: { key: string; action: string }
+  a11yWcagTitle: string
+  variantLabels: VariantLabels
 }
 
 /** Labels inside the live examples on the component pages. */
@@ -147,6 +167,9 @@ export interface DemoCopy {
   tableItem: string
   tableAmount: string
   toastTitle: string
+  toastBody: string
+  undo: string
+  close: string
   cardTitle: string
   cardBody: string
   /** BCP 47 tag for the date demos; `labels` below are in the same language. */
@@ -159,6 +182,26 @@ export interface DemoCopy {
   emptyTitle: string
   emptyBody: string
   newProject: string
+  // Do / Don't panels (GuideExample.tsx)
+  personName: string
+  initials: string
+  selectAll: string
+  importData: string
+  viewSamples: string
+  address: string
+  postalCode: string
+  city: string
+  amount: string
+  currencyUnit: string
+  deliveryDay: string
+  chooseDay: string
+  switchOn: string
+  navHome: string
+  navPricing: string
+  navBlog: string
+  updatedAt: string
+  tooltipLong: string
+  learnMore: string
 }
 
 interface Strings {
@@ -311,12 +354,46 @@ export const ui: Record<Locale, Strings> = {
         '<a href="%STORYBOOK%">Storybook</a> is where behavior is verified and tested. Each component page links to its own entry.',
     },
     detail: {
-      backLabel: 'All components',
       usageTitle: 'Usage',
       guideTitle: 'Guidelines',
       doLabel: 'Do',
       dontLabel: 'Don’t',
       storybookCta: 'Open in Storybook',
+      breadcrumbLabel: 'Breadcrumb',
+      tabs: { overview: 'Overview', guidelines: 'Guidelines', accessibility: 'Accessibility' },
+      anatomyTitle: 'Parts',
+      anatomyLead:
+        'The parts the component is made of, and the prop or sub-component that sets each one.',
+      anatomyMockNote:
+        'This component shows its content only once opened in the browser, so the diagram rebuilds the open state from Card, Button and similar components.',
+      variantsTitle: 'Variants',
+      propsTitle: 'Props',
+      propsLead:
+        'Generated at build time from the type declarations of the published package. Descriptions are the library’s TSDoc.',
+      propsColumns: { name: 'Prop', type: 'Type', default: 'Default', description: 'Description' },
+      propsRequired: 'required',
+      propsInheritsDom: 'Also accepts the attributes of the underlying HTML element.',
+      propsNone: 'No props of its own.',
+      a11yBuiltInTitle: 'Built into the component',
+      a11yBuiltInLead: 'Holds without extra work.',
+      a11yYourJobTitle: 'Your part',
+      a11yYourJobLead: 'What the page using the component must do.',
+      a11yKeysTitle: 'Keyboard',
+      a11yKeysColumns: { key: 'Key', action: 'Action' },
+      a11yWcagTitle: 'Related WCAG 2.2 success criteria',
+      variantLabels: {
+        state: 'state',
+        default: 'default',
+        disabled: 'disabled',
+        error: 'isError',
+        loading: 'isLoading',
+        readOnly: 'readOnly',
+        checked: 'checked',
+        unchecked: 'unchecked',
+        indeterminate: 'indeterminate',
+        withIcon: 'icon',
+        iconOnly: 'icon only',
+      },
     },
     demo: {
       save: 'Save',
@@ -348,6 +425,9 @@ export const ui: Record<Locale, Strings> = {
       tableItem: 'Item',
       tableAmount: 'Amount',
       toastTitle: 'Saved',
+      toastBody: 'Your team can see the changes now.',
+      undo: 'Undo',
+      close: 'Close',
       cardTitle: 'Usage',
       cardBody: '12 of 20 seats in use.',
       calendarLocale: 'en-US',
@@ -359,6 +439,26 @@ export const ui: Record<Locale, Strings> = {
       emptyTitle: 'No projects yet',
       emptyBody: 'Create a project to get started.',
       newProject: 'New project',
+      personName: 'Jane Doe',
+      initials: 'JD',
+      selectAll: 'Select all files',
+      importData: 'Import',
+      viewSamples: 'View samples',
+      address: 'Address',
+      postalCode: 'Postal code',
+      city: 'City',
+      amount: 'Amount',
+      currencyUnit: 'USD',
+      deliveryDay: 'Delivery day',
+      chooseDay: 'Choose a day',
+      switchOn: 'On',
+      navHome: 'Home',
+      navPricing: 'Pricing',
+      navBlog: 'Blog',
+      updatedAt: 'Updated Nov 14',
+      tooltipLong:
+        'Members can view and edit. Owners can also change billing and remove members. See the member settings for details.',
+      learnMore: 'Learn more',
     },
   },
   ja: {
@@ -488,12 +588,46 @@ export const ui: Record<Locale, Strings> = {
         '動作検証とテストは <a href="%STORYBOOK%">Storybook</a> で行う。各コンポーネントのページから、該当する項目へ移動できる。',
     },
     detail: {
-      backLabel: 'コンポーネント一覧',
       usageTitle: '使い方',
       guideTitle: 'ガイドライン',
-      doLabel: 'Do',
-      dontLabel: 'Don’t',
+      doLabel: '良い例',
+      dontLabel: '悪い例',
       storybookCta: 'Storybook で開く',
+      breadcrumbLabel: 'パンくずリスト',
+      tabs: { overview: '概要', guidelines: 'ガイドライン', accessibility: 'アクセシビリティ' },
+      anatomyTitle: 'パーツ',
+      anatomyLead:
+        'コンポーネントを構成するパーツと、各パーツを指定する Props またはサブコンポーネントを示す。',
+      anatomyMockNote:
+        'このコンポーネントは、ブラウザで操作して開いたときにだけ中身を表示する。このため図は開いた状態を Card や Button などで再現している。',
+      variantsTitle: 'バリエーション',
+      propsTitle: 'Props',
+      propsLead:
+        'この表は、公開されたパッケージの型定義から、ビルド時に生成している。説明はライブラリの TSDoc をそのまま載せているので、英語で表示する。',
+      propsColumns: { name: 'Prop', type: '型', default: '既定値', description: '説明' },
+      propsRequired: '必須',
+      propsInheritsDom: 'このほか、描画する HTML 要素の属性を受け取る。',
+      propsNone: '独自の Props はない。',
+      a11yBuiltInTitle: 'コンポーネントが満たしていること',
+      a11yBuiltInLead: '使う側で追加の実装は要らない。',
+      a11yYourJobTitle: '使う側で対応すること',
+      a11yYourJobLead: 'コンポーネントを使うページで実装する。',
+      a11yKeysTitle: 'キーボード操作',
+      a11yKeysColumns: { key: 'キー', action: '動作' },
+      a11yWcagTitle: '関連する WCAG 2.2 の達成基準',
+      variantLabels: {
+        state: '状態',
+        default: '標準',
+        disabled: 'disabled',
+        error: 'isError',
+        loading: 'isLoading',
+        readOnly: 'readOnly',
+        checked: 'オン',
+        unchecked: 'オフ',
+        indeterminate: '中間',
+        withIcon: 'アイコン付き',
+        iconOnly: 'アイコンのみ',
+      },
     },
     demo: {
       save: '保存',
@@ -512,8 +646,8 @@ export const ui: Record<Locale, Strings> = {
       menuDuplicate: '複製',
       dialogTitle: 'このプロジェクトを削除しますか?',
       dialogBody: 'この操作は取り消せません。',
-      optionA: 'Free',
-      optionB: 'Pro',
+      optionA: '無料プラン',
+      optionB: '有料プラン',
       tabA: 'アカウント',
       tabB: '請求',
       tabBodyA: 'アカウントの設定。',
@@ -525,6 +659,9 @@ export const ui: Record<Locale, Strings> = {
       tableItem: '項目',
       tableAmount: '金額',
       toastTitle: '保存しました',
+      toastBody: '変更がチームのメンバーにも表示されます。',
+      undo: '元に戻す',
+      close: '閉じる',
       cardTitle: '利用状況',
       cardBody: '20 席中 12 席を使用中。',
       calendarLocale: 'ja-JP',
@@ -536,6 +673,26 @@ export const ui: Record<Locale, Strings> = {
       emptyTitle: 'プロジェクトはまだありません',
       emptyBody: 'プロジェクトを作成して始めましょう。',
       newProject: '新しいプロジェクト',
+      personName: '山田 花子',
+      initials: '山田',
+      selectAll: 'すべてのファイル',
+      importData: 'インポート',
+      viewSamples: 'サンプルを見る',
+      address: '住所',
+      postalCode: '郵便番号',
+      city: '市区町村',
+      amount: '金額',
+      currencyUnit: '円',
+      deliveryDay: '配達の曜日',
+      chooseDay: '曜日を選択',
+      switchOn: 'オン',
+      navHome: 'ホーム',
+      navPricing: '料金',
+      navBlog: 'ブログ',
+      updatedAt: '11月14日に更新',
+      tooltipLong:
+        'メンバーは閲覧と編集ができます。オーナーは請求の変更とメンバーの削除もできます。詳しくはメンバーの設定を見てください。',
+      learnMore: '詳しく見る',
     },
   },
 }
