@@ -346,11 +346,11 @@ const stages: Record<string, Stage> = {
   fieldset: {
     render: (copy) => (
       <div className="mock__wide">
-        <FieldSet legend={copy.name} description={copy.hint} error={copy.errorMessage}>
-          <Field label={copy.optionA} flexGrow={1}>
+        <FieldSet legend={copy.address} description={copy.hint} error={copy.errorMessage}>
+          <Field label={copy.postalCode} flexGrow={1}>
             <Input />
           </Field>
-          <Field label={copy.optionB} flexGrow={1}>
+          <Field label={copy.city} flexGrow={1}>
             <Input />
           </Field>
         </FieldSet>
