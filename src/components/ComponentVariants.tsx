@@ -42,25 +42,8 @@ import {
   Textarea,
 } from '@yasmro/schatten'
 import { ArrowRight, Inbox, Plus, Search, Trash2 } from 'lucide-react'
-import { type ComponentProps, type ReactNode, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
-
-type CheckedState = boolean | 'indeterminate'
-
-/**
- * A Checkbox whose state is held here and passed as `checked`. Schatten 1.2.0
- * picks the minus mark from the `checked` prop only, so an uncontrolled
- * `defaultChecked="indeterminate"` draws a tick.
- */
-function StatefulCheckbox({
-  initial = false,
-  ...props
-}: Omit<ComponentProps<typeof Checkbox>, 'checked' | 'defaultChecked'> & {
-  initial?: CheckedState
-}) {
-  const [checked, setChecked] = useState<CheckedState>(initial)
-  return <Checkbox {...props} checked={checked} onCheckedChange={setChecked} />
-}
 
 /** One axis-by-axis grid. `columns` labels the cells of every row. */
 export interface VariantPanel {
@@ -246,11 +229,11 @@ const builders: Record<string, Builder> = {
       rows: sizes.map((s) => ({
         label: s,
         cells: [
-          <StatefulCheckbox key="u" size={s} aria-label={copy.terms} />,
-          <StatefulCheckbox key="c" size={s} initial aria-label={copy.terms} />,
-          <StatefulCheckbox key="i" size={s} initial="indeterminate" aria-label={copy.terms} />,
-          <StatefulCheckbox key="d" size={s} disabled initial aria-label={copy.terms} />,
-          <StatefulCheckbox key="e" size={s} isError aria-label={copy.terms} />,
+          <Checkbox key="u" size={s} aria-label={copy.terms} />,
+          <Checkbox key="c" size={s} defaultChecked aria-label={copy.terms} />,
+          <Checkbox key="i" size={s} defaultChecked="indeterminate" aria-label={copy.terms} />,
+          <Checkbox key="d" size={s} disabled defaultChecked aria-label={copy.terms} />,
+          <Checkbox key="e" size={s} isError aria-label={copy.terms} />,
         ],
       })),
     },
