@@ -1,0 +1,28 @@
+---
+// The head of one chapter in part 2 of the brand page: one large statement
+// of what the element is, then where it comes from and why (brand-concept §2.4).
+// The figure that shows the values follows in the page, not here.
+import { Text } from '@yasmro/schatten'
+
+interface Props {
+  /** 1-based chapter number, shown beside the label. */
+  index: number
+  label: string
+  statement: string
+  sourceLabel: string
+  source: string
+  /** Authored constant with inline markup. */
+  reason: string
+}
+
+const { index, label, statement, sourceLabel, source, reason } = Astro.props
+---
+
+<div class="brand__eyebrow">
+  <Text as="span" variant="label" size="xs" color="muted" className="brand__label">
+    {String(index).padStart(2, '0')} · {label}
+  </Text>
+</div>
+<Text as="h2" variant="heading" size="2xl" family="serif" leading="snug" className="brand__statement">{statement}</Text>
+<Text as="p" size="xs" color="muted" leading="relaxed" className="brand__source">{sourceLabel}: {source}</Text>
+<Text as="p" leading="loose" className="brand__reason" set:html={reason} />

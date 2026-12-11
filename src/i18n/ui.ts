@@ -40,18 +40,59 @@ interface Landing {
   calloutNote: Html
 }
 
+interface Keyword {
+  word: string
+  /** The same word in the other language, shown small beside it. */
+  gloss: string
+  meaning: string
+}
+
+/** One chapter of part 2. `statement` says what the element is, for the reader; it is not the heading of the principle (brand-concept §2.4) it stands for. `source` and `reason` carry that. */
+interface Chapter {
+  label: string
+  statement: string
+  source: string
+  reason: Html
+  /** Link text to the foundations page that lists every value. */
+  more: string
+}
+
+// The page follows brand-concept §6: part 1 the brand (statement, story,
+// keywords), part 2 the elements (color, type), part 3 in use.
+/** A sub-heading inside a chapter, with the sentences under it. */
+interface Part {
+  title: string
+  lead: Html
+}
+
 interface Brand {
   metaDescription: string
   pageTitle: string
   thesis: Html
-  /** Plain-language origin statement: the German name, the source essay, the design intent. Deliberately unpoetic — sits under `thesis`, not instead of it. */
-  origin: Html
   gradationPaper: string
   gradationInk: string
+  navLabel: string
 
-  colorLabel: string
-  colorTitle: string
-  colorLead: Html
+  storyLabel: string
+  /** What Schatten set out to express, where its way of seeing comes from, and the name. */
+  story: readonly [Html, Html, Html]
+
+  keywordsLabel: string
+  keywordsLead: string
+  /** 簡素 / 階調 / 移ろい / 手の跡 — brand-concept §2.5, in the order of the parts they point at. */
+  keywords: readonly [Keyword, Keyword, Keyword, Keyword]
+
+  sourceLabel: string
+  /** Part 2 has two chapters, color and type. Shadow and the seasons are parts of color. */
+  color: Chapter
+  /** 朱 and 藍. */
+  colorTheme: Part
+  /** 墨 and 和紙, and shadow drawn in their tones. */
+  colorBase: Part
+  /** The eight seasonal themes. */
+  colorSeasons: Part
+  type: Chapter
+
   /** 朱 / 墨 / 和紙 / 藍 — name, romanised primitive, role. */
   colorSwatches: readonly [
     { name: string; token: string; role: string },
@@ -59,35 +100,25 @@ interface Brand {
     { name: string; token: string; role: string },
     { name: string; token: string; role: string },
   ]
-  warmCoolTitle: string
-  warmCoolLead: Html
-  warmLabel: string
-  coolLabel: string
-  achromaticLabel: string
-  chromaticLabel: string
-  mirrorTitle: string
-  mirrorLead: Html
-  chromaticRampTitle: string
-  oklchNote: Html
-
-  seasonsLabel: string
-  seasonsTitle: string
-  seasonsLead: Html
   seasonNames: readonly [string, string, string, string, string, string, string, string]
-  seasonsNote: string
-
-  typeLabel: string
-  typeTitle: string
-  typeLead1: Html
-  typeLead2: Html
   faceSansRole: string
   faceSerifRole: string
   faceSampleLatin: string
   faceSampleJa: string
-  scaleTitle: string
-  scaleLead: Html
-  scaleSample: string
-  roleNote: Html
+  faceSansWhy: string
+  faceSerifWhy: string
+
+  actionLabel: string
+  actionStatement: string
+  actionLead: string
+  actionMore: string
+  sampleBadge: string
+  sampleTitle: string
+  sampleBody: string
+  samplePrimary: string
+  sampleSecondary: string
+  sampleNoteTitle: string
+  sampleNoteBody: string
 }
 
 interface ComponentsPage {
@@ -255,23 +286,81 @@ export const ui: Record<Locale, Strings> = {
     brand: {
       pageTitle: 'Brand Concept',
       metaDescription:
-        'Schatten brand concept — shadow as the gradation between paper and ink: sumi, washi, vermillion, indigo, and the eight seasonal markers.',
+        'Schatten brand concept — shadow as the gradation between paper and ink: what it takes from calligraphy, wabi-sabi, and In Praise of Shadows.',
       thesis:
         'Shadow is not the absence of light.<br>It is the <em>gradation</em> that arises between paper and ink.',
-      origin:
-        'Schatten is German for “shadow.” It implements the portfolio site’s brand concept, <em>In Praise of Shadows</em> (Jun’ichirō Tanizaki), as component-level design tokens instead of page-level visuals.',
       gradationPaper: 'paper · washi',
       gradationInk: 'ink · shadow',
+      navLabel: 'On this page',
 
-      colorLabel: 'Color',
-      colorTitle: 'Four colors, named in Japanese',
-      colorLead:
-        'Schatten’s primitives carry Japanese names. The values below are the real v1.0.0 tokens (<a href="https://github.com/yasmro/schatten/blob/v1.0.0/src/core/tokens/primitives.css"><code>src/core/tokens/primitives.css</code></a> in <code>yasmro/schatten</code>).',
+      storyLabel: 'Story',
+      story: [
+        'What Schatten set out to express is Japanese aesthetics, calligraphy first among them. It turns the depth of ink, the white of paper, and the vermillion of a seal into UI tokens.',
+        'Its way of seeing comes from wabi-sabi and from <em>In Praise of Shadows</em> by Jun’ichirō Tanizaki. That essay sees shadow as gradation, not as the absence of light.',
+        'The name follows from it: Schatten is German for “shadow.”',
+      ],
+
+      keywordsLabel: 'Keywords',
+      keywordsLead:
+        'Four words describe its character. Each one leads to a part of the page below.',
+      keywords: [
+        {
+          word: 'Simplicity',
+          gloss: '簡素',
+          meaning: 'Few colors, and one meaning for each.',
+        },
+        {
+          word: 'Gradation',
+          gloss: '階調',
+          meaning: 'Difference is drawn in the tones between white and black, not in the two ends.',
+        },
+        {
+          word: 'Transience',
+          gloss: '移ろい',
+          meaning: 'Color changes with the season. Legibility does not.',
+        },
+        {
+          word: 'Trace of the hand',
+          gloss: '手の跡',
+          meaning: 'Typefaces that keep a sense of handwork.',
+        },
+      ],
+
+      sourceLabel: 'Source',
+      color: {
+        label: 'Color',
+        statement: 'Calligraphy’s colors, chosen from Japan’s traditional colors.',
+        source: 'The tools of calligraphy, and the shadow of In Praise of Shadows',
+        reason:
+          'There are four colors, all chosen from Japan’s traditional colors. The palette is kept small, and each color holds one meaning.',
+        more: 'Every color, in Foundations',
+      },
+      colorTheme: {
+        title: 'Theme colors',
+        lead: 'Vermillion is calligraphy’s red (the seal paste under a signature, the ink of a teacher’s corrections) and also the red of shrine gates and lacquer. Indigo is the color of indigo dyeing, set on the everyday side against ceremonial vermillion. Vermillion is the brand color; danger is signalled by a separate red.',
+      },
+      colorBase: {
+        title: 'Base colors',
+        lead: 'Sumi and washi are the ink and paper of calligraphy: ink for text and foreground, paper for surfaces and ground. Shadow is drawn in their tones, not through the darkness of a <code>box-shadow</code>. The two match in lightness and chroma on all eleven steps; only the hue differs. Ink leans cool at hue 250, paper leans warm at hue 70.',
+      },
+      colorSeasons: {
+        title: 'Seasonal color patterns',
+        lead: 'Color changes with the time of year. The year is divided at eight of the twenty-four solar terms: the four beginnings (of spring, summer, autumn, and winter) and the two solstices and two equinoxes. A season changes hue and chroma only. Lightness does not change, so legibility is the same in every season.',
+      },
+      type: {
+        label: 'Type',
+        statement: 'Typefaces chosen to suit calligraphy.',
+        source: 'Calligraphy',
+        reason:
+          'The serif role uses faces whose strokes vary in weight and keep a sense of handwork; EB Garamond is based on letterforms written with a pen. The sans role uses faces that are plain and restrained. In both roles a Latin face is paired with a Japanese face in one stack.',
+        more: 'Sizes and leading, in Foundations',
+      },
+
       colorSwatches: [
         {
           name: 'Vermillion',
           token: '朱 · vermillion',
-          role: 'The brand’s heat. The vermillion of shrine gates, seals, and lacquer.',
+          role: 'The brand color. Calligraphy’s red, and the red of shrine gates and lacquer.',
         },
         {
           name: 'Sumi ink',
@@ -286,27 +375,9 @@ export const ui: Record<Locale, Strings> = {
         {
           name: 'Indigo',
           token: '藍 · indigo',
-          role: 'The second brand color. Ink that carries chroma.',
+          role: 'The second brand color. The color of indigo dyeing.',
         },
       ],
-      warmCoolTitle: 'Ink runs cool, paper runs warm — at identical chroma',
-      warmCoolLead:
-        '<code>sumi</code> and <code>alabaster</code> share the same lightness and the same chroma; <strong>only the hue differs, 250 against 70</strong>. Both read as near-neutral, yet ink tilts blue and paper tilts yellow.',
-      warmLabel: 'warm',
-      coolLabel: 'cool',
-      achromaticLabel: 'achromatic',
-      chromaticLabel: 'chromatic',
-      mirrorTitle: 'All eleven steps are mirrored',
-      mirrorLead:
-        'This is not a fact about the <code>-500</code> rung alone. <strong>Every one of the eleven steps matches in lightness and chroma; only the hue parts.</strong> Ink and paper share one ladder.',
-      chromaticRampTitle: 'The chromatic pair has the same eleven steps',
-      oklchNote:
-        'Everything is defined in OKLCH. The space is perceptually uniform, so “the same lightness” holds <strong>to the eye</strong>, not merely in the arithmetic.',
-
-      seasonsLabel: 'Seasons',
-      seasonsTitle: 'Eight seasons, one lightness',
-      seasonsLead:
-        'A season (a Special theme) swaps only the <code>--color-theme-*</code> ramp. Every 500 rung sits at L 64%, every 700 rung at L 46% — hue and chroma move, nothing else. The dates match the classical <strong>eight markers</strong>: the four beginnings and the two solstices and equinoxes.',
       seasonNames: [
         'Spring begins',
         'Spring equinox',
@@ -317,25 +388,25 @@ export const ui: Record<Locale, Strings> = {
         'Winter begins',
         'Winter solstice',
       ],
-      seasonsNote:
-        'Seasons turn; legibility does not. The eight markers carry color alone and never touch the lightness ladder.',
-
-      typeLabel: 'Type',
-      typeTitle: 'Speaking two languages at once',
-      typeLead1:
-        'The <strong>structure</strong> is Western engineering vocabulary — shadcn, Radix, OKLCH, BEM, CVA. The <strong>surface</strong> is Japanese aesthetic vocabulary — vermillion, ink, washi, indigo, the eight markers. Neither decorates the other.',
-      typeLead2:
-        'That duality is not confined to names and colors; it is implemented in the typesetting. Both the sans and the serif role <strong>pair a Latin face with a Japanese face</strong> into a single stack. Being bilingual is the default state.',
       faceSansRole: 'sans — UI and body',
       faceSerifRole: 'serif — headings and long form',
       faceSampleLatin: 'Paper &amp; Ink',
       faceSampleJa: '紙と墨',
-      scaleTitle: 'Eight sizes, six leadings',
-      scaleLead:
-        'Sizes come from <code>--text-*</code>, leading from <code>--leading-*</code> — public tokens, all in <code>rem</code>.',
-      scaleSample: 'Typography 文字組み',
-      roleNote:
-        'Note that <strong>body / label / heading are not CSS variables</strong>. Size, leading, and weight are three properties, and a single <code>var()</code> cannot carry three — so the roles bind to the <code>.st-text--*</code> class rules instead.',
+      faceSansWhy: 'Plain and restrained',
+      faceSerifWhy: 'Strokes vary in weight; a sense of handwork',
+
+      actionLabel: 'Schatten in Action',
+      actionStatement: 'These colors and typefaces become components.',
+      actionLead:
+        'The sample below is made of the React components as shipped. No color or typeface was added for this page.',
+      actionMore: 'See every component',
+      sampleBadge: 'Draft',
+      sampleTitle: 'Autumn exhibition',
+      sampleBody: 'Twelve works on paper. Opens on the first day of autumn.',
+      samplePrimary: 'Publish',
+      sampleSecondary: 'Preview',
+      sampleNoteTitle: 'Two works have no caption yet',
+      sampleNoteBody: 'Add captions before you publish.',
     },
     components: {
       pageTitle: 'Components',
@@ -512,22 +583,80 @@ export const ui: Record<Locale, Strings> = {
     },
     brand: {
       pageTitle: 'ブランドコンセプト',
-      metaDescription: 'Schatten のブランドコンセプト。紙と墨の階調、朱・墨・和紙・藍、八節。',
+      metaDescription:
+        'Schatten のブランドコンセプト。紙と墨の階調。書道、わびさび、『陰翳礼讃』から取ってきたもの。',
       thesis: '影は、光の不在ではなく、<br>紙と墨のあいだの<em>階調</em>である。',
-      origin:
-        'Schatten はドイツ語で「影」。ポートフォリオサイトのコンセプト『陰翳礼讃』(谷崎潤一郎)を、コンポーネント単位のデザイントークンとして実装した。',
       gradationPaper: '紙 · 和紙',
       gradationInk: '墨 · 影',
+      navLabel: 'このページの目次',
 
-      colorLabel: '色',
-      colorTitle: '和の名前を持つ四色',
-      colorLead:
-        '色名は和の語彙に由来する。数値は v1.0.0 のトークン(<code>yasmro/schatten</code> の <a href="https://github.com/yasmro/schatten/blob/v1.0.0/src/core/tokens/primitives.css"><code>src/core/tokens/primitives.css</code></a>)。',
+      storyLabel: 'ストーリー',
+      story: [
+        'Schatten が表したかったのは、書道をはじめとする日本の美。墨の濃淡と、紙の白と、落款の朱を、UI のトークンに置き換えた。',
+        '考え方は、わびさびと『陰翳礼讃』(谷崎潤一郎)から取った。『陰翳礼讃』は、陰影を光の不在ではなく階調として見る。',
+        '名前もここから付けた。Schatten は、ドイツ語で「影」。',
+      ],
+
+      keywordsLabel: 'キーワード',
+      keywordsLead: 'Schatten の性格を表す言葉は 4 つ。それぞれが、下の節につながる。',
+      keywords: [
+        {
+          word: '簡素',
+          gloss: 'Simplicity',
+          meaning: '色数を少なくし、一色に一つの意味を持たせる。',
+        },
+        {
+          word: '階調',
+          gloss: 'Gradation',
+          meaning: '差を、白と黒ではなく、あいだの濃淡でつける。',
+        },
+        {
+          word: '移ろい',
+          gloss: 'Transience',
+          meaning: '季節で色が変わっても、読みやすさは変わらない。',
+        },
+        {
+          word: '手の跡',
+          gloss: 'Trace of the hand',
+          meaning: '手仕事の名残を感じさせる書体を選ぶ。',
+        },
+      ],
+
+      sourceLabel: '由来',
+      color: {
+        label: '色',
+        statement: '日本の伝統色から、書道の色を選んだ。',
+        source: '書道の道具と、『陰翳礼讃』の陰影',
+        reason:
+          '色は四つ。どれも、日本の伝統色から選んだ。色数を少なくし、一色に一つの意味を持たせている。',
+        more: 'すべての色は、ファンデーションへ',
+      },
+      colorTheme: {
+        title: 'テーマカラー',
+        lead: '朱は、書道の朱(落款の印泥、添削の朱墨)で、鳥居と漆の朱でもある。藍は藍染の色で、日常の側の色として、儀礼の側の朱と対にした。朱はブランドの色で、危険を示す色には別の紅を使う。',
+      },
+      colorBase: {
+        title: 'ベースカラー',
+        lead: '墨と和紙は、書の墨と紙。墨を文字と前景に、和紙を面と背景に使う。陰影は、<code>box-shadow</code> の濃さではなく、墨と和紙の濃淡で表す。墨と和紙は、11 段すべてで明度と彩度が同じで、色相だけが違う。墨は寒色の 250、和紙は暖色の 70。',
+      },
+      colorSeasons: {
+        title: '季節をテーマとしたカラーパターン',
+        lead: '時季に合わせて、色が変わる。区切りは、二十四節気のうちの八つで、四立(立春・立夏・立秋・立冬)と二至二分(春分・秋分・夏至・冬至)。季節は色相と彩度だけを変える。明度は変えないので、どの季節でも読みやすさは同じ。',
+      },
+      type: {
+        label: '書体',
+        statement: '書道の雰囲気に合う書体を選んだ。',
+        source: '書道',
+        reason:
+          'serif には、線の太さに強弱があり、手仕事の名残を感じさせる書体を選んだ。EB Garamond は、ペンで書いた字形に基づく。sans には、装飾が少なく控えめな書体を選んだ。sans も serif も、欧文と和文を対にしてひとつのスタックにしている。',
+        more: 'サイズと行送りは、ファンデーションへ',
+      },
+
       colorSwatches: [
         {
           name: '朱',
           token: 'vermillion',
-          role: '第一のブランドカラー。鳥居・印章・漆の朱。',
+          role: 'ブランドの色。書道の朱で、鳥居と漆の朱でもある。',
         },
         {
           name: '墨',
@@ -542,46 +671,29 @@ export const ui: Record<Locale, Strings> = {
         {
           name: '藍',
           token: 'indigo',
-          role: '第二のブランドカラー。墨に近い色相で彩度が高い。',
+          role: '第二のブランドの色。藍染の色。',
         },
       ],
-      warmCoolTitle: '墨は寒色、紙は暖色',
-      warmCoolLead:
-        '<code>sumi</code> と <code>alabaster</code> は明度も彩度も同じで、<strong>色相だけが 250 と 70 で正反対</strong>。墨は青みに、紙は黄みに寄る。',
-      warmLabel: '暖 · warm',
-      coolLabel: '寒 · cool',
-      achromaticLabel: '無彩 C≈0.01',
-      chromaticLabel: '有彩',
-      mirrorTitle: '全 11 段で明度と彩度が同じ',
-      mirrorLead:
-        '<code>-500</code> だけではない。違うのは<strong>色相だけ</strong>で、墨と和紙は同じ階調を持つ。',
-      chromaticRampTitle: '有彩の二色も 11 段',
-      oklchNote:
-        'すべて OKLCH で定義している。数値の明度が同じなら、<strong>見た目の明るさも揃う</strong>。',
-
-      seasonsLabel: '季節',
-      seasonsTitle: '八つの季節は明度が同じ',
-      seasonsLead:
-        '季節テーマは <code>--color-theme-*</code> だけを替える。500 段は L 64%、700 段は L 46% で固定で、変わるのは色相と彩度だけ。区切りの日付は<strong>八節</strong>(四立と二至二分)と同じ。',
       seasonNames: ['立春', '春分', '立夏', '夏至', '立秋', '秋分', '立冬', '冬至'],
-      seasonsNote: '明度を変えないので、どの季節でも読みやすさは同じ。',
-
-      typeLabel: '書体',
-      typeTitle: '構造は西洋の工学、表層は和の美学',
-      typeLead1:
-        '<strong>構造</strong>は西洋の工学語彙(shadcn / Radix / OKLCH / BEM / CVA)、<strong>表層</strong>は和の美学語彙(朱・墨・和紙・藍・八節)。どちらも他方の装飾ではない。',
-      typeLead2:
-        'sans も serif も、<strong>欧文と和文のフェイスを対にして</strong>ひとつのスタックにしている。',
       faceSansRole: 'sans — UI・本文',
       faceSerifRole: 'serif — 見出し・長文',
       faceSampleLatin: 'Paper &amp; Ink',
       faceSampleJa: '紙と墨',
-      scaleTitle: 'サイズは 8 段、行送りは 6 段',
-      scaleLead:
-        'サイズは <code>--text-*</code>、行送りは <code>--leading-*</code>。いずれも <code>rem</code> 基準の公開トークン。',
-      scaleSample: '文字組み Typography',
-      roleNote:
-        '<strong>body / label / heading は CSS 変数ではない</strong>。サイズ・行送り・ウェイトの 3 つを 1 つの <code>var()</code> で表せないので、<code>.st-text--*</code> のクラスにまとめている。',
+      faceSansWhy: '装飾が少なく、控えめ',
+      faceSerifWhy: '線の太さに強弱があり、手仕事の名残がある',
+
+      actionLabel: '使用例',
+      actionStatement: 'この色と書体で、コンポーネントを組む。',
+      actionLead:
+        '下の見本は、配布している React コンポーネントをそのまま並べたもの。このページのための色や書体は足していない。',
+      actionMore: 'すべてのコンポーネントを見る',
+      sampleBadge: '下書き',
+      sampleTitle: '秋の展示',
+      sampleBody: '紙の作品 12 点。立秋に公開する。',
+      samplePrimary: '公開する',
+      sampleSecondary: 'プレビュー',
+      sampleNoteTitle: '説明文のない作品が 2 点ある',
+      sampleNoteBody: '公開する前に、説明文を足す。',
     },
     components: {
       pageTitle: 'コンポーネント',
