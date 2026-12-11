@@ -81,8 +81,8 @@ export const foundationPages = [
       '時間の尺度、用途別の名前、動きを入れない場面。',
     ),
     lead: l(
-      'Enter and exit timing comes from a three-step duration scale. Pick a duration by what the motion is for, not by a millisecond count.',
-      '表示と非表示の時間は 3 段階の尺度から取る。ミリ秒の数値ではなく、動きの目的で選ぶ。',
+      'Enter and exit motion takes its timing from a three-step duration scale and two easing curves. Pick a token by what the motion is for, not by a millisecond count.',
+      'Enter と Exit の動きは 3 段階の時間の尺度と 2 つのイージングから取る。ミリ秒の数値ではなく動きの目的でトークンを選ぶ。',
     ),
   },
   {
@@ -557,8 +557,11 @@ export const typeFaces: readonly { token: string; name: string; note: Localized 
   },
   {
     token: '--font-mono',
-    name: 'System monospace',
-    note: l('For code and technical content.', 'コードや技術的な内容に使う。'),
+    name: 'Fira Code / M PLUS 1 Code',
+    note: l(
+      'For code and technical content. Load both faces yourself; otherwise it falls back to the system monospace stack. A full-width glyph is about 1.57 half-widths wide, not 2, so lines that mix Japanese and Latin do not line up in columns.',
+      'コードや技術的な内容に使う。どちらのフォントも利用側で読み込む。読み込まないとシステムの等幅フォントになる。全角 1 文字の幅は半角 2 文字分ではなく約 1.57 文字分なので、和文と欧文が混ざる行は桁がそろわない。',
+    ),
   },
 ]
 
@@ -621,15 +624,20 @@ export const spacingPage = {
 
 // ---- Radius / Elevation ---------------------------------------------------
 
+/**
+ * A semantic token on the Radius / Elevation / Motion pages. Which components
+ * use it is not written here: SemanticSteps.astro reads it from the package's
+ * per-component CSS, so it cannot fall behind a library release.
+ */
 export interface SemanticStep {
   name: string
-  applied: boolean
   use: Localized
 }
 
 export const statusLabels = {
   applied: l('Applied', '適用済み'),
   defined: l('Defined only', '定義のみ'),
+  usedBy: l('Used by', '使うコンポーネント'),
 }
 
 export const radiusPage = {
@@ -646,24 +654,15 @@ export const radiusPage = {
   semantic: [
     {
       name: '--radius-pill',
-      applied: true,
-      use: l('Chips and toggles: Badge, Radio, Switch', 'チップやトグル: Badge、Radio、Switch'),
+      use: l('Chips and toggles', 'チップやトグル'),
     },
     {
       name: '--radius-control',
-      applied: false,
-      use: l(
-        'Buttons and text inputs. Button and Input are square today',
-        'ボタンとテキスト入力。現在の Button と Input は角が四角い',
-      ),
+      use: l('Buttons and text inputs', 'ボタンとテキスト入力'),
     },
     {
       name: '--radius-surface',
-      applied: false,
-      use: l(
-        'Larger floating surfaces. Dialog and Select content are square today',
-        '浮いて表示される大きな面。現在の Dialog と Select の中身は角が四角い',
-      ),
+      use: l('Larger floating surfaces', '浮いて表示される大きな面'),
     },
   ] satisfies SemanticStep[],
 }
@@ -682,7 +681,6 @@ export const elevationPage = {
   semantic: [
     {
       name: '--shadow-card',
-      applied: true,
       use: l(
         'Resting content cards. The lowest elevation',
         'ページに置かれたコンテンツのカード。エレベーションは最も低い',
@@ -690,15 +688,13 @@ export const elevationPage = {
     },
     {
       name: '--shadow-popover',
-      applied: true,
       use: l(
-        'Transient floating content: Tooltip, Select content',
-        '一時的に浮かぶ内容: Tooltip、Select の中身',
+        'Transient floating content. The value is none: a border and a surface step set these apart, not a shadow',
+        '一時的に浮かぶ内容。値は none で、影ではなく枠線と面の色の違いで周りと分ける',
       ),
     },
     {
       name: '--shadow-toast',
-      applied: true,
       use: l(
         'Notifications that overlay content but are not modal',
         '内容に重なるが、モーダルではない通知',
@@ -706,10 +702,9 @@ export const elevationPage = {
     },
     {
       name: '--shadow-modal',
-      applied: true,
       use: l(
-        'Focus-trapping surfaces: Dialog. The highest elevation today',
-        'フォーカスを閉じ込める面: Dialog。エレベーションは現在最も高い',
+        'Focus-trapping surfaces. The highest elevation today',
+        'フォーカスを閉じ込める面。今あるトークンの中で、エレベーションが最も高い',
       ),
     },
   ] satisfies SemanticStep[],
@@ -747,29 +742,66 @@ export const motionPage = {
   ),
   semanticTitle: l('By intent', '用途別'),
   semanticLead: l(
-    'The <code>--motion-*</code> tokens are named aliases of the steps. They are defined only: hover transitions are still hardcoded in components, and enter and exit use <code>--st-duration-*</code>. The values carry no easing, so specify your own.',
-    '<code>--motion-*</code> は各段階に用途の名前を付けた別名である。現時点では定義のみで、コンポーネントのホバーは固定値、表示と非表示は <code>--st-duration-*</code> を使っている。値にイージングは含まれないので、利用側で指定する。',
+    'The <code>--motion-*</code> tokens name the steps of the scale and the two easing curves by what they are for. Components refer to these names, so overriding one changes every component that uses it. Enter and exit timing comes in two tiers, by whether the surface is modal.',
+    '<code>--motion-*</code> は尺度の各段階と 2 つのイージングに用途の名前を付けたトークンである。コンポーネントはこの名前を参照するので、1 つを上書きすると、それを使うすべてのコンポーネントに反映される。Enter と Exit の時間は、面がモーダルかどうかで 2 つの層に分かれる。',
   ),
   semantic: [
     {
-      name: '--motion-quick',
-      applied: false,
+      name: '--motion-feedback',
       use: l(
-        'Hover and exit: light feedback that should feel near-instant',
-        'ホバーと非表示: ほぼ一瞬に感じさせたい軽いフィードバック',
+        'Hover and state changes: colors, the Switch thumb, the Tabs indicator',
+        'ホバーと状態の変化: 色、Switch のつまみ、Tabs のバー',
+      ),
+    },
+    {
+      name: '--motion-overlay-enter',
+      use: l('Enter of a modal surface', 'モーダルの面の Enter'),
+    },
+    {
+      name: '--motion-overlay-exit',
+      use: l('Exit of a modal surface', 'モーダルの面の Exit'),
+    },
+    {
+      name: '--motion-popover-enter',
+      use: l('Enter of every other surface that opens and closes', 'そのほかの開閉する面の Enter'),
+    },
+    {
+      name: '--motion-popover-exit',
+      use: l(
+        'Exit of the same surfaces. Shorter than their enter',
+        '同じ面の Exit。Enter より短い',
+      ),
+    },
+    {
+      name: '--motion-ease-enter',
+      use: l(
+        'Easing for enter. It reaches a readable state early',
+        'Enter のイージング。早い段階で読める状態になる',
+      ),
+    },
+    {
+      name: '--motion-ease-exit',
+      use: l(
+        'Easing for exit. A closing surface leaves without lingering',
+        'Exit のイージング。閉じる面がその場に残らない',
+      ),
+    },
+    {
+      name: '--motion-quick',
+      use: l(
+        'Hover feedback that should feel near-instant',
+        'ほぼ一瞬に感じさせたいホバーのフィードバック',
       ),
     },
     {
       name: '--motion-base',
-      applied: false,
-      use: l('The default for most enter transitions', '多くの表示遷移の標準'),
+      use: l('The middle step, for motion of your own', '中間の段階。利用側の動きに使う'),
     },
     {
       name: '--motion-expressive',
-      applied: false,
       use: l(
-        'Dialog and drawer enter: larger surfaces read as deliberate when a little slower',
-        'Dialog やドロワーの表示: 大きな面は少し遅いほうが落ち着いて見える',
+        'The slowest step, for larger motion of your own',
+        '最も遅い段階。利用側の大きな動きに使う',
       ),
     },
   ] satisfies SemanticStep[],

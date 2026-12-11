@@ -72,10 +72,17 @@ const guide = guides[slug]
 const access = a11y[slug]
 const parts = anatomy[slug]
 const components = await listComponents()
-const tables = propTables(
+const allTables = propTables(
   name,
   components.map((c) => c.name),
 )
+// With several parts, those that declare nothing of their own are named in one
+// line under the tables instead of a near-empty section each.
+const bare =
+  allTables.length > 1
+    ? allTables.filter((table) => table.rows.length === 0 && table.inheritsDom)
+    : []
+const tables = allTables.filter((table) => !bare.includes(table))
 const navGroups = groupByCategory(components).map(({ id, items }) => ({
   title: t.components.categories[id],
   items: items.map((item) => ({
@@ -157,7 +164,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
           {
             tables.map((table) => (
               <div class="props">
-                {tables.length > 1 && (
+                {allTables.length > 1 && (
                   <Text as="h3" variant="heading" size="md"><code>{table.part}</code></Text>
                 )}
                 {table.rows.length > 0 ? (
@@ -212,6 +219,18 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                 )}
               </div>
             ))
+          }
+          {
+            bare.length > 0 && (
+              <div class="props">
+                <Text as="p" size="sm" color="muted">{t.detail.propsBare}</Text>
+                <ul class="props__bare">
+                  {bare.map((table) => (
+                    <li><code>{table.part}</code></li>
+                  ))}
+                </ul>
+              </div>
+            )
           }
         </section>
       </div>
@@ -506,6 +525,20 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
 
   .props__scroll > .st-table {
     min-width: 44rem;
+  }
+
+  /* Column headings stay on one line: "既定値" otherwise wraps a glyph per line. */
+  .props__scroll th {
+    white-space: nowrap;
+  }
+
+  .props__bare {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .props__type {

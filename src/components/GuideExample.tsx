@@ -8,6 +8,10 @@
 // Tooltip, and the two mocks would look the same) and Toast (its rule is that
 // it closes on its own, which a still picture cannot show).
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Avatar,
   Badge,
   Button,
@@ -19,6 +23,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Combobox,
+  ComboboxTrigger,
+  ComboboxValue,
   DateCalendar,
   DatePicker,
   EmptyState,
@@ -234,6 +241,30 @@ const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> =
       </Field>
     ),
   },
+  'accordion-content': {
+    do: (copy) => (
+      <Accordion type="single" defaultValue="q1" className="mock__wide">
+        <AccordionItem value="q1">
+          <AccordionTrigger>{copy.faqQ1}</AccordionTrigger>
+          <AccordionContent>{copy.faqA1}</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="q2">
+          <AccordionTrigger>{copy.faqQ2}</AccordionTrigger>
+          <AccordionContent>{copy.faqA2}</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+    dont: (copy) => (
+      <Accordion type="single" className="mock__wide">
+        {[copy.navHome, copy.navPricing, copy.navBlog].map((label) => (
+          <AccordionItem key={label} value={label}>
+            <AccordionTrigger>{label}</AccordionTrigger>
+            <AccordionContent>{label}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    ),
+  },
   'avatar-fallback': {
     do: (copy) => <Avatar size="lg" alt={copy.personName} fallback={copy.initials} />,
     dont: (copy) => <Avatar size="lg" alt={copy.personName} fallback={copy.personName} />,
@@ -269,6 +300,24 @@ const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> =
   'checkbox-indeterminate': {
     do: (copy) => fileList(copy, 'indeterminate'),
     dont: (copy) => fileList(copy, true),
+  },
+  'combobox-label': {
+    do: (copy) => (
+      <Field label={copy.country}>
+        <Combobox>
+          <ComboboxTrigger>
+            <ComboboxValue placeholder={copy.countries[0]} />
+          </ComboboxTrigger>
+        </Combobox>
+      </Field>
+    ),
+    dont: (copy) => (
+      <Combobox>
+        <ComboboxTrigger>
+          <ComboboxValue placeholder={copy.countries[0]} />
+        </ComboboxTrigger>
+      </Combobox>
+    ),
   },
   'datecalendar-form': {
     do: (copy) => (

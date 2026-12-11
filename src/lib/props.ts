@@ -151,6 +151,9 @@ export function propTables(name: string, others: readonly string[]): PropTable[]
   const parts = [...exports.keys()]
     .filter((key) => key.endsWith('Props') && key.startsWith(name))
     .map((key) => ({ typeName: key, part: key.slice(0, -'Props'.length) }))
+    // Only parts the package exports as a component: `AccordionSingleProps` is
+    // one branch of the `AccordionProps` union, not a component of its own.
+    .filter(({ part }) => exports.has(part))
     .filter(
       ({ part }) => !others.some((o) => o !== name && o.startsWith(name) && part.startsWith(o)),
     )
