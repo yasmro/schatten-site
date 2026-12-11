@@ -172,7 +172,7 @@ const seasons = [
             themeSwatches.map((i) => (
               <div class="four__cell">
                 <div class="four__chip" style={`background:${fourChips[i]}`} />
-                <div>
+                <div class="four__name">
                   <Text as="span" family="serif" size="lg">{t.colorSwatches[i].name}</Text>
                   <Text as="span" size="xs" color="muted" className="four__token">{t.colorSwatches[i].token}</Text>
                 </div>
@@ -189,7 +189,7 @@ const seasons = [
             baseSwatches.map((i) => (
               <div class="four__cell">
                 <div class="four__chip" style={`background:${fourChips[i]}`} />
-                <div>
+                <div class="four__name">
                   <Text as="span" family="serif" size="lg">{t.colorSwatches[i].name}</Text>
                   <Text as="span" size="xs" color="muted" className="four__token">{t.colorSwatches[i].token}</Text>
                 </div>
@@ -427,6 +427,9 @@ const seasons = [
 
   .brand__h3 {
     margin: var(--spacing-16) 0 var(--spacing-2);
+    /* Japanese breaks between phrases where the browser supports it. */
+    word-break: auto-phrase;
+    text-wrap: balance;
   }
 
   .brand p {
@@ -547,8 +550,16 @@ const seasons = [
     border-radius: var(--radius-control);
   }
 
+  /* The kanji and the token name wrap as one unit, never between them. */
+  .four__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--spacing-2);
+  }
+
   .four__token {
-    margin-left: var(--spacing-2);
+    white-space: nowrap;
     letter-spacing: 0.1em;
   }
 
