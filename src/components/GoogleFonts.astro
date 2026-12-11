@@ -4,11 +4,12 @@
 // but "Consumers must load these fonts themselves". The docs site is a
 // consumer, so it injects the fonts externally rather than self-hosting.
 //
-// The URLs mirror `.storybook/preview-head.html` (the Storybook injection for
-// the identical stacks) — keep the two in sync when a family/weight changes.
+// The URLs follow the Google Fonts example in the package README ("Fonts") —
+// keep the two in sync when a family/weight changes.
 //
-// `serif` opts in to the serif stack (EB Garamond / Noto Serif JP); most pages
-// only need the sans stack Text/UI renders with.
+// The mono stack (Fira Code / M PLUS 1 Code) loads on every page: code blocks
+// and Props tables appear throughout. `serif` opts in to the serif stack
+// (EB Garamond / Noto Serif JP); most pages only need the sans stack.
 interface Props {
   serif?: boolean
 }
@@ -24,6 +25,10 @@ const { serif = false } = Astro.props
 />
 <link
   href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@100;300;400;700;800&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..700&family=M+PLUS+1+Code:wght@400..700&display=swap"
   rel="stylesheet"
 />
 {
@@ -47,5 +52,14 @@ const { serif = false } = Astro.props
    * load.) */
   :root {
     --font-sans: "Hanken Grotesk", "LINE Seed JP", var(--font-sans-fallback);
+  }
+
+  /* Fira Code joins pairs such as `=>` into one glyph. Code on this site is
+   * meant to be copied, so show the characters as typed. */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-variant-ligatures: none;
   }
 </style>

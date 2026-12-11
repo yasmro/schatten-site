@@ -21,9 +21,7 @@ const tokens = listTokens()
       typeFaces.map(({ token, name, note }) => (
         <li class="fnd__face">
           <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleLatin}</span>
-          {token !== '--font-mono' && (
-            <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleJa}</span>
-          )}
+          <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleJa}</span>
           <Text as="span" size="sm"><code>{token}</code> · {name}</Text>
           <Text as="span" size="sm" color="muted" leading="relaxed" set:html={note[locale]} />
         </li>

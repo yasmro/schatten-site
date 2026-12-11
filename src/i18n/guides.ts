@@ -21,6 +21,28 @@ export type ExampleId =
   | 'field-label'
   | 'field-error'
   | 'table-align'
+  | 'accordion-content'
+  | 'avatar-fallback'
+  | 'card-footer'
+  | 'checkbox-indeterminate'
+  | 'combobox-label'
+  | 'datecalendar-form'
+  | 'datepicker-label'
+  | 'dialog-action'
+  | 'dropdownmenu-destructive'
+  | 'emptystate-action'
+  | 'fieldset-legend'
+  | 'icon-color'
+  | 'input-unit'
+  | 'radio-many'
+  | 'select-label'
+  | 'skeleton-shape'
+  | 'spinner-button'
+  | 'switch-label'
+  | 'tabs-navigation'
+  | 'text-color'
+  | 'textarea-rows'
+  | 'tooltip-short'
 
 export interface GuideSection {
   title: Localized
@@ -57,6 +79,55 @@ export function groupByCategory<T extends { slug: string }>(components: readonly
 }
 
 export const guides: Record<string, ComponentGuide> = {
+  accordion: {
+    category: 'display',
+    summary: {
+      en: 'Stacked sections, each opened and closed by its own heading button.',
+      ja: '縦に並んだセクションを、それぞれの見出しのボタンで開閉する。',
+    },
+    usage: `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@yasmro/schatten'
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="plan">
+    <AccordionTrigger headingLevel={3}>Can I change my plan later?</AccordionTrigger>
+    <AccordionContent>…</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    sections: [
+      {
+        title: { en: 'Use', ja: '使い方' },
+        rules: [
+          {
+            en: 'Use Accordion for content the reader opens section by section, such as an FAQ or groups of settings. Do not use it for a navigation menu.',
+            ja: 'Accordion は FAQ や設定のまとまりのように、読み手がセクションごとに開いて読む内容に使う。ナビゲーションのメニューには使わない。',
+          },
+          {
+            en: 'Choose <code>type</code> by whether readers compare sections. <code>single</code> keeps one section open; <code>multiple</code> lets several stay open side by side.',
+            ja: '<code>type</code> は、読み手がセクションを見比べるかで選ぶ。<code>single</code> は1つだけを開き、<code>multiple</code> は複数を開いたままにできる。',
+          },
+          {
+            en: 'With <code>type="single"</code>, add <code>collapsible</code> so the open section can be closed again. Without it, one section always stays open once any has been opened.',
+            ja: '<code>type="single"</code> では、<code>collapsible</code> を付けると開いたセクションを閉じられる。付けないと、一度開いたあとは常にどれか1つが開いたままになる。',
+          },
+        ],
+        example: 'accordion-content',
+      },
+      {
+        title: { en: 'Heading level', ja: '見出しのレベル' },
+        rules: [
+          {
+            en: 'Each trigger sits inside a heading. Set <code>headingLevel</code> to fit the page’s heading outline; it defaults to 3, and the accordion does not adjust it.',
+            ja: '各トリガーは見出しの中に置かれる。<code>headingLevel</code> はページの見出しの構造に合わせて決める。既定値は 3 で、Accordion が自動で合わせることはない。',
+          },
+        ],
+      },
+    ],
+  },
   avatar: {
     category: 'display',
     summary: {
@@ -79,6 +150,7 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '画像が読み込めなくても人物を識別できるよう、<code>fallback</code> には短いイニシャルを必ず指定する。',
           },
         ],
+        example: 'avatar-fallback',
       },
     ],
   },
@@ -125,7 +197,7 @@ export const guides: Record<string, ComponentGuide> = {
     category: 'action',
     summary: {
       en: 'Triggers an action. The variant states how important that action is.',
-      ja: '操作を実行する。variant で、その操作の重要度を示す。',
+      ja: '操作を実行する。variant で、その操作の優先度を示す。',
     },
     usage: `import { Button } from '@yasmro/schatten'
 
@@ -189,7 +261,7 @@ export const guides: Record<string, ComponentGuide> = {
         rules: [
           {
             en: 'Choose the variant from the meaning of the message. The icon and color follow from it.',
-            ja: 'variant はメッセージの意味で選ぶ。アイコンと色はそれに連動する。',
+            ja: 'variant はメッセージの意味で選ぶ。アイコンと色は variant に連動する。',
           },
           {
             en: 'Use a Toast instead when the message reports the result of an action and can disappear.',
@@ -244,6 +316,7 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '入れ子のグループや、強調の弱いまとまりには <code>variant="plain"</code> を使う。',
           },
         ],
+        example: 'card-footer',
       },
     ],
   },
@@ -269,6 +342,73 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '子項目の一部だけが選択された親項目には <code>indeterminate</code> を使う。',
           },
         ],
+        example: 'checkbox-indeterminate',
+      },
+    ],
+  },
+  combobox: {
+    category: 'form',
+    summary: {
+      en: 'Chooses one value from a list narrowed by a search field in the panel.',
+      ja: 'パネルの検索欄で絞り込んだ一覧から、値をひとつ選ぶ。',
+    },
+    usage: `import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+  Field,
+} from '@yasmro/schatten'
+
+<Field label="Country">
+  <Combobox>
+    <ComboboxTrigger>
+      <ComboboxValue placeholder="Choose" />
+    </ComboboxTrigger>
+    <ComboboxContent>
+      <ComboboxInput placeholder="Search countries" />
+      <ComboboxList>
+        <ComboboxItem value="jp">Japan</ComboboxItem>
+      </ComboboxList>
+      <ComboboxEmpty>No matching country.</ComboboxEmpty>
+    </ComboboxContent>
+  </Combobox>
+</Field>`,
+    sections: [
+      {
+        title: { en: 'Accessible name', ja: 'アクセシブルネーム' },
+        rules: [
+          {
+            en: 'Always put the trigger in <code>&lt;Field label="…"&gt;</code> or pass <code>aria-label</code>. The placeholder and the selected value never become its name.',
+            ja: 'トリガーは必ず <code>&lt;Field label="…"&gt;</code> の中に置くか、<code>aria-label</code> を渡す。プレースホルダーや選択中の値は名前にならない。',
+          },
+          {
+            en: 'Give the search field a translated <code>placeholder</code> or <code>aria-label</code>. Without either, it is named “Search” in English.',
+            ja: '検索欄には翻訳した <code>placeholder</code> か <code>aria-label</code> を渡す。どちらもないと、名前は英語の “Search” になる。',
+          },
+        ],
+        example: 'combobox-label',
+      },
+      {
+        title: { en: 'Choosing the control', ja: 'コントロールの選び方' },
+        rules: [
+          {
+            en: 'Use Select when the options are few enough to scan at a glance. Use Combobox when there are too many to scan and the user needs to search them, such as countries or people.',
+            ja: '選択肢がひと目で見渡せる数なら Select を使う。見渡せないほど多く、検索して選ぶもの（国や人など）には Combobox を使う。',
+          },
+          {
+            en: 'The default match ignores case and full-width / half-width differences. Pass <code>filter={false}</code> and narrow the options yourself through <code>onSearchChange</code> when the server does the search.',
+            ja: '標準の絞り込みは大文字と小文字、全角と半角の違いを区別しない。検索をサーバーで行うときは <code>filter={false}</code> を渡し、<code>onSearchChange</code> で受け取った文字で選択肢を絞り込む。',
+          },
+          {
+            en: 'Always add <code>ComboboxEmpty</code>, so the panel says so when nothing matches.',
+            ja: '一致する選択肢がないときに知らせられるよう、<code>ComboboxEmpty</code> を必ず置く。',
+          },
+        ],
       },
     ],
   },
@@ -287,13 +427,14 @@ export const guides: Record<string, ComponentGuide> = {
         rules: [
           {
             en: 'Use DateCalendar when the calendar stays on the page, as on a booking page. In a form field, use DatePicker, which pairs a typed input with the calendar in a popover.',
-            ja: '予約ページのように、カレンダーを常にページに出しておくときに DateCalendar を使う。フォームの入力欄には、入力とポップオーバーのカレンダーを組み合わせた DatePicker を使う。',
+            ja: '予約ページのように、カレンダーを常にページに出しておくときに DateCalendar を使う。フォームの入力欄には、入力欄とポップオーバーのカレンダーを組み合わせた DatePicker を使う。',
           },
           {
             en: 'Use DateRangeCalendar for a range. Its value is <code>{ from, to }</code>, not a date, so it is a separate component rather than a <code>mode</code> prop.',
             ja: '期間には DateRangeCalendar を使う。値が日付ではなく <code>{ from, to }</code> なので、<code>mode</code> のような prop ではなく別のコンポーネントになっている。',
           },
         ],
+        example: 'datecalendar-form',
       },
       {
         title: { en: 'Values and language', ja: '値と言語' },
@@ -308,7 +449,7 @@ export const guides: Record<string, ComponentGuide> = {
           },
           {
             en: 'With server rendering, pass <code>today</code> or <code>defaultMonth</code>, so the server and the browser show the same first month.',
-            ja: 'サーバーで描画するときは <code>today</code> か <code>defaultMonth</code> を渡す。サーバーとブラウザで、最初に表示する月がそろう。',
+            ja: 'サーバーで描画するときは <code>today</code> か <code>defaultMonth</code> を渡す。これで、サーバーとブラウザで最初に表示する月がそろう。',
           },
         ],
       },
@@ -318,7 +459,7 @@ export const guides: Record<string, ComponentGuide> = {
     category: 'form',
     summary: {
       en: 'A date input with a calendar in a popover. The typed date and the picked day stay in sync. DateRangePicker takes a range.',
-      ja: '日付の入力欄と、ポップオーバーのカレンダーを組み合わせたもの。入力した日付と選んだ日は同期する。期間は DateRangePicker で選ぶ。',
+      ja: '日付の入力欄と、ポップオーバーのカレンダーを組み合わせたもの。入力欄に入力した日付と、カレンダーで選んだ日付は同期する。期間は DateRangePicker で選ぶ。',
     },
     usage: `import { DatePicker, Field } from '@yasmro/schatten'
 
@@ -334,17 +475,18 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '<code>Field</code> の中に置く。Field のラベルが、DatePicker では入力欄の名前に、DateRangePicker では 2 つの入力欄をまとめたグループの名前になる。Field の外では <code>aria-label</code> を渡す。',
           },
         ],
+        example: 'datepicker-label',
       },
       {
         title: { en: 'Date and time', ja: '日付と時刻' },
         rules: [
           {
             en: 'Add <code>granularity="minute"</code> when the value needs a time. The value becomes a local <code>YYYY-MM-DDTHH:mm</code> with no time zone.',
-            ja: '時刻も必要なときは <code>granularity="minute"</code> を付ける。値は、タイムゾーンを持たないローカルの <code>YYYY-MM-DDTHH:mm</code> になる。',
+            ja: '時刻も必要なときは <code>granularity="minute"</code> を付ける。値はタイムゾーンを持たないローカルの <code>YYYY-MM-DDTHH:mm</code> になる。',
           },
           {
             en: 'A string from an API or a form is not yet a date value. Check it with <code>isDateValue</code> / <code>isDateTimeValue</code> from <code>@yasmro/schatten/date</code> before passing it.',
-            ja: 'API やフォームから来た文字列は、そのままでは日付の値として渡せない。<code>@yasmro/schatten/date</code> の <code>isDateValue</code> / <code>isDateTimeValue</code> で確かめてから渡す。',
+            ja: 'API やフォームから受け取った文字列は、そのままでは日付の値として渡せない。<code>@yasmro/schatten/date</code> の <code>isDateValue</code> / <code>isDateTimeValue</code> で確かめてから渡す。',
           },
           {
             en: "<code>onValueChange</code> receives <code>''</code> while the input holds an unfinished or invalid date. Treat <code>''</code> as no value.",
@@ -367,7 +509,7 @@ export const guides: Record<string, ComponentGuide> = {
     category: 'overlay',
     summary: {
       en: 'A modal window that blocks the page until the user finishes or dismisses a focused task.',
-      ja: '作業を終えるか閉じるまで、ページの操作を止めるモーダルウィンドウ。',
+      ja: '作業を終えるか閉じるまで、ページを操作できなくするモーダルウィンドウ。',
     },
     usage: `import { Dialog } from '@yasmro/schatten'
 
@@ -404,6 +546,7 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '非同期処理の間は <code>isLoading</code> を設定する。他のボタンが無効になり、閉じる操作もできなくなる。',
           },
         ],
+        example: 'dialog-action',
       },
     ],
   },
@@ -445,6 +588,7 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '項目の中身がプレーンテキストでないときは、キー入力で項目を探せるよう <code>textValue</code> を渡す。',
           },
         ],
+        example: 'dropdownmenu-destructive',
       },
     ],
   },
@@ -482,16 +626,17 @@ import { Inbox } from 'lucide-react'
         rules: [
           {
             en: 'The icon is decorative and hidden from screen readers. Say what is empty in <code>title</code>.',
-            ja: 'アイコンは飾りで、スクリーンリーダーには読まれない。何がないのかは <code>title</code> に書く。',
+            ja: 'アイコンは装飾扱いで、スクリーンリーダーには読まれない。何がないのかは <code>title</code> に書く。',
           },
           {
             en: 'Put the step the user can take next in <code>action</code>, usually one Button.',
             ja: '次にできる操作を <code>action</code> に置く。ふつうは Button をひとつにする。',
           },
         ],
+        example: 'emptystate-action',
       },
       {
-        title: { en: 'Announcing a change', ja: '表示の変化を伝える' },
+        title: { en: 'Announcing a change', ja: '表示が変わったときの伝え方' },
         rules: [
           {
             en: 'When it appears at runtime, as when search results run out, wrap it in an element with <code>role="status"</code> that stays mounted. A status region mounted together with its content is usually not read out.',
@@ -581,6 +726,7 @@ import { Inbox } from 'lucide-react'
             ja: '狭い画面でも収まるよう、<code>direction="row"</code> では <code>wrap</code> も指定する。',
           },
         ],
+        example: 'fieldset-legend',
       },
     ],
   },
@@ -608,9 +754,10 @@ import { Search } from 'lucide-react'
           },
           {
             en: 'Use the same <code>color</code> as the adjacent Text; the two share one vocabulary.',
-            ja: '隣の Text と同じ <code>color</code> を指定する。両者の指定値は共通している。',
+            ja: '隣の Text と同じ <code>color</code> を指定する。Icon と Text で指定できる値は共通している。',
           },
         ],
+        example: 'icon-color',
       },
     ],
   },
@@ -642,6 +789,7 @@ import { Search } from 'lucide-react'
             ja: '複数行の入力が想定されるときは Textarea を使う。',
           },
         ],
+        example: 'input-unit',
       },
     ],
   },
@@ -702,6 +850,7 @@ import { Search } from 'lucide-react'
             ja: '<code>size</code> / <code>isError</code> / <code>disabled</code> は <code>RadioGroup</code> に設定する。全項目に適用される。',
           },
         ],
+        example: 'radio-many',
       },
     ],
   },
@@ -732,6 +881,7 @@ import { Search } from 'lucide-react'
             ja: 'トリガーは必ず <code>&lt;Field label="…"&gt;</code> の中に置くか、<code>aria-label</code> を渡す。プレースホルダーや選択中の値は名前にならない。',
           },
         ],
+        example: 'select-label',
       },
       {
         title: { en: 'Choosing the control', ja: 'コントロールの選び方' },
@@ -767,7 +917,7 @@ import { Search } from 'lucide-react'
           },
           {
             en: 'Set <code>decorative={false}</code> when the line marks a real boundary between sections. It is then exposed with <code>role="separator"</code>.',
-            ja: '線が内容の区切りそのものを示すときは <code>decorative={false}</code> にする。<code>role="separator"</code> として公開される。',
+            ja: '線が内容の区切りそのものを示すときは <code>decorative={false}</code> にする。支援技術には <code>role="separator"</code> として伝わる。',
           },
         ],
       },
@@ -797,6 +947,7 @@ import { Search } from 'lucide-react'
             ja: '結果の形が分かっているときは Skeleton、分からないときは Spinner を使う。',
           },
         ],
+        example: 'skeleton-shape',
       },
     ],
   },
@@ -826,6 +977,7 @@ import { Search } from 'lucide-react'
             ja: 'Button の処理中は、隣に Spinner を置かず <code>isLoading</code> を使う。',
           },
         ],
+        example: 'spinner-button',
       },
     ],
   },
@@ -844,13 +996,14 @@ import { Search } from 'lucide-react'
         rules: [
           {
             en: 'Use a Switch when the change applies immediately. Use a Checkbox when it applies on submit.',
-            ja: '切り替えた時点で反映される設定には Switch を使う。送信時に反映されるものは Checkbox を使う。',
+            ja: '切り替えた時点で反映される設定には Switch を使う。送信時に反映されるものには Checkbox を使う。',
           },
           {
             en: 'Name the setting in <code>label</code>, and keep the label the same in both states.',
             ja: '<code>label</code> には設定の名前を書き、オンでもオフでも文言を変えない。',
           },
         ],
+        example: 'switch-label',
       },
     ],
   },
@@ -937,10 +1090,11 @@ import { Search } from 'lucide-react'
             ja: 'Tabs は同じ階層の内容で、並べて比較しないものに使う。ページ間の移動には使わない。',
           },
           {
-            en: 'Use <code>activationMode="manual"</code> when switching a panel is slow, so arrow keys do not load each tab on the way past.',
-            ja: 'パネルの切り替えに時間がかかるときは <code>activationMode="manual"</code> にする。矢印キーで通過するだけのタブを読み込まずに済む。',
+            en: 'Use <code>activationMode="manual"</code> when switching a panel is slow, so arrow keys do not load the panel of each tab they pass.',
+            ja: 'パネルの切り替えに時間がかかるときは <code>activationMode="manual"</code> にする。矢印キーでフォーカスが通り過ぎただけのタブを、読み込まずに済む。',
           },
         ],
+        example: 'tabs-navigation',
       },
     ],
   },
@@ -970,6 +1124,7 @@ import { Search } from 'lucide-react'
             ja: '<code>family="serif"</code> は長文や見出し向け。serif の Web フォントは利用側で読み込む。',
           },
         ],
+        example: 'text-color',
       },
     ],
   },
@@ -994,9 +1149,10 @@ import { Search } from 'lucide-react'
           },
           {
             en: 'Set <code>rows</code> near the length you expect, so the size of the box suggests how much to write.',
-            ja: '<code>rows</code> は想定する分量に近い値にする。入力欄の大きさが、書く量の目安になる。',
+            ja: '<code>rows</code> は想定する分量に近い値にする。入力欄の大きさが書く量の目安になる。',
           },
         ],
+        example: 'textarea-rows',
       },
     ],
   },
@@ -1032,8 +1188,8 @@ import { Search } from 'lucide-react'
             ja: '<code>toast.promise</code> を使うと、ひとつの Promise から読み込み中、成功、失敗を順に表示できる。',
           },
           {
-            en: 'A <code>toast.loading</code> toast does not dismiss itself. Always end it through the returned handle.',
-            ja: '<code>toast.loading</code> は自動では閉じない。返されるハンドルで必ず終了させる。',
+            en: 'A <code>toast.loading</code> toast does not dismiss itself. Always switch it to the result with the returned handle’s <code>update()</code>, or close it with <code>dismiss()</code>.',
+            ja: '<code>toast.loading</code> は自動では閉じない。必ず、返されるハンドルの <code>update()</code> で結果の表示に切り替えるか、<code>dismiss()</code> で閉じる。',
           },
         ],
       },
@@ -1068,6 +1224,7 @@ import { Search } from 'lucide-react'
             ja: 'タッチ操作の画面ではホバーできず表示されないので、必須の情報は Tooltip に入れない。',
           },
         ],
+        example: 'tooltip-short',
       },
     ],
   },

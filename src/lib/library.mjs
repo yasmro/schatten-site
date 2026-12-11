@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path'
 const require = createRequire(import.meta.url)
 
 /** Absolute path of the installed package's `dist/`. */
-function distDir() {
+export function distDir() {
   // `./schatten.css` is an unconditional export, so require.resolve sees it
   // even though the JS entries are `import`-only.
   return dirname(require.resolve('@yasmro/schatten/schatten.css'))
@@ -80,6 +80,29 @@ export async function listComponents() {
       `@yasmro/schatten ships css/${slug}.css but exports no matching lv1 / lv2 component — the package layout changed; update src/lib/library.mjs`,
     )
   })
+}
+
+/**
+ * The components whose CSS reads each token, from the per-component subpaths
+ * `dist/css/<slug>.css`. A component counts when its CSS has `var(--token)` or
+ * `var(--token, fallback)`, so the list follows the installed release.
+ *
+ * @param {readonly string[]} tokens
+ * @returns {Promise<Record<string, string[]>>} token → component names, by slug
+ */
+export async function tokenConsumers(tokens) {
+  const sheets = (await listComponents()).map(({ slug, name }) => ({
+    name,
+    css: readFileSync(join(distDir(), 'css', `${slug}.css`), 'utf8'),
+  }))
+  return Object.fromEntries(
+    tokens.map((token) => [
+      token,
+      sheets
+        .filter(({ css }) => css.includes(`var(${token})`) || css.includes(`var(${token},`))
+        .map(({ name }) => name),
+    ]),
+  )
 }
 
 /**

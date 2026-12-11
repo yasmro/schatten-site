@@ -3,6 +3,10 @@
 //
 // Copy arrives as props from the Astro side so the island stays i18n-agnostic.
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Avatar,
   Badge,
   Button,
@@ -13,6 +17,14 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
   DateCalendar,
   DatePicker,
   Dialog,
@@ -88,6 +100,23 @@ function DialogDemo({ copy }: { copy: DemoCopy }) {
 const DEMO_DATE = '2026-11-14'
 
 const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
+  accordion: (copy) => (
+    <Accordion type="single" collapsible defaultValue="q1" style={{ width: '100%' }}>
+      {(
+        [
+          ['q1', copy.faqQ1, copy.faqA1],
+          ['q2', copy.faqQ2, copy.faqA2],
+          ['q3', copy.faqQ3, copy.faqA3],
+        ] as const
+      ).map(([value, question, answer]) => (
+        <AccordionItem key={value} value={value}>
+          {/* The demo sits right under the page's h1, so its triggers are h2s. */}
+          <AccordionTrigger headingLevel={2}>{question}</AccordionTrigger>
+          <AccordionContent>{answer}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  ),
   avatar: () => (
     <>
       <Avatar size="sm" alt="Jane Doe" fallback="JD" />
@@ -132,6 +161,26 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
     </Card>
   ),
   checkbox: (copy) => <Checkbox label={copy.terms} defaultChecked />,
+  combobox: (copy) => (
+    <Field label={copy.country}>
+      <Combobox>
+        <ComboboxTrigger>
+          <ComboboxValue placeholder={copy.countries[0]} />
+        </ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxInput placeholder={copy.searchCountry} />
+          <ComboboxList>
+            {copy.countries.map((country) => (
+              <ComboboxItem key={country} value={country}>
+                {country}
+              </ComboboxItem>
+            ))}
+          </ComboboxList>
+          <ComboboxEmpty>{copy.noMatch}</ComboboxEmpty>
+        </ComboboxContent>
+      </Combobox>
+    </Field>
+  ),
   datecalendar: (copy) => (
     <DateCalendar
       locale={copy.calendarLocale}
