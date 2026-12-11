@@ -7,6 +7,10 @@
 // into a portal only after they open in the browser, so their diagrams are built
 // from Card / Text / Button / Badge / Callout to show the open state, and say so.
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Avatar,
   Badge,
   Button,
@@ -18,6 +22,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Combobox,
+  ComboboxTrigger,
+  ComboboxValue,
   DateCalendar,
   DatePicker,
   EmptyState,
@@ -83,6 +90,28 @@ interface Stage {
 const part = (id: string) => `[data-part="${id}"]`
 
 const stages: Record<string, Stage> = {
+  accordion: {
+    render: (copy) => (
+      <div className="mock__wide">
+        <Accordion type="single" defaultValue="q1">
+          <AccordionItem value="q1">
+            <AccordionTrigger>{copy.faqQ1}</AccordionTrigger>
+            <AccordionContent>{copy.faqA1}</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="q2">
+            <AccordionTrigger>{copy.faqQ2}</AccordionTrigger>
+            <AccordionContent>{copy.faqA2}</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ),
+    targets: {
+      item: { sel: '.st-accordion__item[data-state="closed"]', side: 'right', frame: true },
+      trigger: { sel: '.st-accordion__trigger[data-state="open"]', at: 0.2 },
+      chevron: { sel: '.st-accordion__trigger[data-state="open"] .st-accordion__chevron' },
+      content: { sel: '.st-accordion__content[data-state="open"]', side: 'right', frame: true },
+    },
+  },
   avatar: {
     render: () => <Avatar size="lg" alt="" fallback="JD" />,
     targets: {
@@ -170,6 +199,47 @@ const stages: Record<string, Stage> = {
     targets: {
       box: { sel: '.st-checkbox' },
       label: { sel: '.st-checkbox-wrapper__label' },
+    },
+  },
+  combobox: {
+    mock: true,
+    render: (copy) => (
+      <div className="mock__stack mock__stack--start mock__narrow">
+        <Combobox>
+          <ComboboxTrigger aria-label={copy.country}>
+            <ComboboxValue placeholder={copy.countries[0]} />
+          </ComboboxTrigger>
+        </Combobox>
+        <Card className="mock__menu" data-part="content">
+          <span data-part="input">
+            <Input
+              size="sm"
+              iconLeft={Search}
+              placeholder={copy.searchCountry}
+              aria-label={copy.searchCountry}
+            />
+          </span>
+          <span className="mock__menu-item mock__menu-item--between" data-part="item">
+            <Text as="span" size="sm">
+              {copy.countries[0]}
+            </Text>
+            <Icon icon={Check} size="sm" />
+          </span>
+          <span className="mock__menu-item">
+            <Text as="span" size="sm">
+              {copy.countries[1]}
+            </Text>
+          </span>
+        </Card>
+      </div>
+    ),
+    targets: {
+      trigger: { sel: '.st-combobox__trigger', side: 'right', at: 0.5 },
+      value: { sel: '.st-combobox__value', at: 0.2 },
+      icon: { sel: '.st-combobox__icon' },
+      content: { sel: part('content'), side: 'right', at: 0.9 },
+      input: { sel: part('input'), side: 'right' },
+      item: { sel: part('item'), side: 'right' },
     },
   },
   datecalendar: {

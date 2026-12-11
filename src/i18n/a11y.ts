@@ -48,6 +48,57 @@ export interface ComponentA11y {
 }
 
 export const a11y: Record<string, ComponentA11y> = {
+  accordion: {
+    builtIn: [
+      {
+        en: 'Built on Radix Accordion. Each trigger is a <code>&lt;button&gt;</code> inside a heading and carries <code>aria-expanded</code>. Its panel is <code>role="region"</code>, named by the trigger.',
+        ja: 'Radix の Accordion を使っている。各トリガーは見出しの中の <code>&lt;button&gt;</code> で、<code>aria-expanded</code> を持つ。パネルは <code>role="region"</code> で、トリガーがその名前になる。',
+      },
+      {
+        en: 'The chevron is hidden from assistive technology.',
+        ja: '矢印のアイコンは支援技術からは隠れる。',
+      },
+      {
+        en: 'Under <code>prefers-reduced-motion</code>, the open and close animation stops.',
+        ja: '<code>prefers-reduced-motion</code> が有効なときは、開閉のアニメーションを止める。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>headingLevel</code> so the triggers fit the page’s heading outline. It defaults to 3.',
+        ja: 'トリガーがページの見出しの構造に合うよう、<code>headingLevel</code> を決める。既定値は 3。',
+      },
+      {
+        en: 'Each panel is a named region, and so a landmark. Do not use Accordion for navigation menus.',
+        ja: '各パネルは名前の付いた region なので、ランドマークになる。ナビゲーションのメニューには Accordion を使わない。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter / Space',
+        action: {
+          en: 'Opens or closes the focused section.',
+          ja: 'フォーカスのあるセクションを開閉する。',
+        },
+      },
+      {
+        key: '↑ / ↓',
+        action: { en: 'Moves to the previous or next trigger.', ja: '前後のトリガーに移る。' },
+      },
+      {
+        key: 'Home / End',
+        action: { en: 'Moves to the first or last trigger.', ja: '最初・最後のトリガーに移る。' },
+      },
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves to the next focusable element, including those inside an open panel.',
+          ja: '次のフォーカスできる要素に移る。開いたパネルの中の要素にも移る。',
+        },
+      },
+    ],
+    wcag: ['1.3.1', '2.1.1', '4.1.2'],
+  },
   avatar: {
     builtIn: [
       {
@@ -225,6 +276,71 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['2.1.1', '3.3.2', '4.1.2'],
+  },
+  combobox: {
+    builtIn: [
+      {
+        en: 'The trigger is <code>role="combobox"</code>. When the panel opens, focus moves to the search field and stays there, and the highlighted item is exposed through <code>aria-activedescendant</code>.',
+        ja: 'トリガーは <code>role="combobox"</code>。パネルを開くとフォーカスは検索欄に移り、そこに留まる。強調中の項目は <code>aria-activedescendant</code> で支援技術に伝わる。',
+      },
+      {
+        en: 'Inside a Field, the Field label names the trigger, the panel and the list. The trigger also takes <code>aria-describedby</code>, <code>aria-invalid</code> and <code>aria-required</code> from the Field.',
+        ja: 'Field の中では、Field のラベルがトリガー・パネル・リストの名前になる。トリガーは <code>aria-describedby</code> / <code>aria-invalid</code> / <code>aria-required</code> も Field から受け取る。',
+      },
+      {
+        en: '<code>ComboboxEmpty</code> stays mounted as a <code>role="status"</code> region, so its text is announced when nothing matches.',
+        ja: '<code>ComboboxEmpty</code> は <code>role="status"</code> の領域として常に置かれる。一致する項目がなくなると、その文が読み上げられる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Always put the trigger in <code>&lt;Field label="…"&gt;</code> or pass <code>aria-label</code>. The placeholder and the selected value never become its name.',
+        ja: 'トリガーは必ず <code>&lt;Field label="…"&gt;</code> の中に置くか、<code>aria-label</code> を渡す。プレースホルダーや選択中の値は名前にならない。',
+      },
+      {
+        en: 'Give the search field a translated <code>placeholder</code> or <code>aria-label</code>. Without either, it is named “Search” in English.',
+        ja: '検索欄には翻訳した <code>placeholder</code> か <code>aria-label</code> を渡す。どちらもないと、名前は英語の “Search” になる。',
+      },
+      {
+        en: 'When an item renders no text, such as an icon only, pass <code>textValue</code>. It is used for matching and on the trigger.',
+        ja: '項目の中身が文字を含まないとき（アイコンだけなど）は、<code>textValue</code> を渡す。絞り込みとトリガーの表示に使われる。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter',
+        action: {
+          en: 'On the trigger, opens the panel. In the search field, selects the highlighted item and closes the panel.',
+          ja: 'トリガーではパネルを開く。検索欄では強調中の項目を選んでパネルを閉じる。',
+        },
+      },
+      {
+        key: 'Space',
+        action: { en: 'On the trigger, opens the panel.', ja: 'トリガーではパネルを開く。' },
+      },
+      {
+        key: '↑ / ↓',
+        action: {
+          en: 'On the trigger, opens the panel. In the search field, moves the highlight to the previous or next item.',
+          ja: 'トリガーではパネルを開く。検索欄では強調を前後の項目に移す。',
+        },
+      },
+      {
+        key: 'Esc',
+        action: {
+          en: 'Closes the panel without changing the value, and returns focus to the trigger.',
+          ja: '値を変えずにパネルを閉じ、トリガーにフォーカスを戻す。',
+        },
+      },
+      {
+        key: 'Tab',
+        action: {
+          en: 'In the search field, closes the panel and returns focus to the trigger.',
+          ja: '検索欄ではパネルを閉じてトリガーにフォーカスを戻す。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '3.3.2', '4.1.2', '4.1.3'],
   },
   datecalendar: {
     builtIn: [

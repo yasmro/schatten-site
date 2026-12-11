@@ -7,6 +7,10 @@
 // into a portal only after they open in the browser, so their thumbnails are
 // built from Card / Text / Button / Badge to show the open state.
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Avatar,
   Badge,
   Button,
@@ -71,6 +75,17 @@ function MenuMock({
 }
 
 const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
+  accordion: (copy) => (
+    <Accordion type="single" defaultValue="q1" className="preview__fill">
+      <AccordionItem value="q1">
+        <AccordionTrigger>{copy.faqQ1}</AccordionTrigger>
+        <AccordionContent>{copy.faqA1}</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="q2">
+        <AccordionTrigger>{copy.faqQ2}</AccordionTrigger>
+      </AccordionItem>
+    </Accordion>
+  ),
   avatar: () => (
     <>
       <Avatar size="sm" alt="" fallback="JD" />
@@ -111,6 +126,23 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Checkbox size="sm" label={copy.terms} defaultChecked />
       <Checkbox size="sm" label={copy.notifications} />
     </div>
+  ),
+  combobox: (copy) => (
+    <Card className="preview__menu">
+      <Input
+        size="sm"
+        iconLeft={Search}
+        placeholder={copy.searchCountry}
+        aria-label={copy.searchCountry}
+      />
+      {copy.countries.slice(0, 2).map((country) => (
+        <span key={country} className="preview__menu-item">
+          <Text as="span" size="sm">
+            {country}
+          </Text>
+        </span>
+      ))}
+    </Card>
   ),
   datecalendar: (copy) => (
     <div className="preview__shrink">

@@ -16,6 +16,43 @@ export interface AnatomyPart {
 }
 
 export const anatomy: Record<string, readonly AnatomyPart[]> = {
+  accordion: [
+    {
+      id: 'item',
+      name: { en: 'Item', ja: '項目' },
+      api: '<AccordionItem value>',
+      desc: {
+        en: 'One section: a trigger and its panel. <code>value</code> identifies it.',
+        ja: '1つのセクション。トリガーとパネルからなり、<code>value</code> で識別する。',
+      },
+    },
+    {
+      id: 'trigger',
+      name: { en: 'Trigger', ja: 'トリガー' },
+      api: '<AccordionTrigger headingLevel>',
+      desc: {
+        en: 'The button that opens and closes the section, inside a heading of level <code>headingLevel</code>.',
+        ja: 'セクションを開閉するボタン。<code>headingLevel</code> で決めたレベルの見出しの中に置かれる。',
+      },
+    },
+    {
+      id: 'chevron',
+      name: { en: 'Chevron', ja: '矢印' },
+      desc: {
+        en: 'Points up while the section is open, and down while it is closed.',
+        ja: 'セクションが開いている間は上を、閉じている間は下を向く。',
+      },
+    },
+    {
+      id: 'content',
+      name: { en: 'Panel', ja: 'パネル' },
+      api: '<AccordionContent>',
+      desc: {
+        en: 'The content of an open section.',
+        ja: '開いたセクションの内容。',
+      },
+    },
+  ],
   avatar: [
     {
       id: 'frame',
@@ -222,6 +259,61 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'Names the option. Clicking it toggles the box too.',
         ja: '選択肢の名前。ラベルを押してもボックスが切り替わる。',
+      },
+    },
+  ],
+  combobox: [
+    {
+      id: 'trigger',
+      name: { en: 'Trigger', ja: 'トリガー' },
+      api: '<ComboboxTrigger>',
+      desc: {
+        en: 'The button that opens the panel. <code>size</code> and <code>isError</code> match Input.',
+        ja: 'パネルを開くボタン。<code>size</code> と <code>isError</code> は Input と同じ。',
+      },
+    },
+    {
+      id: 'value',
+      name: { en: 'Value', ja: '値' },
+      api: '<ComboboxValue placeholder>',
+      desc: {
+        en: 'The selected item’s text, or <code>placeholder</code> when none is selected.',
+        ja: '選択中の項目の文字。未選択のときは <code>placeholder</code> を表示する。',
+      },
+    },
+    {
+      id: 'icon',
+      name: { en: 'Chevron', ja: '矢印' },
+      desc: {
+        en: 'Marks the trigger as a list.',
+        ja: 'リストを開くボタンであることを示す。',
+      },
+    },
+    {
+      id: 'content',
+      name: { en: 'Panel', ja: 'パネル' },
+      api: '<ComboboxContent>',
+      desc: {
+        en: 'Opens under the trigger and holds the search field and the list.',
+        ja: 'トリガーの下に開き、検索欄とリストを含む。',
+      },
+    },
+    {
+      id: 'input',
+      name: { en: 'Search field', ja: '検索欄' },
+      api: '<ComboboxInput placeholder>',
+      desc: {
+        en: 'Typing here narrows the list. Focus stays here while the panel is open.',
+        ja: '入力した文字でリストを絞り込む。パネルを開いている間、フォーカスはここに留まる。',
+      },
+    },
+    {
+      id: 'item',
+      name: { en: 'Item', ja: '項目' },
+      api: '<ComboboxItem value>',
+      desc: {
+        en: 'One option. The selected one carries a check mark.',
+        ja: '1つの選択肢。選択中の項目にはチェックの印が付く。',
       },
     },
   ],

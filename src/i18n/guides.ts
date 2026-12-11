@@ -21,9 +21,11 @@ export type ExampleId =
   | 'field-label'
   | 'field-error'
   | 'table-align'
+  | 'accordion-content'
   | 'avatar-fallback'
   | 'card-footer'
   | 'checkbox-indeterminate'
+  | 'combobox-label'
   | 'datecalendar-form'
   | 'datepicker-label'
   | 'dialog-action'
@@ -77,6 +79,50 @@ export function groupByCategory<T extends { slug: string }>(components: readonly
 }
 
 export const guides: Record<string, ComponentGuide> = {
+  accordion: {
+    category: 'navigation',
+    summary: {
+      en: 'Stacked sections, each opened and closed by its own heading button.',
+      ja: '縦に並んだセクションを、それぞれの見出しのボタンで開閉する。',
+    },
+    usage: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@yasmro/schatten'
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="plan">
+    <AccordionTrigger headingLevel={3}>Can I change my plan later?</AccordionTrigger>
+    <AccordionContent>…</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    sections: [
+      {
+        title: { en: 'Use', ja: '使い方' },
+        rules: [
+          {
+            en: 'Use Accordion for content the reader opens section by section, such as an FAQ or groups of settings. Do not use it for a navigation menu.',
+            ja: 'Accordion は FAQ や設定のまとまりのように、読み手がセクションごとに開いて読む内容に使う。ナビゲーションのメニューには使わない。',
+          },
+          {
+            en: 'Choose <code>type</code> by whether readers compare sections. <code>single</code> keeps one section open; <code>multiple</code> lets several stay open side by side.',
+            ja: '<code>type</code> は、読み手がセクションを見比べるかで選ぶ。<code>single</code> は1つだけを開き、<code>multiple</code> は複数を開いたままにできる。',
+          },
+          {
+            en: 'With <code>type="single"</code>, add <code>collapsible</code> so the open section can be closed again. Without it, one section always stays open once any has been opened.',
+            ja: '<code>type="single"</code> では、<code>collapsible</code> を付けると開いたセクションを閉じられる。付けないと、一度開いたあとは常にどれか1つが開いたままになる。',
+          },
+        ],
+        example: 'accordion-content',
+      },
+      {
+        title: { en: 'Heading level', ja: '見出しのレベル' },
+        rules: [
+          {
+            en: 'Each trigger sits inside a heading. Set <code>headingLevel</code> to fit the page’s heading outline; it defaults to 3, and the accordion does not adjust it.',
+            ja: '各トリガーは見出しの中に置かれる。<code>headingLevel</code> はページの見出しの構造に合わせて決める。既定値は 3 で、Accordion が自動で合わせることはない。',
+          },
+        ],
+      },
+    ],
+  },
   avatar: {
     category: 'display',
     summary: {
@@ -292,6 +338,72 @@ export const guides: Record<string, ComponentGuide> = {
           },
         ],
         example: 'checkbox-indeterminate',
+      },
+    ],
+  },
+  combobox: {
+    category: 'form',
+    summary: {
+      en: 'Chooses one value from a list narrowed by a search field in the panel.',
+      ja: 'パネルの検索欄で絞り込んだ一覧から、値をひとつ選ぶ。',
+    },
+    usage: `import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+  Field,
+} from '@yasmro/schatten'
+
+<Field label="Country">
+  <Combobox>
+    <ComboboxTrigger>
+      <ComboboxValue placeholder="Choose" />
+    </ComboboxTrigger>
+    <ComboboxContent>
+      <ComboboxInput placeholder="Search countries" />
+      <ComboboxList>
+        <ComboboxItem value="jp">Japan</ComboboxItem>
+      </ComboboxList>
+      <ComboboxEmpty>No matching country.</ComboboxEmpty>
+    </ComboboxContent>
+  </Combobox>
+</Field>`,
+    sections: [
+      {
+        title: { en: 'Accessible name', ja: 'アクセシブルネーム' },
+        rules: [
+          {
+            en: 'Always put the trigger in <code>&lt;Field label="…"&gt;</code> or pass <code>aria-label</code>. The placeholder and the selected value never become its name.',
+            ja: 'トリガーは必ず <code>&lt;Field label="…"&gt;</code> の中に置くか、<code>aria-label</code> を渡す。プレースホルダーや選択中の値は名前にならない。',
+          },
+          {
+            en: 'Give the search field a translated <code>placeholder</code> or <code>aria-label</code>. Without either, it is named “Search” in English.',
+            ja: '検索欄には翻訳した <code>placeholder</code> か <code>aria-label</code> を渡す。どちらもないと、名前は英語の “Search” になる。',
+          },
+        ],
+        example: 'combobox-label',
+      },
+      {
+        title: { en: 'Choosing the control', ja: 'コントロールの選び方' },
+        rules: [
+          {
+            en: 'Use Select when the options are few enough to scan at a glance. Use Combobox when there are too many to scan and the user needs to search them, such as countries or people.',
+            ja: '選択肢がひと目で見渡せる数なら Select を使う。見渡せないほど多く、検索して選ぶもの（国や人など）には Combobox を使う。',
+          },
+          {
+            en: 'The default match ignores case and full-width / half-width differences. Pass <code>filter={false}</code> and narrow the options yourself through <code>onSearchChange</code> when the server does the search.',
+            ja: '標準の絞り込みは大文字と小文字、全角と半角の違いを区別しない。検索をサーバーで行うときは <code>filter={false}</code> を渡し、<code>onSearchChange</code> で受け取った文字で選択肢を絞り込む。',
+          },
+          {
+            en: 'Always add <code>ComboboxEmpty</code>, so the panel says so when nothing matches.',
+            ja: '一致する選択肢がないときに知らせられるよう、<code>ComboboxEmpty</code> を必ず置く。',
+          },
+        ],
       },
     ],
   },

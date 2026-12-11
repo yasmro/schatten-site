@@ -182,6 +182,16 @@ export interface DemoCopy {
   emptyTitle: string
   emptyBody: string
   newProject: string
+  faqQ1: string
+  faqA1: string
+  faqQ2: string
+  faqA2: string
+  faqQ3: string
+  faqA3: string
+  country: string
+  countries: readonly string[]
+  searchCountry: string
+  noMatch: string
   // Do / Don't panels (GuideExample.tsx)
   personName: string
   initials: string
@@ -439,6 +449,16 @@ export const ui: Record<Locale, Strings> = {
       emptyTitle: 'No projects yet',
       emptyBody: 'Create a project to get started.',
       newProject: 'New project',
+      faqQ1: 'Can I change my plan later?',
+      faqA1: 'Yes. The new plan applies from the next billing period.',
+      faqQ2: 'How do I cancel?',
+      faqA2: 'Open Billing in the settings and choose Cancel plan.',
+      faqQ3: 'Is there a student discount?',
+      faqA3: 'Not at the moment.',
+      country: 'Country',
+      countries: ['Japan', 'France', 'Germany', 'Brazil', 'Canada', 'Kenya'],
+      searchCountry: 'Search countries',
+      noMatch: 'No matching country.',
       personName: 'Jane Doe',
       initials: 'JD',
       selectAll: 'Select all files',
@@ -673,6 +693,16 @@ export const ui: Record<Locale, Strings> = {
       emptyTitle: 'プロジェクトはまだありません',
       emptyBody: 'プロジェクトを作成して始めましょう。',
       newProject: '新しいプロジェクト',
+      faqQ1: 'あとからプランを変更できますか?',
+      faqA1: 'できます。新しいプランは次の請求期間から適用されます。',
+      faqQ2: '解約するにはどうすればよいですか?',
+      faqA2: '設定の「請求」を開き、「プランを解約」を選んでください。',
+      faqQ3: '学生向けの割引はありますか?',
+      faqA3: '現在はありません。',
+      country: '国',
+      countries: ['日本', 'フランス', 'ドイツ', 'ブラジル', 'カナダ', 'ケニア'],
+      searchCountry: '国を検索',
+      noMatch: '一致する国はありません。',
       personName: '山田 花子',
       initials: '山田',
       selectAll: 'すべてのファイル',

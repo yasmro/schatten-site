@@ -17,6 +17,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Combobox,
+  ComboboxTrigger,
+  ComboboxValue,
   DatePicker,
   EmptyState,
   Field,
@@ -249,6 +252,22 @@ const builders: Record<string, Builder> = {
           <StatefulCheckbox key="d" size={s} disabled initial aria-label={copy.terms} />,
           <StatefulCheckbox key="e" size={s} isError aria-label={copy.terms} />,
         ],
+      })),
+    },
+  ],
+  combobox: (copy, l) => [
+    {
+      title: `size × ${l.state}`,
+      columns: [l.default, l.disabled, l.error],
+      rows: sizes.map((s) => ({
+        label: s,
+        cells: choiceStates.map(({ key, ...state }) => (
+          <Combobox key={key} disabled={'disabled' in state}>
+            <ComboboxTrigger size={s} isError={'isError' in state} aria-label={copy.country}>
+              <ComboboxValue placeholder={copy.countries[0]} />
+            </ComboboxTrigger>
+          </Combobox>
+        )),
       })),
     },
   ],
