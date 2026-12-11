@@ -126,6 +126,8 @@ interface ComponentDetail {
   propsRequired: string
   propsInheritsDom: string
   propsNone: string
+  /** Lead-in for the parts listed together because they declare no props. */
+  propsBare: string
   a11yBuiltInTitle: string
   a11yBuiltInLead: string
   a11yYourJobTitle: string
@@ -384,6 +386,8 @@ export const ui: Record<Locale, Strings> = {
       propsRequired: 'required',
       propsInheritsDom: 'Also accepts the attributes of the underlying HTML element.',
       propsNone: 'No props of its own.',
+      propsBare:
+        'These parts declare no props of their own and accept the attributes of the underlying HTML element:',
       a11yBuiltInTitle: 'Built into the component',
       a11yBuiltInLead: 'Holds without extra work.',
       a11yYourJobTitle: 'Your part',
@@ -628,6 +632,7 @@ export const ui: Record<Locale, Strings> = {
       propsRequired: '必須',
       propsInheritsDom: 'このほか、描画する HTML 要素の属性を受け取る。',
       propsNone: '独自の Props はない。',
+      propsBare: '次のパーツは独自の Props を持たず、描画する HTML 要素の属性を受け取る。',
       a11yBuiltInTitle: 'コンポーネントが満たしていること',
       a11yBuiltInLead: '使う側で追加の実装は要らない。',
       a11yYourJobTitle: '使う側で対応すること',

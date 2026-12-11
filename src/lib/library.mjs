@@ -64,6 +64,29 @@ export async function listComponents() {
 }
 
 /**
+ * The components whose CSS reads each token, from the per-component subpaths
+ * `dist/css/<slug>.css`. A component counts when its CSS has `var(--token)` or
+ * `var(--token, fallback)`, so the list follows the installed release.
+ *
+ * @param {readonly string[]} tokens
+ * @returns {Promise<Record<string, string[]>>} token → component names, by slug
+ */
+export async function tokenConsumers(tokens) {
+  const sheets = (await listComponents()).map(({ slug, name }) => ({
+    name,
+    css: readFileSync(join(distDir(), 'css', `${slug}.css`), 'utf8'),
+  }))
+  return Object.fromEntries(
+    tokens.map((token) => [
+      token,
+      sheets
+        .filter(({ css }) => css.includes(`var(${token})`) || css.includes(`var(${token},`))
+        .map(({ name }) => name),
+    ]),
+  )
+}
+
+/**
  * Public design tokens of the installed package, grouped by prefix. Names come
  * from `schatten.manifest.json`, the published contract; `value` is read from
  * `dist/core/tokens/*.css` and is only for display, so it is missing for tokens

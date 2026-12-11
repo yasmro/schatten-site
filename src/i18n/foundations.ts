@@ -624,15 +624,20 @@ export const spacingPage = {
 
 // ---- Radius / Elevation ---------------------------------------------------
 
+/**
+ * A semantic token on the Radius / Elevation / Motion pages. Which components
+ * use it is not written here: SemanticSteps.astro reads it from the package's
+ * per-component CSS, so it cannot fall behind a library release.
+ */
 export interface SemanticStep {
   name: string
-  applied: boolean
   use: Localized
 }
 
 export const statusLabels = {
   applied: l('Applied', '適用済み'),
   defined: l('Defined only', '定義のみ'),
+  usedBy: l('Used by', '使うコンポーネント'),
 }
 
 export const radiusPage = {
@@ -649,24 +654,15 @@ export const radiusPage = {
   semantic: [
     {
       name: '--radius-pill',
-      applied: true,
-      use: l('Chips and toggles: Badge, Radio, Switch', 'チップやトグル: Badge、Radio、Switch'),
+      use: l('Chips and toggles', 'チップやトグル'),
     },
     {
       name: '--radius-control',
-      applied: false,
-      use: l(
-        'Buttons and text inputs. Button and Input are square today',
-        'ボタンとテキスト入力。現在の Button と Input は角が四角い',
-      ),
+      use: l('Buttons and text inputs', 'ボタンとテキスト入力'),
     },
     {
       name: '--radius-surface',
-      applied: false,
-      use: l(
-        'Larger floating surfaces. Dialog and Select content are square today',
-        '浮いて表示される大きな面。現在の Dialog と Select の中身は角が四角い',
-      ),
+      use: l('Larger floating surfaces', '浮いて表示される大きな面'),
     },
   ] satisfies SemanticStep[],
 }
@@ -685,7 +681,6 @@ export const elevationPage = {
   semantic: [
     {
       name: '--shadow-card',
-      applied: true,
       use: l(
         'Resting content cards. The lowest elevation',
         'ページに置かれたコンテンツのカード。エレベーションは最も低い',
@@ -693,15 +688,13 @@ export const elevationPage = {
     },
     {
       name: '--shadow-popover',
-      applied: true,
       use: l(
-        'Transient floating content: Popover, Select, DropdownMenu, Combobox, Tooltip. The value is none: a border and a surface step set these apart, not a shadow',
-        '一時的に浮かぶ内容: Popover、Select、DropdownMenu、Combobox、Tooltip。値は none で、影ではなく枠線と面の色の違いで周りと分ける',
+        'Transient floating content. The value is none: a border and a surface step set these apart, not a shadow',
+        '一時的に浮かぶ内容。値は none で、影ではなく枠線と面の色の違いで周りと分ける',
       ),
     },
     {
       name: '--shadow-toast',
-      applied: true,
       use: l(
         'Notifications that overlay content but are not modal',
         '内容に重なるが、モーダルではない通知',
@@ -709,10 +702,9 @@ export const elevationPage = {
     },
     {
       name: '--shadow-modal',
-      applied: true,
       use: l(
-        'Focus-trapping surfaces: Dialog. The highest elevation today',
-        'フォーカスを閉じ込める面: Dialog。エレベーションは現在最も高い',
+        'Focus-trapping surfaces. The highest elevation today',
+        'フォーカスを閉じ込める面。今あるトークンの中で、エレベーションが最も高い',
       ),
     },
   ] satisfies SemanticStep[],
@@ -756,7 +748,6 @@ export const motionPage = {
   semantic: [
     {
       name: '--motion-feedback',
-      applied: true,
       use: l(
         'Hover and state changes: colors, the Switch thumb, the Tabs indicator',
         'ホバーと状態の変化: 色、Switch のつまみ、Tabs のバー',
@@ -764,25 +755,18 @@ export const motionPage = {
     },
     {
       name: '--motion-overlay-enter',
-      applied: true,
-      use: l('Enter of a modal surface: Dialog', 'モーダルの面の Enter: Dialog'),
+      use: l('Enter of a modal surface', 'モーダルの面の Enter'),
     },
     {
       name: '--motion-overlay-exit',
-      applied: true,
-      use: l('Exit of a modal surface: Dialog', 'モーダルの面の Exit: Dialog'),
+      use: l('Exit of a modal surface', 'モーダルの面の Exit'),
     },
     {
       name: '--motion-popover-enter',
-      applied: true,
-      use: l(
-        'Enter of every other surface that opens and closes: Popover, Select, DropdownMenu, Combobox, Tooltip, the Accordion panel',
-        'そのほかの開閉する面の Enter: Popover、Select、DropdownMenu、Combobox、Tooltip、Accordion のパネル',
-      ),
+      use: l('Enter of every other surface that opens and closes', 'そのほかの開閉する面の Enter'),
     },
     {
       name: '--motion-popover-exit',
-      applied: true,
       use: l(
         'Exit of the same surfaces. Shorter than their enter',
         '同じ面の Exit。Enter より短い',
@@ -790,7 +774,6 @@ export const motionPage = {
     },
     {
       name: '--motion-ease-enter',
-      applied: true,
       use: l(
         'Easing for enter. It reaches a readable state early',
         'Enter のイージング。早い段階で読める状態になる',
@@ -798,7 +781,6 @@ export const motionPage = {
     },
     {
       name: '--motion-ease-exit',
-      applied: true,
       use: l(
         'Easing for exit. A closing surface leaves without lingering',
         'Exit のイージング。閉じる面がその場に残らない',
@@ -806,17 +788,17 @@ export const motionPage = {
     },
     {
       name: '--motion-quick',
-      applied: true,
-      use: l('Hover on Table rows', 'Table の行のホバー'),
+      use: l(
+        'Hover feedback that should feel near-instant',
+        'ほぼ一瞬に感じさせたいホバーのフィードバック',
+      ),
     },
     {
       name: '--motion-base',
-      applied: false,
       use: l('The middle step, for motion of your own', '中間の段階。利用側の動きに使う'),
     },
     {
       name: '--motion-expressive',
-      applied: false,
       use: l(
         'The slowest step, for larger motion of your own',
         '最も遅い段階。利用側の大きな動きに使う',

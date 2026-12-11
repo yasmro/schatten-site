@@ -80,12 +80,17 @@ export function groupByCategory<T extends { slug: string }>(components: readonly
 
 export const guides: Record<string, ComponentGuide> = {
   accordion: {
-    category: 'navigation',
+    category: 'display',
     summary: {
       en: 'Stacked sections, each opened and closed by its own heading button.',
       ja: '縦に並んだセクションを、それぞれの見出しのボタンで開閉する。',
     },
-    usage: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@yasmro/schatten'
+    usage: `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@yasmro/schatten'
 
 <Accordion type="single" collapsible>
   <AccordionItem value="plan">

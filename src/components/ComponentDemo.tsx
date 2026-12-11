@@ -110,7 +110,8 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         ] as const
       ).map(([value, question, answer]) => (
         <AccordionItem key={value} value={value}>
-          <AccordionTrigger>{question}</AccordionTrigger>
+          {/* The demo sits right under the page's h1, so its triggers are h2s. */}
+          <AccordionTrigger headingLevel={2}>{question}</AccordionTrigger>
           <AccordionContent>{answer}</AccordionContent>
         </AccordionItem>
       ))}
