@@ -5,7 +5,7 @@
 //
 // Structure (§6 of that document), after the brand books it is modelled on —
 // message first, then the elements, then the brand in use:
-//   1. Brand     statement (§2.1) · story (§2.3) · keywords (§2.5)
+//   1. Brand     story (§2.3) · keywords (§2.5)
 //   2. Elements  color · type — each opens with a large statement of what
 //                the element is (not the heading of a §2.4 principle), then
 //                why. Color has three parts under sub-headings: theme colors
@@ -114,7 +114,6 @@ const seasons = [
     <header class="brand__band">
       <div class="brand__inner brand__masthead">
         <h1 class="brand__mark">Schatten<span class="brand__gloss">Brand Concept</span></h1>
-        <Text as="p" variant="heading" size="2xl" family="serif" leading="snug" className="brand__thesis" set:html={t.thesis} />
         <nav class="brand__nav" aria-label={t.navLabel}>
           <a href="#story">{t.storyLabel}</a>
           <a href="#keywords">{t.keywordsLabel}</a>
@@ -350,17 +349,6 @@ const seasons = [
     margin-top: var(--spacing-4);
   }
 
-  .brand .brand__thesis {
-    margin: var(--spacing-12) 0 0;
-    text-wrap: balance;
-    word-break: auto-phrase;
-  }
-
-  .brand__thesis em {
-    font-style: normal;
-    color: var(--color-vermillion);
-  }
-
   .brand__nav {
     display: flex;
     flex-wrap: wrap;
@@ -382,7 +370,7 @@ const seasons = [
     text-underline-offset: 0.4em;
   }
 
-  /* The thesis, drawn: paper on the left, ink on the right. */
+  /* Paper on the left, ink on the right. */
   .brand__gradation {
     height: var(--spacing-24);
     background: linear-gradient(

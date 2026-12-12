@@ -67,7 +67,6 @@ interface Part {
 interface Brand {
   metaDescription: string
   pageTitle: string
-  thesis: Html
   gradationPaper: string
   gradationInk: string
   navLabel: string
@@ -232,8 +231,6 @@ export const ui: Record<Locale, Strings> = {
       pageTitle: 'Brand Concept',
       metaDescription:
         'Schatten brand concept — shadow as the gradation between paper and ink: what it takes from calligraphy, wabi-sabi, and In Praise of Shadows.',
-      thesis:
-        'Shadow is not the absence of light.<br>It is the <em>gradation</em> that arises between paper and ink.',
       gradationPaper: 'paper · washi',
       gradationInk: 'ink · shadow',
       navLabel: 'On this page',
@@ -461,7 +458,6 @@ export const ui: Record<Locale, Strings> = {
       pageTitle: 'ブランドコンセプト',
       metaDescription:
         'Schatten のブランドコンセプト。紙と墨の階調。書道、わびさび、『陰翳礼讃』から取ってきたもの。',
-      thesis: '影は、光の不在ではなく、<br>紙と墨のあいだの<em>階調</em>である。',
       gradationPaper: '紙 · 和紙',
       gradationInk: '墨 · 影',
       navLabel: 'このページの目次',
