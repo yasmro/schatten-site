@@ -3,6 +3,7 @@
 // src/components/foundations/; the shell and shared specimen styles are here.
 // Every specimen paints through a token or a value read from the package.
 import { Text } from '@yasmro/schatten'
+import Backdrop from '../../../components/foundations/Backdrop.astro'
 import Color from '../../../components/foundations/Color.astro'
 import Elevation from '../../../components/foundations/Elevation.astro'
 import Motion from '../../../components/foundations/Motion.astro'
@@ -22,6 +23,7 @@ const contents = {
   spacing: Spacing,
   radius: Radius,
   elevation: Elevation,
+  backdrop: Backdrop,
   motion: Motion,
   'z-index': ZIndex,
 } satisfies Record<FoundationSlug, unknown>

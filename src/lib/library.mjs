@@ -332,3 +332,16 @@ export function componentPrimitiveRefs(primitives) {
         .map((name) => `${f}: ${name}`),
     )
 }
+
+/**
+ * Public CSS variables of the `st-backdrop` classes, from the manifest.
+ * `listTokens` leaves `--st-*` out, so the Backdrop page reads them here.
+ *
+ * @returns {string[]}
+ */
+export function listBackdropVariables() {
+  const manifest = JSON.parse(readFileSync(join(distDir(), 'schatten.manifest.json'), 'utf8'))
+  return manifest.cssVariables.filter((/** @type {string} */ name) =>
+    name.startsWith('--st-backdrop-'),
+  )
+}

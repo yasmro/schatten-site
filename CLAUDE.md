@@ -16,7 +16,8 @@ In order of preference:
    browser (today: `LiveDemo`, `ComponentDemo`, `ComponentVariants`, `DetailTabs`, `MotionDemo`, `CopyToast`). Typography goes through `<Text as=… variant=… size=…>`
    rather than a styled `<h2>` / `<p>`.
 2. **Raw `.st-*` markup only where the markup itself is the subject** — the
-   "Vanilla HTML" pane of the landing's proof block. Nowhere else.
+   "Vanilla HTML" pane of the landing's proof block, and the CSS-only classes that have
+   no component (`st-backdrop`, on the Backdrop foundation page). Nowhere else.
 3. **Bespoke CSS only for what no component covers**: page layout (grid / flex / gaps /
    measure) and the brand page's palette visuals (ramps, swatches, gradation, type
    specimen). Spacing / borders / radii come from Schatten's public tokens
@@ -41,7 +42,7 @@ Two mechanics that follow from "React components inside Astro":
 | Route | Content | Source |
 |---|---|---|
 | `/foundations/` | index of the foundation pages | `src/i18n/foundations.ts` |
-| `/foundations/[slug]/` | color, typography, spacing, radius, elevation, motion, z-index | `foundations.ts` + the package (`src/lib/library.mjs`); content in `src/components/foundations/` |
+| `/foundations/[slug]/` | color, typography, spacing, radius, elevation, backdrop, motion, z-index | `foundations.ts` + the package (`src/lib/library.mjs`); content in `src/components/foundations/` |
 | `/components/` | index by category, each card with a static thumbnail | installed package + `src/i18n/guides.ts`, `ComponentPreview.tsx` |
 | `/components/[slug]/` | side menu, breadcrumb, Storybook icon link; tabs: overview (demo, variants, usage, props), guidelines (parts diagram, then guides), accessibility | `guides.ts`, `anatomy.ts`, `a11y.ts`, `ComponentAnatomy.tsx`, `ComponentDemo.tsx`, `ComponentVariants.tsx`, `GuideExample.tsx`, props from the package's `.d.ts` (`src/lib/props.ts`) |
 | `/brand/` | brand concept | `src/i18n/ui.ts` |

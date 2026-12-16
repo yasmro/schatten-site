@@ -695,6 +695,27 @@ import { Inbox } from 'lucide-react'
         ],
         example: 'field-error',
       },
+      {
+        title: { en: 'Required and optional', ja: '必須と任意' },
+        rules: [
+          {
+            en: 'With <code>required</code> alone, the label shows <code>*</code>. To say it in words, add <code>requiredLabel="Required"</code>: a red Badge replaces the <code>*</code>.',
+            ja: '<code>required</code> だけなら、ラベルに <code>*</code> が付く。言葉で示すときは <code>requiredLabel="必須"</code> を足す。<code>*</code> の代わりに、赤い Badge が出る。',
+          },
+          {
+            en: '<code>optionalLabel="Optional"</code> puts a neutral Badge on a Field without <code>required</code>.',
+            ja: '<code>optionalLabel="任意"</code> を渡すと、<code>required</code> のない Field に無彩色の Badge が出る。',
+          },
+          {
+            en: 'Within one form, mark either the required fields or the optional ones, whichever are fewer. When you mark the optional ones, set <code>required</code> on the required controls themselves: on the Field, it would add the <code>*</code>.',
+            ja: '1つのフォームでは、必須と任意のうち数の少ないほうだけに印を付ける。任意に印を付けるときは、必須の <code>required</code> を Field ではなくコントロールに付ける。Field に付けると <code>*</code> が出るためだ。',
+          },
+          {
+            en: 'With the per-component CSS, load <code>css/badge</code> as well as <code>css/field</code>. The two Badges are styled by it.',
+            ja: 'コンポーネント別の CSS を読み込むときは、<code>css/field</code> に加えて <code>css/badge</code> も読み込む。2つの Badge の見た目は <code>css/badge</code> にある。',
+          },
+        ],
+      },
     ],
   },
   fieldset: {
@@ -969,6 +990,10 @@ import { Search } from 'lucide-react'
             ja: '<code>label</code> には読み込んでいる対象を書く。スクリーンリーダーが読み上げる文言で、標準値は「Loading」。',
           },
           {
+            en: 'Under <code>prefers-reduced-motion: reduce</code>, the Spinner stops rotating and scaling and pulses its opacity slowly. No setting is needed.',
+            ja: '<code>prefers-reduced-motion: reduce</code> の環境では、回転と拡大縮小をやめ、不透明度だけがゆっくり変わる明滅になる。設定は要らない。',
+          },
+          {
             en: 'Use <code>variant="inverted"</code> on a saturated surface.',
             ja: '彩度の高い面の上では <code>variant="inverted"</code> を使う。',
           },
@@ -1177,6 +1202,10 @@ import { Search } from 'lucide-react'
           {
             en: 'Render <code>&lt;Toaster /&gt;</code> once at the app root.',
             ja: '<code>&lt;Toaster /&gt;</code> はアプリのルートに 1 度だけ置く。',
+          },
+          {
+            en: "The close button is read as “Close”. In an app in another language, pass <code>closeLabel</code>, as in <code>toast({ title: '保存しました', closeLabel: '閉じる' })</code>.",
+            ja: "閉じるボタンは「Close」と読み上げられる。日本語のアプリでは <code>toast({ title: '保存しました', closeLabel: '閉じる' })</code> のように、<code>closeLabel</code> を渡す。",
           },
         ],
       },

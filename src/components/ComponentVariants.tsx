@@ -295,6 +295,26 @@ const builders: Record<string, Builder> = {
   ],
   field: (copy, l) => [
     {
+      title: 'requiredLabel / optionalLabel',
+      columns: ['required', 'required + requiredLabel', 'optionalLabel'],
+      rows: [
+        {
+          label: 'Field',
+          cells: [
+            <Field key="m" label={copy.email} required>
+              <Input type="email" />
+            </Field>,
+            <Field key="r" label={copy.email} required requiredLabel={copy.requiredBadge}>
+              <Input type="email" />
+            </Field>,
+            <Field key="o" label={copy.name} optionalLabel={copy.optionalBadge}>
+              <Input />
+            </Field>,
+          ],
+        },
+      ],
+    },
+    {
       title: l.state,
       columns: ['description', 'required', l.error, l.disabled],
       rows: [

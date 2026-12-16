@@ -484,6 +484,10 @@ export const a11y: Record<string, ComponentA11y> = {
         ja: '開くと、本文の最初のフォーカス可能な要素にフォーカスが移る。本文になければ、実行ボタンに移る。開いている間、Tab での移動はダイアログの中にとどまる。',
       },
       {
+        en: 'On close, focus returns to the element that was focused before the dialog opened, usually the button that opened it.',
+        ja: '閉じると、開く前にフォーカスしていた要素（多くは開くボタン）にフォーカスが戻る。',
+      },
+      {
         en: 'While open, the rest of the page is hidden from assistive technology.',
         ja: '開いている間、ページのほかの部分は支援技術から隠れる。',
       },
@@ -494,8 +498,8 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     yourJob: [
       {
-        en: 'Dialog has no trigger of its own, so it does not move focus back when it closes. After it closes, focus the element that opened it.',
-        ja: 'Dialog は自身のトリガーを持たないので、閉じてもフォーカスを元に戻さない。閉じたあと、ダイアログを開いた要素にフォーカスを戻す。',
+        en: 'An element with <code>autoFocus</code> in the body keeps Dialog from recording what was focused before it opened. In that case, focus the element that opened the dialog yourself after it closes.',
+        ja: '本文に <code>autoFocus</code> の要素があると、Dialog は開く前のフォーカスの位置を記録できない。その場合は、閉じたあと、ダイアログを開いた要素に自分でフォーカスを戻す。',
       },
       {
         en: 'Write the question or task in <code>title</code>, and name <code>actionButton</code> after the action, such as “Delete”.',
@@ -637,6 +641,10 @@ export const a11y: Record<string, ComponentA11y> = {
         en: 'The error state sets <code>aria-invalid</code> on the control, and <code>required</code> sets <code>aria-required</code>.',
         ja: 'エラー状態ではコントロールに <code>aria-invalid</code> を付け、<code>required</code> では <code>aria-required</code> を付ける。',
       },
+      {
+        en: 'The <code>requiredLabel</code> and <code>optionalLabel</code> Badges are <code>aria-hidden</code> and sit outside the <code>&lt;label&gt;</code>, so they are not part of the control’s name.',
+        ja: '<code>requiredLabel</code> と <code>optionalLabel</code> の Badge は <code>aria-hidden</code> で、<code>&lt;label&gt;</code> の外にある。コントロールの名前には含まれない。',
+      },
     ],
     yourJob: [
       {
@@ -654,6 +662,10 @@ export const a11y: Record<string, ComponentA11y> = {
       {
         en: 'The <code>tooltip</code> text is not linked to the control. Put anything needed to fill in the field in <code>description</code>.',
         ja: '<code>tooltip</code> の文はコントロールに関連付かない。入力に必要な情報は <code>description</code> に書く。',
+      },
+      {
+        en: 'DateCalendar and DateRangeCalendar cannot take <code>aria-required</code>. With <code>requiredLabel</code>, pass the requirement as text through <code>aria-describedby</code>.',
+        ja: 'DateCalendar と DateRangeCalendar には <code>aria-required</code> を付けられない。<code>requiredLabel</code> を使うときは、必須であることを <code>aria-describedby</code> の文で伝える。',
       },
     ],
     wcag: ['1.3.1', '3.3.1', '3.3.2', '3.3.3', '4.1.2'],
@@ -956,6 +968,10 @@ export const a11y: Record<string, ComponentA11y> = {
         en: 'The animated graphic is hidden from assistive technology.',
         ja: 'アニメーションの図形は、支援技術からは隠れる。',
       },
+      {
+        en: 'Under <code>prefers-reduced-motion: reduce</code>, the rotation and scaling stop, and a slow opacity pulse shows that work is still running.',
+        ja: '<code>prefers-reduced-motion: reduce</code> の環境では、回転と拡大縮小を止める。処理が続いていることは、不透明度のゆっくりした明滅で示す。',
+      },
     ],
     yourJob: [
       {
@@ -1160,14 +1176,18 @@ export const a11y: Record<string, ComponentA11y> = {
         ja: 'ポインターが Toast の上にある間と、ブラウザーのタブが隠れている間は、自動で閉じるまでの時間が止まる。',
       },
       {
-        en: 'The variant icon is hidden from assistive technology, and the close button is named “Close”.',
-        ja: 'variant のアイコンは支援技術からは隠れる。閉じるボタンの名前は「Close」になる。',
+        en: 'The variant icon is hidden from assistive technology. The close button is named “Close” unless <code>closeLabel</code> is passed.',
+        ja: 'variant のアイコンは支援技術からは隠れる。閉じるボタンの名前は、<code>closeLabel</code> を渡さなければ「Close」になる。',
       },
     ],
     yourJob: [
       {
         en: 'Do not make a toast the only way to reach an action. It closes after 5 seconds by default.',
         ja: '操作の手段を Toast だけにしない。Toast は標準で 5 秒後に閉じる。',
+      },
+      {
+        en: 'Pass <code>closeLabel</code> in the language of the page, such as “閉じる” on a Japanese page.',
+        ja: '<code>closeLabel</code> には、「閉じる」のようにページの言語の文言を渡す。',
       },
       {
         en: 'Give <code>toast.loading</code> a <code>title</code>. Without it, a screen reader has nothing to announce.',
