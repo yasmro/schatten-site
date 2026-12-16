@@ -148,6 +148,8 @@ export interface DemoCopy {
   name: string
   email: string
   errorMessage: string
+  requiredBadge: string
+  optionalBadge: string
   notifications: string
   terms: string
   message: string
@@ -418,6 +420,8 @@ export const ui: Record<Locale, Strings> = {
       name: 'Name',
       email: 'Email address',
       errorMessage: 'Enter a full address, like name@example.com.',
+      requiredBadge: 'Required',
+      optionalBadge: 'Optional',
       notifications: 'Notifications',
       terms: 'Accept the terms',
       message: 'Message',
@@ -663,6 +667,8 @@ export const ui: Record<Locale, Strings> = {
       name: '名前',
       email: 'メールアドレス',
       errorMessage: 'name@example.com の形式で入力してください。',
+      requiredBadge: '必須',
+      optionalBadge: '任意',
       notifications: '通知',
       terms: '利用規約に同意する',
       message: 'メッセージ',

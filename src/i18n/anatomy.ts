@@ -558,8 +558,8 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       name: { en: 'Required marker', ja: '必須の印' },
       api: 'required',
       desc: {
-        en: 'Shown with <code>required</code>, which also sets <code>aria-required</code> on the control.',
-        ja: '<code>required</code> を付けると表示する。コントロールには <code>aria-required</code> が付く。',
+        en: 'Shown with <code>required</code>, which also sets <code>aria-required</code> on the control. <code>requiredLabel</code> replaces it with a Badge.',
+        ja: '<code>required</code> を付けると表示する。コントロールには <code>aria-required</code> が付く。<code>requiredLabel</code> を渡すと、Badge に替わる。',
       },
     },
     {

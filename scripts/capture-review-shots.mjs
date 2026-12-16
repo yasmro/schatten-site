@@ -55,6 +55,7 @@ const PAGE_RULES = [
   [/^src\/components\/foundations\/Spacing\./, ['/foundations/spacing/']],
   [/^src\/components\/foundations\/Radius\./, ['/foundations/radius/']],
   [/^src\/components\/foundations\/Elevation\./, ['/foundations/elevation/']],
+  [/^src\/components\/foundations\/Backdrop\./, ['/foundations/backdrop/']],
   [/^src\/components\/foundations\/Motion\./, ['/foundations/motion/']],
   [/^src\/components\/foundations\/ZIndex\./, ['/foundations/z-index/']],
   [/^src\/components\/foundations\//, ['/foundations/color/', '/foundations/spacing/']],
