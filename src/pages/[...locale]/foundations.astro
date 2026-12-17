@@ -1,6 +1,7 @@
 ---
 // Foundations index: one card per page. See ./foundations/[slug].astro.
-import { Card, CardDescription, CardHeader, CardTitle, Text } from '@yasmro/schatten'
+import { Text } from '@yasmro/schatten'
+import Catalog from '../../components/Catalog.astro'
 import LinkButton from '../../components/LinkButton'
 import Base from '../../layouts/Base.astro'
 import { foundationPages, foundationsIndex as t } from '../../i18n/foundations'
@@ -24,29 +25,15 @@ const { locale } = Astro.props as { locale: Locale }
   page="foundations"
 >
   <main class="page">
-    <section class="intro">
-      <Text as="h1" variant="heading" size="2xl" family="serif">{t.title[locale]}</Text>
-      <Text as="p" size="lg" color="muted" leading="relaxed" className="intro__lead">
-        {t.lead[locale]}
-      </Text>
-    </section>
-
-    <ul class="catalog">
-      {
-        foundationPages.map(({ slug, title, summary }) => (
-          <li>
-            <a class="catalog__link" href={`${localePath(locale)}foundations/${slug}/`}>
-              <Card className="catalog__card">
-                <CardHeader>
-                  <CardTitle>{title[locale]}</CardTitle>
-                  <CardDescription>{summary[locale]}</CardDescription>
-                </CardHeader>
-              </Card>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <Catalog
+      title={t.title[locale]}
+      lead={t.lead[locale]}
+      items={foundationPages.map(({ slug, title, summary }) => ({
+        href: `${localePath(locale)}foundations/${slug}/`,
+        title: title[locale],
+        summary: summary[locale],
+      }))}
+    />
 
     <section class="design-md" aria-labelledby="design-md-title">
       <Text as="h2" id="design-md-title" variant="heading" size="lg">{t.designMd.title[locale]}</Text>
@@ -64,37 +51,6 @@ const { locale } = Astro.props as { locale: Locale }
 
 <style is:global>
   /* LAYOUT only — type / color / controls come from the components. */
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-4);
-  }
-
-  .intro__lead {
-    max-width: 44rem;
-  }
-
-  .catalog {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: var(--spacing-3);
-  }
-
-  .catalog__link {
-    display: block;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .catalog__card {
-    height: 100%;
-    box-sizing: border-box;
-  }
-
   .design-md {
     display: flex;
     flex-direction: column;
@@ -104,9 +60,5 @@ const { locale } = Astro.props as { locale: Locale }
 
   .design-md__body {
     max-width: 44rem;
-  }
-
-  .catalog__link:hover .catalog__card {
-    border-color: var(--color-border-strong);
   }
 </style>

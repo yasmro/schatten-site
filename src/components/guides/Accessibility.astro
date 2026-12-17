@@ -1,0 +1,156 @@
+---
+import {
+  Card,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Text,
+} from '@yasmro/schatten'
+import { a11y } from '../../i18n/a11y'
+import { accessibilityPage as p, type ContrastPair } from '../../i18n/guidePages'
+import { type Locale, localePath, ui } from '../../i18n/ui'
+import { contrast } from '../../lib/contrast.mjs'
+import { listComponents } from '../../lib/library.mjs'
+import CodeBlock from '../CodeBlock.astro'
+import FocusDemo from '../FocusDemo'
+import Rules from '../foundations/Rules.astro'
+import Section from '../foundations/Section.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const inLocale = (rules: readonly { en: string; ja: string }[]) => rules.map((r) => r[locale])
+
+const fit = (kind: ContrastPair['kind'], lowest: number) => {
+  if (kind === 'ui') return lowest >= 3 ? p.contrast.fit.ui : p.contrast.fit.none
+  if (lowest >= 4.5) return p.contrast.fit.text
+  return lowest >= 3 ? p.contrast.fit.large : p.contrast.fit.none
+}
+const pairs = p.contrast.pairs.map((pair) => {
+  const { light, dark } = contrast(pair.foreground, pair.background)
+  return { ...pair, light, dark, fit: fit(pair.kind, Math.min(light, dark)) }
+})
+
+// The keys come from the component pages, so the two cannot disagree.
+const keyboard = (await listComponents()).flatMap(({ slug, name }) => {
+  const keys = a11y[slug]?.keys
+  return keys ? [{ slug, name, keys: keys.map(({ key }) => key) }] : []
+})
+
+const forcedColors = `@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}`
+---
+
+<Section title={p.goal.title[locale]} lead={p.goal.lead[locale]}>
+  <Rules rules={inLocale(p.goal.rules)} />
+</Section>
+
+<Section title={p.focus.title[locale]} lead={p.focus.lead[locale]}>
+  <Card className="guide-page__demo">
+    <Text as="p" size="sm" color="muted">{p.focus.demo[locale]}</Text>
+    <FocusDemo client:visible copy={ui[locale].demo} />
+  </Card>
+  <Rules rules={inLocale(p.focus.rules)} />
+  <Section level="h3" title={p.focus.forcedTitle[locale]} lead={p.focus.forcedLead[locale]}>
+    <CodeBlock code={forcedColors} lang="css" />
+  </Section>
+</Section>
+
+<Section title={p.contrast.title[locale]} lead={p.contrast.lead[locale]}>
+  <Table size="sm" className="guide-page__wide">
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col">{p.contrast.columns.use[locale]}</TableHead>
+        <TableHead scope="col">{p.contrast.columns.colors[locale]}</TableHead>
+        <TableHead scope="col" align="end">{p.contrast.columns.light[locale]}</TableHead>
+        <TableHead scope="col" align="end">{p.contrast.columns.dark[locale]}</TableHead>
+        <TableHead scope="col">{p.contrast.columns.fit[locale]}</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {
+        pairs.map((pair) => (
+          <TableRow>
+            <TableCell>{pair.use[locale]}</TableCell>
+            <TableCell>
+              <Text as="span" size="xs">
+                <code>{pair.foreground}</code> / <code>{pair.background}</code>
+              </Text>
+            </TableCell>
+            <TableCell align="end">{pair.light.toFixed(2)}</TableCell>
+            <TableCell align="end">{pair.dark.toFixed(2)}</TableCell>
+            <TableCell>{pair.fit[locale]}</TableCell>
+          </TableRow>
+        ))
+      }
+    </TableBody>
+  </Table>
+  <Section level="h3" title={p.contrast.rulesTitle[locale]}>
+    <Rules rules={inLocale(p.contrast.rules)} />
+  </Section>
+  <Section level="h3" title={p.contrast.colorTitle[locale]}>
+    <Rules rules={inLocale(p.contrast.colorRules)} />
+  </Section>
+</Section>
+
+<Section title={p.keyboard.title[locale]} lead={p.keyboard.lead[locale]}>
+  <Table size="sm">
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col">{p.keyboard.columns.component[locale]}</TableHead>
+        <TableHead scope="col">{p.keyboard.columns.keys[locale]}</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {
+        keyboard.map(({ slug, name, keys }) => (
+          <TableRow>
+            <TableCell>
+              <a class="guide-page__link" href={`${localePath(locale)}components/${slug}/#accessibility`}>
+                {name}
+              </a>
+            </TableCell>
+            <TableCell>{keys.join(', ')}</TableCell>
+          </TableRow>
+        ))
+      }
+    </TableBody>
+  </Table>
+  <Rules rules={inLocale(p.keyboard.rules)} />
+</Section>
+
+<Section title={p.aria.title[locale]} lead={p.aria.lead[locale]}>
+  <Table size="sm" className="guide-page__wide">
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col">{p.aria.columns.attribute[locale]}</TableHead>
+        <TableHead scope="col">{p.aria.columns.when[locale]}</TableHead>
+        <TableHead scope="col">{p.aria.columns.meaning[locale]}</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {
+        p.aria.rows.map((row) => (
+          <TableRow>
+            <TableCell><code>{row.attribute}</code></TableCell>
+            <TableCell><Text as="span" size="sm" set:html={row.when[locale]} /></TableCell>
+            <TableCell><Text as="span" size="sm" set:html={row.meaning[locale]} /></TableCell>
+          </TableRow>
+        ))
+      }
+    </TableBody>
+  </Table>
+</Section>
+
+<Section title={p.yours.title[locale]}>
+  <Rules rules={inLocale(p.yours.rules)} />
+</Section>

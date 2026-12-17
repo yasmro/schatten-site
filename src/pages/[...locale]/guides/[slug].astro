@@ -1,0 +1,91 @@
+---
+// One page per guide that spans components. Each page's content is a component
+// in src/components/guides/; the shell is here. Copy: src/i18n/guidePages.ts.
+import { Text } from '@yasmro/schatten'
+import Accessibility from '../../../components/guides/Accessibility.astro'
+import LinkButton from '../../../components/LinkButton'
+import SideNav from '../../../components/SideNav.astro'
+import Base from '../../../layouts/Base.astro'
+import { guidePages, type GuideSlug, guidesIndex } from '../../../i18n/guidePages'
+import { defaultLocale, type Locale, localePath, locales, ui } from '../../../i18n/ui'
+
+const contents = {
+  accessibility: Accessibility,
+} satisfies Record<GuideSlug, unknown>
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    guidePages.map((page) => ({
+      params: { locale: locale === defaultLocale ? undefined : locale, slug: page.slug },
+      props: { locale, page },
+    })),
+  )
+}
+
+const { locale, page } = Astro.props as { locale: Locale; page: (typeof guidePages)[number] }
+const Content = contents[page.slug]
+const indexHref = `${localePath(locale)}guides/`
+const navGroups = [
+  {
+    items: guidePages.map((p) => ({
+      href: `${indexHref}${p.slug}/`,
+      label: p.title[locale],
+      current: p.slug === page.slug,
+    })),
+  },
+]
+---
+
+<Base
+  locale={locale}
+  description={page.summary[locale]}
+  title={page.title[locale]}
+  page={`guides/${page.slug}`}
+>
+  <div class="docs">
+    <SideNav label={ui[locale].common.navGuides} groups={navGroups} />
+    <main class="page">
+      <section class="fnd__section">
+        <LinkButton variant="tertiary" size="sm" href={indexHref} className="docs__back">
+          {guidesIndex.back[locale]}
+        </LinkButton>
+        <Text as="h1" variant="heading" size="2xl" family="serif">{page.title[locale]}</Text>
+        <Text
+          as="p"
+          size="lg"
+          color="muted"
+          leading="relaxed"
+          className="fnd__measure"
+          set:html={page.lead[locale]}
+        />
+      </section>
+      <Content locale={locale} />
+    </main>
+  </div>
+</Base>
+
+<style is:global>
+  /* LAYOUT only — type / color / controls come from the components. */
+  .guide-page__demo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding: var(--spacing-6);
+  }
+
+  .guide-page__focus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  /* Keeps the columns readable on a narrow screen; the table scrolls sideways. */
+  .guide-page__wide {
+    min-width: 42rem;
+  }
+
+  .guide-page__link {
+    color: inherit;
+  }
+</style>
