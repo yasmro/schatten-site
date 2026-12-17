@@ -11,6 +11,21 @@ const { label, groups } = Astro.props
 
 <SideMenu label={label} groups={groups} className="sidenav" />
 
+{/* Runs before the first paint. The menu scrolls on its own, so the page stays at the top. */}
+<script is:inline>
+  {
+    const menu = document.querySelector('.sidenav')
+    const current = menu?.querySelector('[aria-current="page"]')
+    if (current) {
+      const { top, bottom } = current.getBoundingClientRect()
+      const visibleBottom = Math.min(menu.getBoundingClientRect().bottom, window.innerHeight)
+      if (bottom > visibleBottom) {
+        menu.scrollTop = top - menu.getBoundingClientRect().top - menu.clientHeight / 2
+      }
+    }
+  }
+</script>
+
 <style is:global>
   /* LAYOUT only — type / color / links come from the components. */
   .docs {
@@ -33,7 +48,9 @@ const { label, groups } = Astro.props
     max-height: 100dvh;
     box-sizing: border-box;
     overflow-y: auto;
-    padding: var(--spacing-8) var(--spacing-4) var(--spacing-8) var(--spacing-8);
+    /* The bottom padding clears the header: until the page scrolls, the menu ends
+     * that far below the window. */
+    padding: var(--spacing-8) var(--spacing-4) var(--spacing-24) var(--spacing-8);
   }
 
   /* Too narrow for two columns: back to one, with the link to the index. */
