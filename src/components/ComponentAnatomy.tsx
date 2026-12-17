@@ -13,6 +13,11 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -38,6 +43,10 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -56,7 +65,18 @@ import {
   Textarea,
   TooltipProvider,
 } from '@yasmro/schatten'
-import { Check, Copy, Inbox, MoreHorizontal, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
+import {
+  Bell,
+  Check,
+  Copy,
+  Inbox,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  X,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { AnatomyPart } from '../i18n/anatomy'
 import type { DemoCopy } from '../i18n/ui'
@@ -129,6 +149,29 @@ const stages: Record<string, Stage> = {
       container: { sel: '.st-badge', side: 'right' },
       icon: { sel: '.st-badge svg' },
       label: { sel: part('label') },
+    },
+  },
+  breadcrumb: {
+    render: (copy) => (
+      <Breadcrumb aria-label={copy.breadcrumbName}>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink>{copy.projects}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+    targets: {
+      link: { sel: '.st-breadcrumb__link' },
+      // The separator is the item's ::before, at its left end.
+      separator: { sel: '.st-breadcrumb__item:nth-child(2)', side: 'bottom', at: 0.13 },
+      page: { sel: '.st-breadcrumb__page' },
     },
   },
   button: {
@@ -534,6 +577,36 @@ const stages: Record<string, Stage> = {
       line: { sel: '.st-separator', side: 'right' },
     },
   },
+  sidebar: {
+    render: (copy) => (
+      <Sidebar aria-label={copy.sidebarName} className="mock__narrow">
+        <SidebarGroup label={copy.workspace}>
+          <SidebarItem>
+            <SidebarLink icon={Inbox} label={copy.inbox} notificationCount={12} />
+          </SidebarItem>
+          <SidebarItem>
+            <SidebarLink icon={Bell} label={copy.notifications} hasDot dotLabel={copy.unread} />
+          </SidebarItem>
+        </SidebarGroup>
+        <SidebarGroup label={copy.settings}>
+          <SidebarItem>
+            <SidebarLink label={copy.tabA} aria-current="page" />
+          </SidebarItem>
+          <SidebarItem>
+            <SidebarLink label={copy.tabB} />
+          </SidebarItem>
+        </SidebarGroup>
+      </Sidebar>
+    ),
+    targets: {
+      group: { sel: '.st-sidebar__group:last-child', side: 'bottom', frame: true },
+      label: { sel: '.st-sidebar__group-label', at: 0.2 },
+      icon: { sel: '.st-sidebar__link svg' },
+      current: { sel: '.st-sidebar__link[aria-current="page"]', side: 'right' },
+      count: { sel: '.st-sidebar__trailing', side: 'right' },
+      dot: { sel: '.st-sidebar__dot', side: 'right' },
+    },
+  },
   skeleton: {
     render: () => (
       <div className="mock__narrow mock__stack">
@@ -646,7 +719,7 @@ const stages: Record<string, Stage> = {
   toast: {
     mock: true,
     render: (copy) => (
-      <div className="mock__wide">
+      <div className="mock__wide mock__timed">
         <Callout
           variant="success"
           appearance="solid"
@@ -658,9 +731,11 @@ const stages: Record<string, Stage> = {
             </Button>
           }
         />
+        <span className="mock__timer" data-part="timer" />
       </div>
     ),
     targets: {
+      timer: { sel: part('timer'), side: 'bottom', at: 0.8 },
       icon: { sel: '.st-callout__icon' },
       title: { sel: '.st-callout__title', at: 0.3 },
       description: { sel: '.st-callout__body', side: 'right' },

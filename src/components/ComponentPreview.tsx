@@ -13,6 +13,11 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -33,6 +38,10 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -48,7 +57,7 @@ import {
   Text,
   Textarea,
 } from '@yasmro/schatten'
-import { Check, Copy, Inbox, Pencil, Search, Trash2 } from 'lucide-react'
+import { Bell, Check, Copy, Inbox, Pencil, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
 
@@ -103,6 +112,18 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
         {copy.delete}
       </Badge>
     </>
+  ),
+  breadcrumb: (copy) => (
+    <Breadcrumb aria-label={copy.breadcrumbName}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   ),
   button: (copy) => (
     <>
@@ -237,6 +258,18 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Separator className="preview__rule" />
       <Text size="sm">{copy.tabB}</Text>
     </div>
+  ),
+  sidebar: (copy) => (
+    <Sidebar aria-label={copy.sidebarName} className="preview__fill">
+      <SidebarGroup aria-label={copy.workspace}>
+        <SidebarItem>
+          <SidebarLink icon={Inbox} label={copy.inbox} notificationCount={12} aria-current="page" />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink icon={Bell} label={copy.notifications} />
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
   ),
   skeleton: () => (
     <div className="preview__fill preview__stack">

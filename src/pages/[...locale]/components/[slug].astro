@@ -12,6 +12,11 @@
 // and the demo hydrate; the variants and the tables do not. See CLAUDE.md.
 import {
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Card,
   CardContent,
   Table,
@@ -104,19 +109,19 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
     <SideNav label={t.common.navComponents} groups={navGroups} />
     <main class="page detail">
     <section class="detail__intro">
-      <nav aria-label={t.detail.breadcrumbLabel}>
-        <ol class="crumbs">
-          <li>
-            <a href={localePath(locale)}><Text as="span" size="sm" color="muted">Schatten</Text></a>
-          </li>
-          <li>
-            <a href={`${localePath(locale)}components/`}>
-              <Text as="span" size="sm" color="muted">{t.components.title}</Text>
-            </a>
-          </li>
-          <li aria-current="page"><Text as="span" size="sm">{name}</Text></li>
-        </ol>
-      </nav>
+      <Breadcrumb aria-label={t.detail.breadcrumbLabel}>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={localePath(locale)}>Schatten</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`${localePath(locale)}components/`}>{t.components.title}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
       <div class="detail__title">
         <Text as="h1" variant="heading" size="2xl" family="serif">{name}</Text>
         <Badge variant="neutral" appearance="outline" size="sm">
@@ -414,31 +419,6 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
 
   .guide + .guide {
     margin-top: var(--spacing-4);
-  }
-
-  /* Breadcrumb */
-  .crumbs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing-2);
-  }
-
-  .crumbs li + li::before {
-    content: '/';
-    margin-right: var(--spacing-2);
-    color: var(--color-foreground-subtle);
-  }
-
-  .crumbs a {
-    text-decoration: none;
-  }
-
-  .crumbs a:hover .st-text {
-    text-decoration: underline;
   }
 
   /* Tabs (DetailTabs.tsx) */
@@ -744,6 +724,20 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
   /* Child options under a "select all" checkbox. */
   .guide__indent {
     padding-left: var(--spacing-6);
+  }
+
+  /* The remaining-time bar on the bottom edge of a toast. */
+  .mock__timed {
+    position: relative;
+  }
+
+  .mock__timer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60%;
+    border-bottom: 2px solid var(--color-success-foreground);
+    opacity: 0.5;
   }
 
   .mock__bar {

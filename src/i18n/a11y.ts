@@ -153,6 +153,43 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.1.1', '1.4.1'],
   },
+  breadcrumb: {
+    builtIn: [
+      {
+        en: 'Renders <code>&lt;nav&gt;</code>, <code>&lt;ol&gt;</code> and <code>&lt;li&gt;</code>, so a screen reader can tell it is navigation and how many levels there are.',
+        ja: '<code>&lt;nav&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code> で描画する。スクリーンリーダーに、ナビゲーションであることと階層の数が伝わる。',
+      },
+      {
+        en: '<code>BreadcrumbPage</code> carries <code>aria-current="page"</code>. It is not a link and takes no focus.',
+        ja: '<code>BreadcrumbPage</code> には <code>aria-current="page"</code> が付く。リンクではないので、フォーカスは止まらない。',
+      },
+      {
+        en: 'The separators are drawn by CSS and have no text, so they are not read out.',
+        ja: '区切りは CSS が描き、テキストを持たないので読み上げられない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'The <code>&lt;nav&gt;</code> is named “Breadcrumb” by default. Pass <code>aria-label</code> in the language of the page, such as “パンくずリスト” on a Japanese page.',
+        ja: '<code>&lt;nav&gt;</code> の名前は渡さなければ「Breadcrumb」になる。<code>aria-label</code> に「パンくずリスト」のようにページの言語の文言を渡す。',
+      },
+      {
+        en: 'If the current page stays a link, set <code>aria-current="page"</code> on that <code>BreadcrumbLink</code>.',
+        ja: '現在のページもリンクにするときは、その <code>BreadcrumbLink</code> に <code>aria-current="page"</code> を付ける。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves to the next link. The current page is skipped.',
+          ja: '次のリンクに移る。現在のページには止まらない。',
+        },
+      },
+      { key: 'Enter', action: { en: 'Follows the link.', ja: 'リンク先に移動する。' } },
+    ],
+    wcag: ['1.3.1', '2.1.1', '2.4.7', '4.1.2'],
+  },
   button: {
     builtIn: [
       {
@@ -935,6 +972,45 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.3.1'],
   },
+  sidebar: {
+    builtIn: [
+      {
+        en: 'Renders a <code>&lt;nav&gt;</code> with one <code>&lt;ul&gt;</code> per group. The group’s <code>label</code> names its list.',
+        ja: '<code>&lt;nav&gt;</code> の中に、グループごとの <code>&lt;ul&gt;</code> を描画する。グループの <code>label</code> がその一覧の名前になる。',
+      },
+      {
+        en: 'The current page is marked by a bar and a heavier weight as well as a background, so it does not depend on color.',
+        ja: '現在のページは背景のほかに左端の線と文字の太さでも示す。色だけに頼らない。',
+      },
+      {
+        en: 'A count is read as part of the link’s name, as in “Inbox 12”. The icon is hidden from assistive technology.',
+        ja: '件数は「受信箱 12」のように、リンクの名前の一部として読み上げられる。アイコンは支援技術からは隠れる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the Sidebar with <code>aria-label</code> or <code>aria-labelledby</code>. It has no default name, and a page often has more than one <code>&lt;nav&gt;</code>.',
+        ja: 'Sidebar に <code>aria-label</code> か <code>aria-labelledby</code> で名前を付ける。既定の名前はなく、ページに <code>&lt;nav&gt;</code> が複数あることも多い。',
+      },
+      {
+        en: 'Set <code>aria-current="page"</code> on the link to the current page.',
+        ja: '現在のページへのリンクに <code>aria-current="page"</code> を付ける。',
+      },
+      {
+        en: 'Write what the dot means in <code>dotLabel</code>, such as “Unread messages”. The dot itself has no text.',
+        ja: 'ドットの意味を「未読のメッセージあり」のように <code>dotLabel</code> に書く。ドット自体にはテキストがない。',
+      },
+      {
+        en: 'A group’s <code>label</code> is not a heading. For a group without a visible label, pass <code>aria-label</code> to <code>SidebarGroup</code>.',
+        ja: 'グループの <code>label</code> は見出し要素にならない。ラベルを表示しないグループには、<code>SidebarGroup</code> に <code>aria-label</code> を渡す。',
+      },
+    ],
+    keys: [
+      { key: 'Tab', action: { en: 'Moves to the next link.', ja: '次のリンクに移る。' } },
+      { key: 'Enter', action: { en: 'Follows the link.', ja: 'リンク先に移動する。' } },
+    ],
+    wcag: ['1.3.1', '1.4.1', '2.1.1', '2.4.7', '4.1.2'],
+  },
   skeleton: {
     builtIn: [
       {
@@ -1172,8 +1248,12 @@ export const a11y: Record<string, ComponentA11y> = {
         ja: 'Toast は polite のライブリージョンに表示する。スクリーンリーダーは読み上げ中の内容を遮らずに読み上げる。',
       },
       {
-        en: 'The timer that closes a toast pauses while the pointer is over the toasts and while the browser tab is hidden.',
-        ja: 'ポインターが Toast の上にある間と、ブラウザーのタブが隠れている間は、自動で閉じるまでの時間が止まる。',
+        en: 'The timer that closes a toast pauses while the pointer is over the toasts, while focus is inside them, and while the browser tab is hidden.',
+        ja: 'ポインターが Toast の上にある間、Toast の中にフォーカスがある間、ブラウザーのタブが隠れている間は、自動で閉じるまでの時間が止まる。',
+      },
+      {
+        en: 'The bar that shows the time left is hidden from assistive technology. Under <code>prefers-reduced-motion</code>, it shrinks in four steps instead of continuously.',
+        ja: '残り時間を示すバーは支援技術からは隠れる。<code>prefers-reduced-motion</code> が有効なときは、なめらかに縮まず、4段階で短くなる。',
       },
       {
         en: 'The variant icon is hidden from assistive technology. The close button is named “Close” unless <code>closeLabel</code> is passed.',

@@ -9,6 +9,11 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -49,6 +54,10 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -72,8 +81,8 @@ import {
   TooltipTrigger,
   toast,
 } from '@yasmro/schatten'
-import { Inbox, Plus, Search } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { Bell, Inbox, Plus, Search } from 'lucide-react'
+import { type MouseEvent, type ReactNode, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
 
 function DialogDemo({ copy }: { copy: DemoCopy }) {
@@ -92,6 +101,47 @@ function DialogDemo({ copy }: { copy: DemoCopy }) {
         cancelButton={{ label: copy.cancel }}
       />
     </>
+  )
+}
+
+// The demo links have nowhere to go, so a click stays on the page.
+const stay = (event: MouseEvent) => event.preventDefault()
+
+function SidebarDemo({ copy }: { copy: DemoCopy }) {
+  const [current, setCurrent] = useState('account')
+  const link = (id: string) => ({
+    href: `#${id}`,
+    'aria-current': current === id ? ('page' as const) : undefined,
+    onClick: (event: MouseEvent) => {
+      event.preventDefault()
+      setCurrent(id)
+    },
+  })
+  return (
+    <Sidebar aria-label={copy.sidebarName} style={{ width: '16rem' }}>
+      <SidebarGroup label={copy.workspace}>
+        <SidebarItem>
+          <SidebarLink {...link('inbox')} icon={Inbox} label={copy.inbox} notificationCount={12} />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink
+            {...link('notifications')}
+            icon={Bell}
+            label={copy.notifications}
+            hasDot
+            dotLabel={copy.unread}
+          />
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup label={copy.settings}>
+        <SidebarItem>
+          <SidebarLink {...link('account')} label={copy.tabA} />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink {...link('billing')} label={copy.tabB} />
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
   )
 }
 
@@ -135,6 +185,25 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         {copy.delete}
       </Badge>
     </>
+  ),
+  breadcrumb: (copy) => (
+    <Breadcrumb aria-label={copy.breadcrumbName}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#home" onClick={stay}>
+            {copy.navHome}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#projects" onClick={stay}>
+            {copy.projects}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   ),
   button: (copy) => (
     <>
@@ -296,6 +365,7 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Text size="sm">{copy.tabB}</Text>
     </div>
   ),
+  sidebar: (copy) => <SidebarDemo copy={copy} />,
   skeleton: () => (
     // biome-ignore lint/a11y/useSemanticElements: the pattern Skeleton's TSDoc documents
     <div
