@@ -46,7 +46,7 @@ export const foundationPages = [
     ),
     lead: l(
       'Schatten uses the icons of Lucide, from the <code>lucide-react</code> package. Draw them through <code>Icon</code>, which sets the size, the color and the accessibility attributes.',
-      'Schatten は、<code>lucide-react</code> パッケージにある Lucide のアイコンを使う。<code>Icon</code> を通して描くと、サイズ・色・アクセシビリティの属性が揃う。',
+      'Schatten は <code>lucide-react</code> パッケージにある Lucide のアイコンを使う。<code>Icon</code> を通して描くと、サイズ・色・アクセシビリティの属性が揃う。',
     ),
   },
   {
@@ -633,7 +633,7 @@ export const iconographyPage = {
   colorTitle: l('Color', '色'),
   colorLead: l(
     'An Icon takes the color of the text around it (<code>inherit</code>). Set <code>color</code> to one of the values of Text when the icon needs its own.',
-    'Icon は、指定しなければ周りの文字と同じ色になる（<code>inherit</code>）。別の色にするときは、Text と同じ値を <code>color</code> に渡す。',
+    'Icon は、色を指定しなければ周りの文字と同じ色になる（<code>inherit</code>）。別の色にするときは、Text と同じ値を <code>color</code> に渡す。',
   ),
   colors: [
     'default',
@@ -678,7 +678,7 @@ export const iconographyPage = {
   galleryTitle: l('Common icons', 'よく使うアイコン'),
   galleryLead: l(
     'A selection, not a limit: Icon takes any icon in Lucide. Find the rest at <a href="https://lucide.dev/icons/">lucide.dev/icons</a>.',
-    '代表的なものを並べた。Icon には、Lucide のどのアイコンも渡せる。ほかのアイコンは <a href="https://lucide.dev/icons/">lucide.dev/icons</a> で探せる。',
+    '代表的なものを並べた。Icon には Lucide のどのアイコンも渡せる。ほかのアイコンは <a href="https://lucide.dev/icons/">lucide.dev/icons</a> で探せる。',
   ),
 }
 
@@ -1050,7 +1050,7 @@ export const zIndexPage = {
     ),
     l(
       'In inline styles, use <code>tokens.zIndex</code> from <code>@yasmro/schatten/tokens</code>. It holds references such as <code>var(--z-modal)</code>, not numbers.',
-      'インラインスタイルでは、<code>@yasmro/schatten/tokens</code> の <code>tokens.zIndex</code> を使える。中身は数値ではなく、<code>var(--z-modal)</code> のような参照である。',
+      'インラインスタイルでは <code>@yasmro/schatten/tokens</code> の <code>tokens.zIndex</code> を使える。中身は数値ではなく、<code>var(--z-modal)</code> のような参照である。',
     ),
   ],
 }

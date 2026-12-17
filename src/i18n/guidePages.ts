@@ -20,7 +20,7 @@ export const guidePages = [
     ),
     lead: l(
       'Schatten ships no layout components. Arrange its components with your own CSS, and take every gap and padding from the <code>--spacing-*</code> tokens.',
-      'Schatten にレイアウト用のコンポーネントはない。コンポーネントは自分の CSS で並べ、間隔と余白には <code>--spacing-*</code> のトークンを使う。',
+      'Schatten にレイアウト用のコンポーネントはない。コンポーネントは自分で書いた CSS で並べ、間隔と余白には <code>--spacing-*</code> のトークンを使う。',
     ),
   },
   {
@@ -403,14 +403,14 @@ export const layoutPage = {
     header: l('A title and its action at both ends', '見出しと操作を両端に置く'),
     headerRule: l(
       '<code>flex-wrap</code> moves the action to the next line when the width runs out.',
-      '<code>flex-wrap</code> を付けると、幅が足りないときに操作が次の行に移る。',
+      '<code>flex-wrap</code> を付けると、幅が足りないときに操作ボタンが次の行に移る。',
     ),
   },
   columns: {
     title: l('Columns', '縦並び'),
     lead: l(
       'Use a larger gap between groups than inside a group, so the reader sees what belongs together.',
-      'まとまりの間隔は、まとまりの中の間隔より広くする。どれが同じまとまりかが見て分かる。',
+      'まとまりどうしの間隔は、まとまりの中の間隔より広くする。どれが同じまとまりかが見て分かる。',
     ),
     stack: l('Fields and the button that submits them', '入力欄と送信ボタン'),
   },
@@ -429,7 +429,7 @@ export const layoutPage = {
     ),
     rule: l(
       'Limit long text to a narrower measure than the page. This site uses 44rem for text.',
-      '長い文章は、ページより狭い幅に収める。このサイトでは、文章の幅を 44rem までにしている。',
+      '長い文章はページより狭い幅に収める。このサイトでは文章の幅を 44rem までにしている。',
     ),
   },
   responsive: {
@@ -547,7 +547,7 @@ export const formPage = {
     rules: [
       l(
         'Keep the messages in one object and pass each one to its Field as <code>error</code>. Field then marks the control as invalid and links the message to it.',
-        'エラーの文は1つのオブジェクトで持ち、それぞれの Field の <code>error</code> に渡す。Field は、入力欄をエラーの状態にし、文を入力欄と関連付ける。',
+        'エラーの文は1つのオブジェクトで持ち、それぞれの Field の <code>error</code> に渡す。Field は入力欄をエラーの状態にし、文を入力欄と関連付ける。',
       ),
       l(
         'After a failed submit, move focus to the first field with an error. A keyboard or screen-reader user then lands on what needs fixing.',
@@ -555,7 +555,7 @@ export const formPage = {
       ),
       l(
         'Pass <code>isLoading</code> to the submit Button while the request runs. It disables the Button, so the form is not sent twice.',
-        '送信中は、送信ボタンに <code>isLoading</code> を渡す。Button が無効になり、二重送信を防げる。',
+        '送信中は送信ボタンに <code>isLoading</code> を渡す。Button が無効になり、二重送信を防げる。',
       ),
       l(
         '<code>required</code> on Field adds the mark and <code>aria-required</code>, and does not stop an empty submit. Check the value yourself, as here, or also put <code>required</code> on the control to use the browser’s check.',
@@ -624,7 +624,7 @@ export const formPage = {
     rules: [
       l(
         'Give <code>ref</code> and <code>onBlur</code> to SelectTrigger, not Select. React Hook Form uses the <code>ref</code> to focus the field after a failed submit.',
-        '<code>ref</code> と <code>onBlur</code> は、Select ではなく SelectTrigger に渡す。React Hook Form は、送信に失敗したとき、この <code>ref</code> を使ってフォーカスを移す。',
+        '<code>ref</code> と <code>onBlur</code> は Select ではなく SelectTrigger に渡す。React Hook Form は、送信に失敗したとき、この <code>ref</code> を使ってフォーカスを移す。',
       ),
     ],
   },
@@ -671,7 +671,7 @@ export const dataTablePage = {
       ),
       l(
         'Set <code>aria-sort</code> on the TableHead, not on the Button, and only on the column that is sorted.',
-        '<code>aria-sort</code> は Button ではなく TableHead に付ける。付けるのは、並べ替えに使っている列だけにする。',
+        '<code>aria-sort</code> は Button ではなく TableHead に付ける。付けるのは並べ替えに使っている列だけにする。',
       ),
       l(
         'Show the direction with an icon as well. <code>aria-sort</code> does not change the look.',
@@ -694,7 +694,7 @@ export const dataTablePage = {
     title: l('With TanStack Table', 'TanStack Table と組み合わせる'),
     lead: l(
       'A library pays off once sorting, filtering and pagination have to work together. This example uses TanStack Table 9, which has no look of its own. Schatten does not include it, so install <code>@tanstack/react-table</code> yourself.',
-      '並べ替え・絞り込み・ページ送りをまとめて扱うなら、ライブラリを使うほうが短く書ける。次の例では、見た目を持たない TanStack Table 9 を使う。Schatten には入っていないので、<code>@tanstack/react-table</code> を自分でインストールする。',
+      '並べ替え・絞り込み・ページ送りをまとめて扱うなら、ライブラリを使うほうが短く書ける。次の例では見た目を持たない TanStack Table 9 を使う。Schatten には入っていないので、<code>@tanstack/react-table</code> を自分でインストールする。',
     ),
     rules: [
       l(
@@ -703,7 +703,7 @@ export const dataTablePage = {
       ),
       l(
         'For thousands of rows, send one page at a time from the server, or draw only the visible rows with a virtualization library such as TanStack Virtual.',
-        '数千行を超えるなら、サーバーから1ページずつ受け取るか、TanStack Virtual のような仮想化のライブラリで、見えている行だけを描く。',
+        '数千行あるなら、サーバーから1ページずつ受け取るか、TanStack Virtual のような仮想化のライブラリで、見えている行だけを描く。',
       ),
       l(
         'When no row matches the filter, say so with an EmptyState instead of an empty table.',
@@ -783,7 +783,7 @@ export const compositionPage = {
     rules: [
       l(
         'Load the CSS as well, from <code>schatten.css</code> or the component’s own file. The functions return names only.',
-        'CSS も読み込む。<code>schatten.css</code> か、コンポーネント別のファイルを使う。関数が返すのは名前だけである。',
+        'CSS も読み込む。<code>schatten.css</code> か、コンポーネント別のファイルを使う。関数が返すのはクラス名だけである。',
       ),
       l(
         'For a router’s link in a Sidebar or a Breadcrumb, use <code>sidebarLinkVariants()</code> or <code>breadcrumbLinkVariants()</code>, and set <code>aria-current</code> yourself.',
@@ -793,7 +793,7 @@ export const compositionPage = {
     listTitle: l('Available functions', '使える関数'),
     listLead: l(
       'Read from the installed package.',
-      'この一覧は、インストールしたパッケージから作っている。',
+      'この一覧はインストールしたパッケージから作っている。',
     ),
   },
   as: {
@@ -835,7 +835,7 @@ export const testingPage = {
       ),
       l(
         'While <code>isLoading</code> is set, the name of a Button starts with “Loading”. Search with a regular expression there too.',
-        '<code>isLoading</code> の間は、Button の名前の先頭に「Loading」が付く。このときも正規表現で探す。',
+        '<code>isLoading</code> の間は Button の名前の先頭に「Loading」が付く。このときも正規表現で探す。',
       ),
       l(
         'Select is a <code>combobox</code>, not a <code>button</code>, and Switch is a <code>switch</code>.',
@@ -891,7 +891,7 @@ export const testingPage = {
       ),
       l(
         'In a Field or a Dialog, put it on the elements you pass as children.',
-        'Field や Dialog では、中に入れる要素のほうに付ける。',
+        'Field や Dialog では中に入れる要素のほうに付ける。',
       ),
     ],
   },
@@ -899,7 +899,7 @@ export const testingPage = {
     title: l('Content that opens on top', '手前に開く内容'),
     lead: l(
       'The contents of Select, Combobox, DatePicker, Popover, DropdownMenu, Tooltip and Dialog are added to the end of <code>&lt;body&gt;</code>. Search the whole page for them, not inside the element that opened them.',
-      'Select・Combobox・DatePicker・Popover・DropdownMenu・Tooltip・Dialog の中身は、<code>&lt;body&gt;</code> の末尾に追加される。開いた要素の中ではなく、ページ全体から探す。',
+      'Select・Combobox・DatePicker・Popover・DropdownMenu・Tooltip・Dialog の中身は、<code>&lt;body&gt;</code> の末尾に追加される。開くのに使った要素の中ではなく、ページ全体から探す。',
     ),
     toast: l(
       'Find a Toast by its text. It is created by calling <code>toast()</code>, so there is no element to put an attribute on.',
@@ -922,12 +922,12 @@ export const testingPage = {
     title: l('Running in jsdom', 'jsdom で動かすとき'),
     lead: l(
       'jsdom lacks two browser features Schatten relies on. Opening a Select or a Combobox calls <code>scrollIntoView</code>, and a Checkbox, Radio or Switch in a form uses <code>ResizeObserver</code>. Add empty versions in the setup file of Vitest or Jest.',
-      'jsdom には、Schatten が使うブラウザーの機能のうち2つがない。Select や Combobox は、開くときに <code>scrollIntoView</code> を呼ぶ。フォームの中の Checkbox・Radio・Switch は <code>ResizeObserver</code> を使う。Vitest や Jest のセットアップ用のファイルに、何もしない実装を足す。',
+      'jsdom には、Schatten が使うブラウザーの機能のうち2つがない。Select や Combobox は開くときに <code>scrollIntoView</code> を呼ぶ。フォームの中の Checkbox・Radio・Switch は <code>ResizeObserver</code> を使う。Vitest や Jest のセットアップ用のファイルに、何もしない実装を足す。',
     ),
     rules: [
       l(
         'jsdom does not lay out the page. Check positions, scrolling and the focus ring in a real browser, for example with Playwright.',
-        'jsdom はレイアウトを計算しない。位置・スクロール・フォーカスリングは、Playwright などを使って実際のブラウザーで確かめる。',
+        'jsdom はレイアウトを計算しない。位置・スクロール・フォーカスリングは Playwright などを使って実際のブラウザーで確かめる。',
       ),
     ],
   },
