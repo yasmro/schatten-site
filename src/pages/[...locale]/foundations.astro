@@ -17,6 +17,7 @@ const { locale } = Astro.props as { locale: Locale }
 ---
 
 <Base
+  season={false}
   locale={locale}
   description={t.metaDescription[locale]}
   title={t.title[locale]}

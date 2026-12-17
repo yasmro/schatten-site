@@ -261,7 +261,7 @@ export const ui: Record<Locale, Strings> = {
       installCopy: 'Copy the install command',
       seasonTitle: 'Colors that follow the calendar',
       seasonLead:
-        'This page opens in the season of today’s date. Pick another one: the colors change, the lightness does not, so text stays just as readable.',
+        'This page opens in the season of today’s date. Pick another one and only the colors change. Every season has the same lightness, so text stays just as readable.',
       seasonLabel: 'Season',
       seasonNone: 'No season',
       layersTitle: 'Write it in React or in HTML',
@@ -538,7 +538,7 @@ export const ui: Record<Locale, Strings> = {
       installCopy: 'インストールコマンドをコピー',
       seasonTitle: '暦に合わせて変わる色',
       seasonLead:
-        'このページは、今日の日付の季節で開きます。ほかの季節を選ぶと、色だけが変わります。明度は変わらないので、文字の読みやすさは同じです。',
+        'このページは、今日の日付の季節で開きます。ほかの季節を選ぶと、色だけが変わります。どの季節も明度は同じなので、文字の読みやすさは変わりません。',
       seasonLabel: '季節',
       seasonNone: '季節なし',
       layersTitle: 'React でも HTML でも書ける',

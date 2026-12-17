@@ -2,7 +2,7 @@
 // package. No source checkout, no workspace link — if it is not published, the
 // site cannot see it.
 //
-// Plain .mjs on purpose: scripts/check-storybook-links.mjs runs under bare
+// Plain .mjs on purpose: scripts/check-links.mjs runs under bare
 // Node and must derive the SAME component list the pages render.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'

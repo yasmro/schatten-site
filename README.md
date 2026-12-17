@@ -43,7 +43,7 @@ visuals. Details and the two Astro-specific mechanics are in [CLAUDE.md](CLAUDE.
 ```sh
 pnpm lint          # Biome
 pnpm check         # astro check (types)
-pnpm check:links   # every component's Storybook link resolves on the deployed Storybook (network)
+pnpm check:links   # every component's Storybook and GitHub source links resolve (network)
 pnpm build
 ```
 

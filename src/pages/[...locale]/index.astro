@@ -17,7 +17,6 @@ import {
   CardTitle,
   Text,
 } from '@yasmro/schatten'
-import { getCurrentSeason } from '@yasmro/schatten/themes/seasonal'
 import { Copy } from 'lucide-react'
 import CodeBlock from '../../components/CodeBlock.astro'
 import ComponentCard from '../../components/ComponentCard.astro'
@@ -27,6 +26,7 @@ import SeasonStage from '../../components/SeasonStage'
 import Base from '../../layouts/Base.astro'
 import { colorPage } from '../../i18n/foundations'
 import { defaultLocale, type Locale, localePath, locales, ui } from '../../i18n/ui'
+import { THESIS_GRADATION } from '../../lib/gradation'
 import { libraryVersion, listComponents, listSeasons } from '../../lib/library.mjs'
 
 export function getStaticPaths() {
@@ -45,17 +45,6 @@ const installCommand = 'pnpm add @yasmro/schatten'
 
 const seasons = listSeasons().map(({ id }, i) => ({ id, name: ui[locale].brand.seasonNames[i] }))
 
-// The days on which the season changes, asked of the library for each day of a
-// leap year, so the inline script below holds no dates of its own.
-const turns: [number, string][] = []
-for (let day = new Date(2024, 0, 1); day.getFullYear() === 2024; day.setDate(day.getDate() + 1)) {
-  const id = `season--${getCurrentSeason(day)}`
-  if (turns.at(-1)?.[1] !== id) turns.push([(day.getMonth() + 1) * 100 + day.getDate(), id])
-}
-// Runs before the hero paints, so the page does not flash from neutral to the
-// season. A theme already on <html> (the visitor's stored choice) wins.
-const SEASON_SCRIPT = `(function(){var r=document.documentElement;if(r.hasAttribute('data-theme'))return;var n=new Date(),k=(n.getMonth()+1)*100+n.getDate(),id;${JSON.stringify(turns)}.forEach(function(t){if(t[0]<=k)id=t[1]});r.setAttribute('data-theme',id)})();`
-
 // The components the stage above does not show.
 const featuredSlugs = ['dialog', 'dropdownmenu', 'tabs', 'checkbox', 'datepicker', 'tooltip']
 const components = await listComponents()
@@ -71,8 +60,8 @@ import { Button } from '@yasmro/schatten'
 <Button variant="primary" size="md">
   ${t.sampleButton}
 </Button>`
-const htmlSample = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/
-  npm/@yasmro/schatten/dist/schatten.css" />
+const htmlSample = `<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/schatten.css" />
 
 <button class="st-btn st-btn--primary st-btn--md">
   ${t.sampleButton}
@@ -81,7 +70,6 @@ const rampSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 ---
 
 <Base locale={locale} description={t.metaDescription}>
-  <script is:inline set:html={SEASON_SCRIPT} />
   <main class="landing">
     <section class="landing__wrap hero">
       {/* No Text size reaches a display heading, so the size is set here. */}
@@ -177,10 +165,7 @@ const rampSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
           </CardHeader>
         </Card>
         <Card className="list__card">
-          <div class="ground__type" aria-hidden="true">
-            <Text as="span" variant="heading" size="2xl" family="serif">紙と墨</Text>
-            <Text as="span" variant="heading" size="2xl" family="serif">Paper &amp; Ink</Text>
-          </div>
+          <div class="ground__gradation st-backdrop st-backdrop--vivid" style={THESIS_GRADATION} aria-hidden="true" />
           <CardHeader>
             <CardTitle><a class="list__link" href={`${root}brand/`}>{t.brandTitle}</a></CardTitle>
             <CardDescription>{t.brandBody}</CardDescription>
@@ -366,7 +351,7 @@ const rampSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
   }
 
   .ground__ramp,
-  .ground__type {
+  .ground__gradation {
     height: 9rem;
     box-sizing: border-box;
     border-bottom: 1px solid var(--color-border);
@@ -375,15 +360,6 @@ const rampSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
   .ground__ramp {
     display: grid;
     grid-template-columns: repeat(11, 1fr);
-  }
-
-  .ground__type {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    align-items: baseline;
-    gap: 0 var(--spacing-6);
-    padding-inline: var(--spacing-6);
   }
 
   @media (max-width: 64rem) {

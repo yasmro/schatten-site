@@ -20,6 +20,7 @@
 import { Separator, Text } from '@yasmro/schatten'
 import Base from '../../layouts/Base.astro'
 import { defaultLocale, type Locale, locales, ui } from '../../i18n/ui'
+import { THESIS_GRADATION } from '../../lib/gradation'
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -57,16 +58,6 @@ const neutralLadder = [
   [0.18, 0.01],
   [0.12, 0.008],
 ] as const
-
-/** The thesis gradation: sumi 900 / 700, then alabaster 400 / 100, from the same ladder. */
-const gradationStops = [
-  'oklch(0.18 0.01 250)',
-  'oklch(0.37 0.01 250)',
-  'oklch(0.71 0.01 70)',
-  'oklch(0.96 0.008 70)',
-]
-  .map((color, i) => `--st-backdrop-stop-${i + 1}:${color}`)
-  .join(';')
 
 const vermillionRamp = [
   'oklch(0.975 0.012 30)', 'oklch(0.95 0.025 30)', 'oklch(0.9 0.05 30)',
@@ -117,7 +108,7 @@ const leadings = [
         ラベルは帯の外に置く。 */}
     <div class="brand__gradation" aria-hidden="true">
       <Text as="span" size="xs" color="muted" className="brand__gradation-label">{t.gradationInk}</Text>
-      <div class="brand__gradation-field st-backdrop st-backdrop--vivid" style={gradationStops}></div>
+      <div class="brand__gradation-field st-backdrop st-backdrop--vivid" style={THESIS_GRADATION}></div>
       <Text as="span" size="xs" color="muted" className="brand__gradation-label">{t.gradationPaper}</Text>
     </div>
 

@@ -3,7 +3,7 @@
 //
 // The seasonal selectors are `:root[data-theme=…]`, so the control sets the
 // attribute on <html> and the whole page changes, as it would in an app. The
-// choice is a preview: it is not stored, and the next page starts without it.
+// choice is kept for the tab (src/lib/season.ts), so the next page follows it.
 //
 // Copy arrives as props from the Astro side so the island stays i18n-agnostic.
 import {
@@ -38,9 +38,9 @@ import {
 } from '@yasmro/schatten'
 import { useEffect, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { NO_SEASON, SEASON_KEY } from '../lib/season'
 
 const DEMO_DATE = '2026-11-14'
-const NONE = 'none'
 
 export interface SeasonStageProps {
   copy: DemoCopy
@@ -50,17 +50,23 @@ export interface SeasonStageProps {
 }
 
 export default function SeasonStage({ copy, label, noneLabel, seasons }: SeasonStageProps) {
-  const [season, setSeason] = useState(NONE)
+  const [season, setSeason] = useState('')
 
-  // The page's inline script has already applied today's season.
+  // The season is known only in the browser, so the server renders no option as
+  // checked; the inline script in <head> has already applied it to the page.
   useEffect(() => {
-    setSeason(document.documentElement.getAttribute('data-theme') ?? NONE)
+    setSeason(document.documentElement.getAttribute('data-theme') ?? NO_SEASON)
   }, [])
 
   const choose = (value: string) => {
     setSeason(value)
-    if (value === NONE) document.documentElement.removeAttribute('data-theme')
+    if (value === NO_SEASON) document.documentElement.removeAttribute('data-theme')
     else document.documentElement.setAttribute('data-theme', value)
+    try {
+      sessionStorage.setItem(SEASON_KEY, value)
+    } catch {
+      // Storage is blocked: the choice applies to this page only.
+    }
   }
 
   return (
@@ -76,7 +82,7 @@ export default function SeasonStage({ copy, label, noneLabel, seasons }: SeasonS
           {seasons.map(({ id, name }) => (
             <Radio key={id} value={id} label={name} />
           ))}
-          <Radio value={NONE} label={noneLabel} />
+          <Radio value={NO_SEASON} label={noneLabel} />
         </RadioGroup>
       </div>
 
