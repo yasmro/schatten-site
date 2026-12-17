@@ -171,7 +171,7 @@ export const a11y: Record<string, ComponentA11y> = {
     yourJob: [
       {
         en: 'The <code>&lt;nav&gt;</code> is named “Breadcrumb” by default. Pass <code>aria-label</code> in the language of the page, such as “パンくずリスト” on a Japanese page.',
-        ja: '<code>&lt;nav&gt;</code> の名前は、渡さなければ「Breadcrumb」になる。<code>aria-label</code> に「パンくずリスト」のようにページの言語の文言を渡す。',
+        ja: '<code>&lt;nav&gt;</code> の名前は渡さなければ「Breadcrumb」になる。<code>aria-label</code> に「パンくずリスト」のようにページの言語の文言を渡す。',
       },
       {
         en: 'If the current page stays a link, set <code>aria-current="page"</code> on that <code>BreadcrumbLink</code>.',
@@ -976,11 +976,11 @@ export const a11y: Record<string, ComponentA11y> = {
     builtIn: [
       {
         en: 'Renders a <code>&lt;nav&gt;</code> with one <code>&lt;ul&gt;</code> per group. The group’s <code>label</code> names its list.',
-        ja: '<code>&lt;nav&gt;</code> の中に、グループごとの <code>&lt;ul&gt;</code> を描画する。グループの <code>label</code> が、その一覧の名前になる。',
+        ja: '<code>&lt;nav&gt;</code> の中に、グループごとの <code>&lt;ul&gt;</code> を描画する。グループの <code>label</code> がその一覧の名前になる。',
       },
       {
         en: 'The current page is marked by a bar and a heavier weight as well as a background, so it does not depend on color.',
-        ja: '現在のページは、背景のほかに左端の線と文字の太さでも示す。色だけに頼らない。',
+        ja: '現在のページは背景のほかに左端の線と文字の太さでも示す。色だけに頼らない。',
       },
       {
         en: 'A count is read as part of the link’s name, as in “Inbox 12”. The icon is hidden from assistive technology.',
@@ -998,7 +998,7 @@ export const a11y: Record<string, ComponentA11y> = {
       },
       {
         en: 'Write what the dot means in <code>dotLabel</code>, such as “Unread messages”. The dot itself has no text.',
-        ja: 'ドットの意味を、「未読のメッセージあり」のように <code>dotLabel</code> に書く。ドット自体にはテキストがない。',
+        ja: 'ドットの意味を「未読のメッセージあり」のように <code>dotLabel</code> に書く。ドット自体にはテキストがない。',
       },
       {
         en: 'A group’s <code>label</code> is not a heading. For a group without a visible label, pass <code>aria-label</code> to <code>SidebarGroup</code>.',

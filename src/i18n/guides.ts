@@ -1020,7 +1020,7 @@ import { Search } from 'lucide-react'
         rules: [
           {
             en: 'Set <code>aria-current="page"</code> on the link to the current page. The same attribute draws the current-page style.',
-            ja: '現在のページへのリンクに <code>aria-current="page"</code> を付ける。現在のページを示す見た目も、この属性で付く。',
+            ja: '現在のページへのリンクに <code>aria-current="page"</code> を付ける。現在のページを示す見た目もこの属性で付く。',
           },
           {
             en: 'Show a number with <code>notificationCount</code>, or only that something is new with <code>hasDot</code> and <code>dotLabel</code>. A link takes one of the two.',
