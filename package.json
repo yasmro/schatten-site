@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:links": "node scripts/check-storybook-links.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "review:shots": "node scripts/capture-review-shots.mjs"

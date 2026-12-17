@@ -2,34 +2,32 @@
 // Landing. Shell, theme plumbing, and chrome live in Base.astro; this file
 // owns the landing's own content and styles.
 //
-// Built from Schatten's React components (Text / Button / Badge / Card /
-// Callout), rendered to static HTML at build time — see CLAUDE.md. The one
-// place raw `.st-*` markup is written by hand is the "Vanilla HTML" pane of
-// the proof block, because showing that markup IS the point of the pane.
+// Built from Schatten's React components, rendered to static HTML at build
+// time; <SeasonStage> and <CopyToast> hydrate. Raw `.st-*` markup is written
+// by hand in two places: the HTML half of the "React or HTML" section, where
+// that markup is the subject, and `st-backdrop`, which has no component.
 //
 // i18n: rest-param route — `/` renders the default locale (en), `/ja/` the
 // Japanese variant. Copy lives in src/i18n/ui.ts; this template is shared.
 import {
-  Badge,
   Button,
-  Callout,
   Card,
-  CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
   Text,
 } from '@yasmro/schatten'
+import { Copy } from 'lucide-react'
 import CodeBlock from '../../components/CodeBlock.astro'
+import ComponentCard from '../../components/ComponentCard.astro'
+import CopyToast from '../../components/CopyToast'
 import LinkButton from '../../components/LinkButton'
+import SeasonStage from '../../components/SeasonStage'
 import Base from '../../layouts/Base.astro'
+import { colorPage } from '../../i18n/foundations'
 import { defaultLocale, type Locale, localePath, locales, ui } from '../../i18n/ui'
-import { libraryVersion } from '../../lib/library.mjs'
-
-// Version badge = the installed `@yasmro/schatten` version. The site depends
-// on the npm package, so this always names a published release.
-const version = libraryVersion()
+import { THESIS_GRADATION } from '../../lib/gradation'
+import { libraryVersion, listComponents, listSeasons } from '../../lib/library.mjs'
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -40,157 +38,355 @@ export function getStaticPaths() {
 
 const { locale } = Astro.props as { locale: Locale }
 const t = ui[locale].landing
+const root = localePath(locale)
 
-const reactSample = `<Button variant="primary"
-  size="md">
-  ${t.proofRenderButton}
+const version = libraryVersion()
+const installCommand = 'pnpm add @yasmro/schatten'
+
+const seasons = listSeasons().map(({ id }, i) => ({ id, name: ui[locale].brand.seasonNames[i] }))
+
+// The components the stage above does not show.
+const featuredSlugs = ['dialog', 'dropdownmenu', 'tabs', 'checkbox', 'datepicker', 'tooltip']
+const components = await listComponents()
+const featured = featuredSlugs.map((slug) => {
+  const component = components.find((c) => c.slug === slug)
+  if (!component) throw new Error(`landing: the package ships no "${slug}"`)
+  return component
+})
+
+const reactSample = `import '@yasmro/schatten/schatten.css'
+import { Button } from '@yasmro/schatten'
+
+<Button variant="primary" size="md">
+  ${t.sampleButton}
 </Button>`
-const htmlSample = `<button class="st-btn
-  st-btn--primary st-btn--md">
-  ${t.proofRenderButton}
+const htmlSample = `<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/schatten.css" />
+
+<button class="st-btn st-btn--primary st-btn--md">
+  ${t.sampleButton}
 </button>`
+const rampSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 ---
 
 <Base locale={locale} description={t.metaDescription}>
-  <main class="page landing">
-    <section class="hero">
-      {/* 言語に依らないワードマーク。h1 は見出しのままで、これはブランド標識。 */}
-      <Text as="p" variant="heading" size="2xl" family="serif" className="hero__wordmark">Schatten</Text>
-      <Text as="h1" variant="heading" size="lg" family="serif" className="hero__title">{t.heroTitle}</Text>
-      <Text as="p" size="lg" color="muted" leading="relaxed" className="hero__lead" set:html={t.heroLead} />
-
+  <main class="landing">
+    <section class="landing__wrap hero">
+      {/* No Text size reaches a display heading, so the size is set here. */}
+      <h1 class="hero__title" set:html={t.heroTitle} />
+      <Text as="p" size="lg" color="muted" leading="relaxed" className="hero__lead">{t.heroLead}</Text>
       <div class="hero__actions">
         {/* 暫定リンク: サイト内 getting-started ページが立つまで README へ飛ばす。 */}
-        <LinkButton variant="primary" size="lg" href="https://github.com/yasmro/schatten#getting-started">
+        <LinkButton variant="primary" size="lg" href="https://github.com/yasmro/schatten#quick-start">
           {t.ctaGetStarted}
         </LinkButton>
-        <LinkButton variant="secondary" size="lg" href={`${localePath(locale)}components/`}>
+        <LinkButton variant="secondary" size="lg" href={`${root}components/`}>
           {t.ctaComponents}
         </LinkButton>
-      </div>
-
-      <div class="hero__badges">
-        <Badge variant="neutral" appearance="solid">v{version}</Badge>
-        <Badge variant="success" appearance="subtle">API stable</Badge>
-        <Badge variant="info" appearance="outline">ESM only</Badge>
+        <div class="hero__install">
+          <Text as="span" size="sm"><code>{installCommand}</code></Text>
+          <Button
+            type="button"
+            variant="tertiary"
+            size="sm"
+            icon={Copy}
+            data-copy={installCommand}
+            aria-label={t.installCopy}
+            title={t.installCopy}
+          />
+        </div>
+        <Text as="span" size="sm" color="muted">v{version}</Text>
       </div>
     </section>
 
-    <!-- Proof block: the two delivery layers, side by side, one render. -->
-    <section class="proof">
-      <Card>
-        <CardHeader>
-          <CardTitle>{t.proofTitle}</CardTitle>
-          <CardDescription>{t.proofDesc}</CardDescription>
-        </CardHeader>
-        <CardContent className="proof__content">
-          <figure class="proof__pane">
-            <figcaption>
-              <Text as="span" variant="label" size="xs" color="subtle" className="proof__caption">React</Text>
-            </figcaption>
-            <CodeBlock code={reactSample} lang="tsx" />
-          </figure>
-          <figure class="proof__pane">
-            <figcaption>
-              <Text as="span" variant="label" size="xs" color="subtle" className="proof__caption">Vanilla HTML</Text>
-            </figcaption>
-            <CodeBlock code={htmlSample} lang="html" />
-          </figure>
-          <div class="proof__render">
-            <Text as="span" variant="label" size="xs" color="subtle" className="proof__caption">
-              {t.proofRenderLabel}
-            </Text>
-            {/* The React half of the proof, rendered for real by the component. */}
-            <Button type="button" variant="primary" size="md">{t.proofRenderButton}</Button>
+    <section class="stage">
+      <div class="landing__wrap landing__head">
+        <Text as="h2" variant="heading" size="xl" family="serif">{t.seasonTitle}</Text>
+        <Text as="p" color="muted" leading="relaxed" className="landing__measure">{t.seasonLead}</Text>
+      </div>
+      <SeasonStage
+        client:load
+        copy={ui[locale].demo}
+        label={t.seasonLabel}
+        noneLabel={t.seasonNone}
+        seasons={seasons}
+      />
+    </section>
+
+    <section class="landing__wrap landing__section">
+      <div class="landing__head">
+        <Text as="h2" variant="heading" size="xl" family="serif">{t.layersTitle}</Text>
+        <Text as="p" color="muted" leading="relaxed" className="landing__measure">{t.layersLead}</Text>
+      </div>
+      <div class="layers">
+        <div class="layers__pane">
+          <Text as="h3" variant="heading" size="sm">{t.layersReact}</Text>
+          <CodeBlock code={reactSample} lang="tsx" />
+          <div class="layers__render">
+            <Button type="button" variant="primary" size="md">{t.sampleButton}</Button>
           </div>
-        </CardContent>
-        <CardFooter className="proof__footer">
-          <Text as="p" size="sm" color="muted" set:html={t.proofFooter} />
-        </CardFooter>
-      </Card>
+        </div>
+        <div class="layers__pane">
+          <Text as="h3" variant="heading" size="sm">{t.layersHtml}</Text>
+          <CodeBlock code={htmlSample} lang="html" />
+          <div class="layers__render">
+            <button type="button" class="st-btn st-btn--primary st-btn--md">{t.sampleButton}</button>
+          </div>
+        </div>
+      </div>
+      <Text as="p" size="sm" color="muted" leading="relaxed" className="landing__measure" set:html={t.layersNote} />
     </section>
 
-    <section>
-      <Callout variant="info" appearance="subtle" role="note">
-        <Fragment slot="description" set:html={t.calloutNote} />
-      </Callout>
+    <section class="landing__wrap landing__section">
+      <div class="landing__head">
+        <Text as="h2" variant="heading" size="xl" family="serif">
+          {t.componentsTitle.replace('{count}', String(components.length))}
+        </Text>
+        <Text as="p" color="muted" leading="relaxed" className="landing__measure">{t.componentsLead}</Text>
+      </div>
+      <ul class="featured">
+        {featured.map(({ slug, name }) => <li><ComponentCard locale={locale} slug={slug} name={name} /></li>)}
+      </ul>
+      <div>
+        <LinkButton variant="secondary" size="md" href={`${root}components/`}>{t.componentsAll}</LinkButton>
+      </div>
+    </section>
+
+    <section class="landing__wrap landing__section">
+      <Text as="h2" variant="heading" size="xl" family="serif">{t.groundTitle}</Text>
+      <div class="ground">
+        <Card className="list__card">
+          <div class="ground__ramp" aria-hidden="true">
+            {rampSteps.map((step) => <span style={`background:var(--color-theme-${step})`} />)}
+          </div>
+          <CardHeader>
+            <CardTitle><a class="list__link" href={`${root}foundations/`}>{t.foundationsTitle}</a></CardTitle>
+            <CardDescription>{t.foundationsBody}</CardDescription>
+          </CardHeader>
+        </Card>
+        <Card className="list__card">
+          <div class="ground__gradation st-backdrop st-backdrop--vivid" style={THESIS_GRADATION} aria-hidden="true" />
+          <CardHeader>
+            <CardTitle><a class="list__link" href={`${root}brand/`}>{t.brandTitle}</a></CardTitle>
+            <CardDescription>{t.brandBody}</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
     </section>
   </main>
+  <CopyToast
+    client:idle
+    copiedLabel={colorPage.copiedLabel[locale]}
+    failedLabel={colorPage.copyFailedLabel[locale]}
+  />
 </Base>
 
 <style is:global>
   /* Landing LAYOUT only — type / color come from the components. */
+  .landing {
+    flex: 1;
+    padding-bottom: var(--spacing-24);
+  }
+
+  .landing__wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-8);
+    box-sizing: border-box;
+  }
+
+  .landing__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    padding-top: var(--spacing-24);
+  }
+
+  .landing__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .landing__measure {
+    max-width: 44rem;
+  }
+
+  /* ---- hero ---- */
   .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    padding-block: var(--spacing-20) var(--spacing-24);
+  }
+
+  .hero__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(var(--text-4xl), 6vw, calc(var(--text-4xl) * 2));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .hero__title:lang(ja) {
+    font-size: clamp(1.75rem, 5vw, calc(var(--text-4xl) * 1.75));
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .hero__lead {
+    max-width: 42rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  .landing a.st-btn {
+    text-decoration: none;
+  }
+
+  .hero__install {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-height: 3rem;
+    padding-inline: var(--spacing-4) var(--spacing-2);
+    box-sizing: border-box;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+  }
+
+  .hero__install code {
+    font-family: var(--font-mono);
+  }
+
+  /* ---- season stage ---- */
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+  }
+
+  .stage astro-island {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-8);
   }
 
-  /* ブランドページの「Schatten + gloss」と同じ階層。マークが主、文言が従。 */
-  .hero__wordmark {
-    margin: 0 0 calc(var(--spacing-8) * -1 + var(--spacing-4));
-  }
-
-  .hero__title {
-    text-wrap: balance;
-    /* Progressive enhancement (Chromium 119+): phrase-based JP wrapping so
-     * カタカナ語 don't break mid-word. Falls back to normal wrapping. */
-    word-break: auto-phrase;
-  }
-
-  .hero__lead {
-    max-width: 44rem;
-  }
-
-  .hero__actions {
-    display: flex;
-    gap: var(--spacing-4);
+  .stage__seasons {
+    flex-direction: row;
     flex-wrap: wrap;
+    gap: var(--spacing-3) var(--spacing-6);
   }
 
-  .hero__actions a {
-    text-decoration: none;
+  .stage__field {
+    padding-block: var(--spacing-20);
   }
 
-  .hero__badges {
-    display: flex;
-    gap: var(--spacing-3);
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  /* ---- proof block ---- */
-  .proof__content {
+  .stage__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--spacing-6);
   }
 
-  .proof__pane {
-    margin: 0;
-    min-width: 0;
+  .stage__form,
+  .stage__column {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2);
+    gap: var(--spacing-5);
+    min-width: 0;
   }
 
-  .proof__caption {
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .proof__render {
-    grid-column: 1 / -1;
+  .stage__actions {
     display: flex;
-    align-items: center;
-    gap: var(--spacing-4);
-    padding-top: var(--spacing-2);
-    border-top: 1px dashed var(--color-border);
+    gap: var(--spacing-3);
   }
 
-  @media (max-width: 40rem) {
-    .proof__content {
-      grid-template-columns: 1fr;
+  .stage__calendar {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---- React or HTML ---- */
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-8);
+  }
+
+  .layers__pane {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    min-width: 0;
+  }
+
+  .layers__pane .code-block {
+    flex: 1;
+  }
+
+  /* ---- components / foundations ---- */
+  .featured {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-4);
+  }
+
+  .ground {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-4);
+  }
+
+  .ground__ramp,
+  .ground__gradation {
+    height: 9rem;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ground__ramp {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+  }
+
+  @media (max-width: 64rem) {
+    .stage__grid,
+    .featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stage__column {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .hero {
+      padding-block: var(--spacing-12) var(--spacing-16);
+    }
+
+    .stage__grid,
+    .layers,
+    .featured,
+    .ground {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage__field {
+      padding-block: var(--spacing-10);
     }
   }
 </style>

@@ -67,7 +67,8 @@ const PAGE_RULES = [
     ['/components/button/'],
   ],
   [/^src\/i18n\/ui\.ts$/, ['/', '/brand/']],
-  [/^src\/components\/(?:LiveDemo|MotionDemo|CopyToast)\./, ['/']],
+  [/^src\/components\/ComponentCard\./, ['/', '/components/']],
+  [/^src\/components\/(?:LiveDemo|MotionDemo|CopyToast|SeasonStage)\./, ['/']],
   [/^src\/lib\//, ['/components/', '/foundations/color/']],
 ]
 

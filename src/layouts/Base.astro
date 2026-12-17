@@ -12,9 +12,11 @@ import '@yasmro/schatten/schatten.css'
 import { Button, Icon, Text } from '@yasmro/schatten'
 import { THEME_INIT_SCRIPT } from '@yasmro/schatten/theme-init'
 import { Moon, Sun } from 'lucide-react'
+import { GitHubIcon, StorybookIcon } from '../components/BrandIcons'
 import GoogleFonts from '../components/GoogleFonts.astro'
 import LinkButton from '../components/LinkButton'
 import { type Locale, localePath, locales, ui } from '../i18n/ui'
+import { seasonScript } from '../lib/season'
 import { STORYBOOK_ORIGIN } from '../lib/storybook-links.mjs'
 
 interface Props {
@@ -26,9 +28,11 @@ interface Props {
   title?: string
   /** Path of the current page within a locale, e.g. `''` (home) or `brand`. */
   page?: string
+  /** Open in the season's colors. Off where the page documents the default colors. */
+  season?: boolean
 }
 
-const { locale, description, title, page = '' } = Astro.props
+const { locale, description, title, page = '', season = true } = Astro.props
 const t = ui[locale]
 const otherLocale: Locale = locale === 'ja' ? 'en' : 'ja'
 
@@ -59,7 +63,7 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
     <title>{title ? `${title} — Schatten` : 'Schatten — design system'}</title>
     <meta name="description" content={description} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(hrefFor(l), Astro.site)} />)}
-    <script is:inline set:html={THEME_INIT_SCRIPT + THEME_LIGHT_SUPPLEMENT} />
+    <script is:inline set:html={THEME_INIT_SCRIPT + THEME_LIGHT_SUPPLEMENT + (season ? seasonScript() : '')} />
     <GoogleFonts serif />
   </head>
   <body>
@@ -77,8 +81,22 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
         <LinkButton variant="tertiary" size="sm" href={`${localePath(locale)}brand/`}>
           {t.common.navBrand}
         </LinkButton>
-        <LinkButton variant="tertiary" size="sm" href="https://github.com/yasmro/schatten">GitHub</LinkButton>
-        <LinkButton variant="tertiary" size="sm" href={STORYBOOK_ORIGIN}>Storybook</LinkButton>
+        <LinkButton
+          variant="tertiary"
+          size="sm"
+          icon={GitHubIcon}
+          href="https://github.com/yasmro/schatten"
+          aria-label="GitHub"
+          title="GitHub"
+        />
+        <LinkButton
+          variant="tertiary"
+          size="sm"
+          icon={StorybookIcon}
+          href={STORYBOOK_ORIGIN}
+          aria-label="Storybook"
+          title="Storybook"
+        />
         <span class="site-header__divider" aria-hidden="true"></span>
         <LinkButton variant="tertiary" size="sm" href={hrefFor(otherLocale)} lang={otherLocale}>
           {t.common.langSwitchLabel}

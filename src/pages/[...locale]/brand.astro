@@ -20,6 +20,7 @@
 import { Separator, Text } from '@yasmro/schatten'
 import Base from '../../layouts/Base.astro'
 import { defaultLocale, type Locale, locales, ui } from '../../i18n/ui'
+import { THESIS_GRADATION } from '../../lib/gradation'
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -103,9 +104,12 @@ const leadings = [
       <Text as="p" size="sm" color="muted" leading="relaxed" className="brand__origin" set:html={t.origin} />
     </header>
 
+    {/* 墨から和紙への階調。vivid の上の文字はコントラストが保証されないので、
+        ラベルは帯の外に置く。 */}
     <div class="brand__gradation" aria-hidden="true">
-      <span class="brand__gradation-paper">{t.gradationPaper}</span>
-      <span class="brand__gradation-ink">{t.gradationInk}</span>
+      <Text as="span" size="xs" color="muted" className="brand__gradation-label">{t.gradationInk}</Text>
+      <div class="brand__gradation-field st-backdrop st-backdrop--vivid" style={THESIS_GRADATION}></div>
+      <Text as="span" size="xs" color="muted" className="brand__gradation-label">{t.gradationPaper}</Text>
     </div>
 
     <div class="brand__body">
@@ -336,32 +340,22 @@ const leadings = [
     font-style: italic;
   }
 
-  /* The thesis, drawn: paper on the left, ink on the right. */
+  /* The thesis, drawn: ink at the top, paper at the bottom. */
   .brand__gradation {
-    margin-top: var(--spacing-12);
-    height: 8rem;
-    background: linear-gradient(
-      90deg,
-      oklch(0.98 0.005 70) 0%,
-      oklch(0.91 0.01 70) 34%,
-      oklch(0.58 0.01 250) 62%,
-      oklch(0.27 0.01 250) 88%,
-      oklch(0.18 0.01 250) 100%
-    );
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: var(--spacing-3) var(--spacing-4);
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    letter-spacing: 0.18em;
+    margin-top: var(--spacing-8);
   }
 
-  .brand__gradation-paper {
-    color: oklch(0.37 0.01 70);
+  .brand__gradation-field {
+    height: 24rem;
   }
-  .brand__gradation-ink {
-    color: oklch(0.91 0.01 70);
+
+  .brand__gradation-label {
+    display: block;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: var(--spacing-3) var(--spacing-8);
+    box-sizing: border-box;
+    letter-spacing: 0.18em;
   }
 
   .brand section {

@@ -18,6 +18,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm check
-      # Needs network: reads the deployed Storybook's index.json.
+      # Needs network: reads the deployed Storybook's index.json and the GitHub API.
       - run: pnpm check:links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: pnpm build

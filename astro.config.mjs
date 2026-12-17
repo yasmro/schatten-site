@@ -20,6 +20,10 @@ export default defineConfig({
   // they can go stale mid-session: the requests fail with 504 and the islands
   // stay unhydrated static HTML, with no visible error.
   vite: {
+    // `astro check` and `astro build` pre-bundle the production React. Sharing
+    // the dev server's cache, they would replace the development build a running
+    // server reads, and every island would fail with "_jsxDEV is not a function".
+    cacheDir: process.argv.includes('dev') ? 'node_modules/.vite' : 'node_modules/.vite-build',
     optimizeDeps: {
       include: ['@yasmro/schatten', 'lucide-react'],
     },

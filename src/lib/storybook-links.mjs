@@ -2,7 +2,7 @@
 // and the /components index both go through here; when the Storybook URL
 // moves, this is the one file to change.
 //
-// Plain .mjs on purpose: the drift gate (scripts/check-storybook-links.mjs)
+// Plain .mjs on purpose: the drift gate (scripts/check-links.mjs)
 // runs under bare Node and must use the SAME derivation the pages use.
 
 export const STORYBOOK_ORIGIN = 'https://yasmro.github.io/schatten/storybook/'
