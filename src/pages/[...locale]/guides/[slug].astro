@@ -3,6 +3,11 @@
 // in src/components/guides/; the shell is here. Copy: src/i18n/guidePages.ts.
 import { Text } from '@yasmro/schatten'
 import Accessibility from '../../../components/guides/Accessibility.astro'
+import Composition from '../../../components/guides/Composition.astro'
+import DataTable from '../../../components/guides/DataTable.astro'
+import FormComposition from '../../../components/guides/FormComposition.astro'
+import Layout from '../../../components/guides/Layout.astro'
+import Testing from '../../../components/guides/Testing.astro'
 import LinkButton from '../../../components/LinkButton'
 import SideNav from '../../../components/SideNav.astro'
 import Base from '../../../layouts/Base.astro'
@@ -10,7 +15,12 @@ import { guidePages, type GuideSlug, guidesIndex } from '../../../i18n/guidePage
 import { defaultLocale, type Locale, localePath, locales, ui } from '../../../i18n/ui'
 
 const contents = {
+  layout: Layout,
+  'form-composition': FormComposition,
+  'data-table': DataTable,
+  composition: Composition,
   accessibility: Accessibility,
+  testing: Testing,
 } satisfies Record<GuideSlug, unknown>
 
 export function getStaticPaths() {
@@ -83,6 +93,28 @@ const navGroups = [
   /* Keeps the columns readable on a narrow screen; the table scrolls sideways. */
   .guide-page__wide {
     min-width: 42rem;
+  }
+
+  .guide-page__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+    max-width: 24rem;
+  }
+
+  .guide-page__states {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--spacing-4);
+  }
+
+  .guide-page__names {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--spacing-1) var(--spacing-4);
   }
 
   .guide-page__link {

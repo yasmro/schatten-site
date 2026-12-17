@@ -1,0 +1,47 @@
+---
+import { Card, Text } from '@yasmro/schatten'
+import { dataTablePage as p } from '../../i18n/guidePages'
+import type { Locale } from '../../i18n/ui'
+import sortable from '../../samples/sortable-table.tsx.txt?raw'
+import tanstack from '../../samples/tanstack-table.tsx.txt?raw'
+import CodeBlock from '../CodeBlock.astro'
+import Rules from '../foundations/Rules.astro'
+import Section from '../foundations/Section.astro'
+import SortDemo from '../SortDemo'
+import GuideTable from './GuideTable.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const inLocale = (rules: readonly { en: string; ja: string }[]) => rules.map((r) => r[locale])
+const amounts = [12000, 4500, 980, 36000]
+---
+
+<Section title={p.roles.title[locale]}>
+  <GuideTable locale={locale} columns={p.roles.columns} rows={p.roles.rows} />
+</Section>
+
+<Section title={p.sorting.title[locale]} lead={p.sorting.lead[locale]}>
+  <Card className="guide-page__demo">
+    <SortDemo
+      client:visible
+      locale={locale}
+      caption={p.demo.caption[locale]}
+      labels={{ customer: p.demo.customer[locale], amount: p.demo.amount[locale] }}
+      invoices={p.demo.customers.map((customer, i) => ({
+        customer: customer[locale],
+        amount: amounts[i] ?? 0,
+      }))}
+    />
+  </Card>
+  <Text as="p" color="muted">{p.sorting.codeLead[locale]}</Text>
+  <CodeBlock code={sortable.trim()} lang="tsx" />
+  <Rules rules={inLocale(p.sorting.rules)} />
+</Section>
+
+<Section title={p.library.title[locale]} lead={p.library.lead[locale]}>
+  <CodeBlock code={tanstack.trim()} lang="tsx" />
+  <Rules rules={inLocale(p.library.rules)} />
+</Section>

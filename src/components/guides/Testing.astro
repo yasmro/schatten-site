@@ -1,0 +1,103 @@
+---
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Text,
+} from '@yasmro/schatten'
+import { testingPage as p } from '../../i18n/guidePages'
+import type { Locale } from '../../i18n/ui'
+import CodeBlock from '../CodeBlock.astro'
+import Rules from '../foundations/Rules.astro'
+import Section from '../foundations/Section.astro'
+import GuideTable from './GuideTable.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const inLocale = (rules: readonly { en: string; ja: string }[]) => rules.map((r) => r[locale])
+
+const role = `// Playwright
+await page.getByRole('textbox', { name: 'Email address' }).fill('name@example.com')
+await page.getByRole('button', { name: 'Sign up' }).click()
+
+// React Testing Library
+await user.type(screen.getByRole('textbox', { name: /Email address/ }), 'name@example.com')
+await user.click(screen.getByRole('button', { name: 'Sign up' }))`
+
+const floating = `// Playwright
+await page.getByRole('combobox', { name: 'Plan' }).click()
+await page.getByRole('option', { name: 'Pro' }).click()
+
+const dialog = page.getByRole('dialog', { name: 'Delete this project?' })
+await dialog.getByRole('button', { name: 'Delete' }).click()
+
+await expect(page.getByText('Project deleted')).toBeVisible()`
+
+const tools = [
+  ['Playwright', "page.getByRole('button', { name: 'Save' })", "page.getByTestId('save')"],
+  ['Cypress', "cy.findByRole('button', { name: 'Save' })", "cy.get('[data-testid=\"save\"]')"],
+  [
+    'React Testing Library',
+    "screen.getByRole('button', { name: 'Save' })",
+    "screen.getByTestId('save')",
+  ],
+] as const
+
+const setup = `Element.prototype.scrollIntoView ??= () => {}
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}`
+---
+
+<Section title={p.role.title[locale]} lead={p.role.lead[locale]}>
+  <CodeBlock code={role} lang="tsx" />
+  <Rules rules={inLocale(p.role.rules)} />
+</Section>
+
+<Section title={p.testid.title[locale]} lead={p.testid.lead[locale]}>
+  <GuideTable locale={locale} columns={p.testid.columns} rows={p.testid.rows} />
+  <Rules rules={inLocale(p.testid.rules)} />
+</Section>
+
+<Section title={p.floating.title[locale]} lead={p.floating.lead[locale]}>
+  <CodeBlock code={floating} lang="tsx" />
+  <Rules rules={[p.floating.toast[locale]]} />
+</Section>
+
+<Section title={p.tools.title[locale]}>
+  <Table size="sm" className="guide-page__wide">
+    <TableHeader>
+      <TableRow>
+        {p.tools.columns.map((column) => <TableHead scope="col">{column[locale]}</TableHead>)}
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {
+        tools.map(([tool, ...queries]) => (
+          <TableRow>
+            <TableCell>{tool}</TableCell>
+            {queries.map((query) => (
+              <TableCell>
+                <Text as="span" size="xs"><code>{query}</code></Text>
+              </TableCell>
+            ))}
+          </TableRow>
+        ))
+      }
+    </TableBody>
+  </Table>
+  <Rules rules={[p.tools.cypress[locale]]} />
+</Section>
+
+<Section title={p.jsdom.title[locale]} lead={p.jsdom.lead[locale]}>
+  <CodeBlock code={setup} lang="tsx" />
+  <Rules rules={inLocale(p.jsdom.rules)} />
+</Section>

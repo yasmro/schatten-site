@@ -1,0 +1,40 @@
+import {
+  Button, Field, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from '@yasmro/schatten'
+import { Controller, useForm } from 'react-hook-form'
+
+type Values = { email: string; plan: string }
+
+export function SignUpForm({ signUp }: { signUp: (values: Values) => Promise<void> }) {
+  const { control, formState, handleSubmit, register } = useForm<Values>({
+    defaultValues: { email: '', plan: '' },
+  })
+  const { errors, isSubmitting } = formState
+
+  return (
+    <form noValidate onSubmit={handleSubmit(signUp)}>
+      <Field label="Email address" required error={errors.email?.message}>
+        <Input type="email" {...register('email', { required: 'Enter your email address.' })} />
+      </Field>
+      <Controller
+        name="plan"
+        control={control}
+        rules={{ required: 'Choose a plan.' }}
+        render={({ field, fieldState }) => (
+          <Field label="Plan" required error={fieldState.error?.message}>
+            <Select name={field.name} value={field.value} onValueChange={field.onChange}>
+              <SelectTrigger ref={field.ref} onBlur={field.onBlur}>
+                <SelectValue placeholder="Choose a plan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="free">Free</SelectItem>
+                <SelectItem value="pro">Pro</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+        )}
+      />
+      <Button type="submit" isLoading={isSubmitting}>Sign up</Button>
+    </form>
+  )
+}

@@ -1,0 +1,58 @@
+import {
+  Button, Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow,
+} from '@yasmro/schatten'
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { useState } from 'react'
+
+type Invoice = { id: string; customer: string; amount: number }
+type Sort = { key: 'customer' | 'amount'; direction: 'ascending' | 'descending' }
+
+const columns = [
+  { key: 'customer', label: 'Customer', align: 'start' },
+  { key: 'amount', label: 'Amount', align: 'end' },
+] as const
+
+export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
+  const [sort, setSort] = useState<Sort>({ key: 'customer', direction: 'ascending' })
+  const sign = sort.direction === 'ascending' ? 1 : -1
+  const rows = [...invoices].sort((a, b) =>
+    sort.key === 'amount'
+      ? sign * (a.amount - b.amount)
+      : sign * a.customer.localeCompare(b.customer),
+  )
+
+  return (
+    <Table>
+      <TableCaption>Invoices</TableCaption>
+      <TableHeader>
+        <TableRow>
+          {columns.map(({ key, label, align }) => {
+            const direction = sort.key === key ? sort.direction : undefined
+            const next = direction === 'ascending' ? 'descending' : 'ascending'
+            return (
+              <TableHead key={key} scope="col" align={align} aria-sort={direction}>
+                <Button
+                  variant="tertiary"
+                  size="sm"
+                  iconPosition="end"
+                  icon={!direction ? ArrowUpDown : direction === 'ascending' ? ArrowUp : ArrowDown}
+                  onClick={() => setSort({ key, direction: next })}
+                >
+                  {label}
+                </Button>
+              </TableHead>
+            )
+          })}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map(({ id, customer, amount }) => (
+          <TableRow key={id}>
+            <TableCell>{customer}</TableCell>
+            <TableCell align="end">{amount.toLocaleString()}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
