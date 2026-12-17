@@ -78,6 +78,9 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
         <LinkButton variant="tertiary" size="sm" href={`${localePath(locale)}components/`}>
           {t.common.navComponents}
         </LinkButton>
+        <LinkButton variant="tertiary" size="sm" href={`${localePath(locale)}guides/`}>
+          {t.common.navGuides}
+        </LinkButton>
         <LinkButton variant="tertiary" size="sm" href={`${localePath(locale)}brand/`}>
           {t.common.navBrand}
         </LinkButton>
@@ -125,6 +128,15 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
 </html>
 
 <style is:global>
+  /* Forced colors drop box-shadow, which draws most focus rings. The
+   * Accessibility guide gives consumers the same rule. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+
   /* Shell LAYOUT only. Type, color, and controls come from the Schatten
    * components above; the tokens below are spacing / border only, so the site
    * re-themes with the token layer (dark mode included) without page-side

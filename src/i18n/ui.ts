@@ -24,6 +24,7 @@ interface Common {
   navBrand: string
   navComponents: string
   navFoundations: string
+  navGuides: string
 }
 
 interface Landing {
@@ -257,6 +258,7 @@ export const ui: Record<Locale, Strings> = {
       navBrand: 'Brand',
       navComponents: 'Components',
       navFoundations: 'Foundations',
+      navGuides: 'Guides',
     },
     landing: {
       metaDescription:
@@ -541,6 +543,7 @@ export const ui: Record<Locale, Strings> = {
       navBrand: 'ブランド',
       navComponents: 'コンポーネント',
       navFoundations: 'ファンデーション',
+      navGuides: 'ガイド',
     },
     landing: {
       metaDescription:

@@ -58,6 +58,12 @@ const PAGE_RULES = [
   [/^src\/components\/foundations\/Backdrop\./, ['/foundations/backdrop/']],
   [/^src\/components\/foundations\/Motion\./, ['/foundations/motion/']],
   [/^src\/components\/foundations\/ZIndex\./, ['/foundations/z-index/']],
+  [/^src\/pages\/\[\.\.\.locale\]\/guides\.astro$/, ['/guides/']],
+  [
+    /^src\/pages\/\[\.\.\.locale\]\/guides\/\[slug\]\.astro$|^src\/components\/(?:guides\/Accessibility|FocusDemo)\.|^src\/i18n\/guidePages\.ts$|^src\/lib\/contrast\.mjs$/,
+    ['/guides/accessibility/'],
+  ],
+  [/^src\/components\/Catalog\./, ['/foundations/', '/guides/']],
   [/^src\/components\/foundations\//, ['/foundations/color/', '/foundations/spacing/']],
   [/^src\/i18n\/foundations\.ts$/, ['/foundations/', '/foundations/color/']],
   // guides.ts is resolved per component from the diff (guidePages); this is

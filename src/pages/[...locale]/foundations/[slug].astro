@@ -84,20 +84,6 @@ const navGroups = [
 
 <style is:global>
   /* LAYOUT and specimens only — every painted value is a token. */
-  .fnd__section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-4);
-  }
-
-  .fnd__section .fnd__section {
-    margin-top: var(--spacing-4);
-  }
-
-  .fnd__section[id] {
-    scroll-margin-top: var(--spacing-8);
-  }
-
 
 
   /* The Color page shows rows of eleven swatches; give them the width. */
@@ -213,10 +199,6 @@ const navGroups = [
     flex: 1;
   }
 
-  .fnd__measure {
-    max-width: 44rem;
-  }
-
   .fnd__list,
   .fnd__scale,
   .fnd__steps,
@@ -234,15 +216,6 @@ const navGroups = [
     padding: 0 var(--spacing-5);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-surface);
-  }
-
-  .fnd__rules {
-    margin: 0;
-    padding-left: var(--spacing-5);
-    list-style: disc;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-2);
   }
 
   .fnd__text {
