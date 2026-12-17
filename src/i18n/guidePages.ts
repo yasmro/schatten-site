@@ -20,7 +20,7 @@ export const guidePages = [
     ),
     lead: l(
       'What every Schatten component does for accessibility, and what you still have to do. Notes on a single component are in the Accessibility tab of its page.',
-      'Schatten のコンポーネントに共通するアクセシビリティの対応と、使う側で対応することをまとめる。コンポーネントごとの説明は、各ページのアクセシビリティのタブにある。',
+      'Schatten のコンポーネントに共通するアクセシビリティの対応と、使う側で対応することをまとめる。コンポーネントごとの説明は各ページのアクセシビリティのタブにある。',
     ),
   },
 ] as const
@@ -35,7 +35,7 @@ export const guidesIndex = {
   title: l('Guides', 'ガイド'),
   lead: l(
     'Rules that span several components. For one component, see its own page.',
-    '複数のコンポーネントにまたがる使い方。1つのコンポーネントの使い方は、そのコンポーネントのページにある。',
+    '複数のコンポーネントにまたがる使い方。1つのコンポーネントの使い方はそのコンポーネントのページにある。',
   ),
   back: l('All guides', 'ガイド一覧'),
 }
@@ -126,7 +126,7 @@ export const accessibilityPage = {
     title: l('Target level', '目標の水準'),
     lead: l(
       'Schatten targets WCAG 2.1 AA. Component pages name the related criteria by their WCAG 2.2 numbers; all of those criteria are in 2.1 as well. Conformance to what 2.2 adds has not been checked.',
-      'Schatten は WCAG 2.1 AA を目標にしている。各コンポーネントのページでは、関連する達成基準を WCAG 2.2 の番号で示す。そこに挙げた基準は、すべて 2.1 にもある。2.2 で加わった基準への適合は確かめていない。',
+      'Schatten は WCAG 2.1 AA を目標にしている。各コンポーネントのページでは、関連する達成基準を WCAG 2.2 の番号で示す。そこに挙げた基準はすべて 2.1 にもある。2.2 で加わった基準への適合は確かめていない。',
     ),
     rules: [
       l(
@@ -135,7 +135,7 @@ export const accessibilityPage = {
       ),
       l(
         'Using Schatten does not make a page conform. Page structure, wording and the order of controls are yours.',
-        'Schatten を使うだけで、ページが WCAG に適合するわけではない。ページの構造・文言・操作の順番は、使う側で決める。',
+        'Schatten を使うだけで、ページが WCAG に適合するわけではない。ページの構造・文言・操作の順番は使う側で決める。',
       ),
     ],
   },
@@ -143,7 +143,7 @@ export const accessibilityPage = {
     title: l('Visible focus', 'フォーカスの表示'),
     lead: l(
       'A control that receives keyboard focus shows a 2px ring in <code>--color-ring</code>. It follows <code>:focus-visible</code>, so clicking a button with the mouse does not show it. A text field shows it on click too, because it takes typing.',
-      'キーボードでフォーカスした要素は、<code>--color-ring</code> の 2px のリングで囲まれる。<code>:focus-visible</code> に従うので、ボタンをマウスでクリックしてもリングは出ない。文字を入力する欄では、クリックしたときも出る。',
+      'キーボードでフォーカスした要素は、<code>--color-ring</code> の 2px のリングで囲まれる。<code>:focus-visible</code> に従うので、ボタンをマウスでクリックしてもリングは出ない。文字を入力する欄ではクリックしたときも出る。',
     ),
     demo: l('Press Tab to move through these controls.', 'Tab キーで、次の要素の間を移動できる。'),
     rules: [
@@ -163,14 +163,14 @@ export const accessibilityPage = {
     forcedTitle: l('Forced colors', '強制カラーモード'),
     forcedLead: l(
       'In forced-colors mode (Contrast themes in Windows), browsers do not draw <code>box-shadow</code>, and most components draw the ring with it. Breadcrumb, DateCalendar and Sidebar draw an outline that stays visible. For the others, add this rule to your own CSS, outside any <code>@layer</code>.',
-      '強制カラーモード（Windows のコントラスト テーマ）では、ブラウザーが <code>box-shadow</code> を描かない。ほとんどのコンポーネントは、リングを <code>box-shadow</code> で描いている。Breadcrumb・DateCalendar・Sidebar は、このモードでも見える outline を描く。ほかのコンポーネントのために、次の指定を自分の CSS に足す。<code>@layer</code> の中には入れない。',
+      '強制カラーモード（Windows のコントラスト テーマ）では、ブラウザーが <code>box-shadow</code> を描かない。ほとんどのコンポーネントはリングを <code>box-shadow</code> で描いている。Breadcrumb・DateCalendar・Sidebar は、このモードでも見える outline を描く。ほかのコンポーネントのために、次の指定を自分の CSS に足す。<code>@layer</code> の中には入れない。',
     ),
   },
   contrast: {
     title: l('Color and contrast', '色とコントラスト'),
     lead: l(
       'WCAG AA asks for 4.5:1 for text, 3:1 for large text (24px, or 18.66px bold), and 3:1 for the edges and marks needed to recognize a control. The ratios below are computed from the installed package; where a season theme changes the color, the lowest one is shown.',
-      'WCAG の AA では、文字に 4.5:1、大きな文字（24px 以上、太字なら 18.66px 以上）に 3:1 が要る。操作する要素を見分けるための枠線や印にも 3:1 が要る。次の表の値は、インストールしたパッケージの色から計算している。季節テーマで色が変わるものは、もっとも低い値を載せた。',
+      'WCAG の AA では、文字に 4.5:1、大きな文字（24px 以上、太字なら 18.66px 以上）に 3:1 が要る。操作する要素を見分けるための枠線や印にも 3:1 が要る。次の表の値はインストールしたパッケージの色から計算している。季節テーマで色が変わるものは、もっとも低い値を載せた。',
     ),
     columns: {
       use: l('Use', '用途'),
@@ -194,7 +194,7 @@ export const accessibilityPage = {
       ),
       l(
         'On a surface in <code>--color-surface-hover</code>, such as a hovered table row, write what the reader needs in the default color. In dark mode, <code>muted</code> falls below 4.5:1 there.',
-        'hover 中の表の行のように <code>--color-surface-hover</code> の面では、読んでほしい文字を既定の色にする。ダークモードでは、この面に載る <code>muted</code> が 4.5:1 に届かない。',
+        'hover 中の表の行など、<code>--color-surface-hover</code> の面では、読んでほしい文字を既定の色にする。ダークモードでは、この面に載る <code>muted</code> が 4.5:1 に届かない。',
       ),
       l(
         'Where the table says large text only for a solid fill, use <code>appearance="subtle"</code> on Badge, Callout or Toast when the text has to meet AA.',
@@ -202,7 +202,7 @@ export const accessibilityPage = {
       ),
       l(
         'The <code>inverted</code> colors of Text and Button are for saturated surfaces, and their ratio depends on the surface. Check it where you use them.',
-        'Text と Button の <code>inverted</code> は、彩度の高い面に載せるための色である。コントラスト比は面の色で変わるので、使う場所で確かめる。',
+        'Text と Button の <code>inverted</code> は彩度の高い面に載せるための色である。コントラスト比は面の色で変わるので、使う場所で確かめる。',
       ),
       l(
         'WCAG sets no contrast requirement for disabled controls, and Schatten draws them faintly. Do not put information there that the user must read.',
@@ -217,11 +217,11 @@ export const accessibilityPage = {
       ),
       l(
         'A Badge has no icon unless you pass one. Write the status in its text, such as “Failed”.',
-        'Badge は、渡さなければアイコンが付かない。「失敗」のように、状態を文字で書く。',
+        'Badge のアイコンは渡さなければ付かない。「失敗」のように、状態を文字で書く。',
       ),
       l(
         'For a field with an error, pass the message to Field as <code>error</code>. The red border alone does not say what to fix.',
-        '入力欄のエラーは、Field の <code>error</code> に文を渡して示す。赤い枠線だけでは、何を直せばよいかが伝わらない。',
+        '入力欄のエラーは Field の <code>error</code> に文を渡して示す。赤い枠線だけでは、何を直せばよいかが伝わらない。',
       ),
     ],
   },
@@ -229,7 +229,7 @@ export const accessibilityPage = {
     title: l('Keyboard', 'キーボード操作'),
     lead: l(
       'Every control can be reached and operated from the keyboard. Component names link to what each key does.',
-      'すべての操作は、キーボードでもできる。コンポーネント名から、それぞれのキーの動きの説明へ移動できる。',
+      'すべての操作はキーボードでもできる。コンポーネント名から、それぞれのキーの動きの説明へ移動できる。',
     ),
     columns: { component: l('Component', 'コンポーネント'), keys: l('Keys', 'キー') },
     rules: [
@@ -247,7 +247,7 @@ export const accessibilityPage = {
     title: l('Screen readers and ARIA', 'スクリーンリーダーと ARIA'),
     lead: l(
       'State is set through standard attributes, and props set most of them.',
-      '状態は標準の属性で伝える。ほとんどの属性は、props を渡すと付く。',
+      '状態は標準の属性で伝える。ほとんどの属性は props を渡すと付く。',
     ),
     columns: {
       attribute: l('Attribute', '属性'),
@@ -320,7 +320,7 @@ export const accessibilityPage = {
       ),
       l(
         'Set <code>lang</code> on <code>&lt;html&gt;</code>, so a screen reader reads the page in the right language.',
-        '<code>&lt;html&gt;</code> に <code>lang</code> を付ける。スクリーンリーダーが、正しい言語で読み上げるようになる。',
+        '<code>&lt;html&gt;</code> に <code>lang</code> を付ける。スクリーンリーダーが正しい言語で読み上げるようになる。',
       ),
       l(
         'Before release, go through each page with the keyboard only, and once with a screen reader.',
