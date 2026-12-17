@@ -1,0 +1,80 @@
+---
+import { Card, Text } from '@yasmro/schatten'
+import * as variants from '@yasmro/schatten/variants'
+import { CreditCard } from 'lucide-react'
+import { compositionPage as p } from '../../i18n/guidePages'
+import { type Locale, localePath } from '../../i18n/ui'
+import CodeBlock from '../CodeBlock.astro'
+import Rules from '../foundations/Rules.astro'
+import Section from '../foundations/Section.astro'
+import LinkButton from '../LinkButton'
+import GuideTable from './GuideTable.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const inLocale = (rules: readonly { en: string; ja: string }[]) => rules.map((r) => r[locale])
+const here = `${localePath(locale)}guides/composition/`
+const functions = Object.keys(variants).sort()
+
+const asChild = `import { Button } from '@yasmro/schatten'
+import { CreditCard } from 'lucide-react'
+
+<Button asChild variant="secondary">
+  <a href="/pricing">
+    <CreditCard aria-hidden="true" /> See pricing
+  </a>
+</Button>`
+
+const classes = `import { buttonVariants, sidebarLinkVariants } from '@yasmro/schatten/variants'
+import Link from 'next/link'
+
+<Link href="/pricing" className={buttonVariants({ variant: 'secondary' })}>
+  See pricing
+</Link>
+
+<Link href="/settings" className={sidebarLinkVariants()} aria-current="page">
+  Settings
+</Link>`
+
+const as = `<Text as="h2" variant="heading" size="lg">Invoices</Text>`
+
+const trigger = `<PopoverTrigger>
+  <Button variant="secondary">Filter</Button>
+</PopoverTrigger>`
+---
+
+<Section title={p.choose.title[locale]}>
+  <GuideTable locale={locale} columns={p.choose.columns} rows={p.choose.rows} />
+</Section>
+
+<Section title={p.asChild.title[locale]} lead={p.asChild.lead[locale]}>
+  <Card className="guide-page__demo">
+    <div>
+      <LinkButton variant="secondary" icon={CreditCard} href={here}>{p.asChild.sample[locale]}</LinkButton>
+    </div>
+  </Card>
+  <CodeBlock code={asChild} lang="tsx" />
+  <Rules rules={inLocale(p.asChild.rules)} />
+</Section>
+
+<Section title={p.classes.title[locale]} lead={p.classes.lead[locale]}>
+  <CodeBlock code={classes} lang="tsx" />
+  <Rules rules={inLocale(p.classes.rules)} />
+  <Section level="h3" title={p.classes.listTitle[locale]} lead={p.classes.listLead[locale]}>
+    <ul class="guide-page__names">
+      {functions.map((name) => <li><Text as="span" size="sm"><code>{name}</code></Text></li>)}
+    </ul>
+  </Section>
+</Section>
+
+<Section title={p.as.title[locale]} lead={p.as.lead[locale]}>
+  <CodeBlock code={as} lang="tsx" />
+  <Rules rules={inLocale(p.as.rules)} />
+</Section>
+
+<Section title={p.triggers.title[locale]} lead={p.triggers.lead[locale]}>
+  <CodeBlock code={trigger} lang="tsx" />
+</Section>

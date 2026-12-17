@@ -38,6 +38,18 @@ export const foundationPages = [
     ),
   },
   {
+    slug: 'iconography',
+    title: l('Iconography', 'アイコン'),
+    summary: l(
+      'Lucide icons in three sizes, in the same colors as text.',
+      'Lucide のアイコン。サイズは3種類で、色は文字と同じものを使う。',
+    ),
+    lead: l(
+      'Schatten uses the icons of Lucide, from the <code>lucide-react</code> package. Draw them through <code>Icon</code>, which sets the size, the color and the accessibility attributes.',
+      'Schatten は、<code>lucide-react</code> パッケージにある Lucide のアイコンを使う。<code>Icon</code> を通して描くと、サイズ・色・アクセシビリティの属性が揃う。',
+    ),
+  },
+  {
     slug: 'spacing',
     title: l('Spacing', '余白'),
     summary: l(
@@ -115,8 +127,8 @@ export type FoundationSlug = (typeof foundationPages)[number]['slug']
 
 export const foundationsIndex = {
   metaDescription: l(
-    'Schatten foundations — color, typography, spacing, radius, elevation, backdrop, motion and z-index.',
-    'Schatten のファンデーション: 色、タイポグラフィ、余白、角丸、エレベーション、装飾背景、モーション、重なり順。',
+    'Schatten foundations — color, typography, iconography, spacing, radius, elevation, backdrop, motion and z-index.',
+    'Schatten のファンデーション: 色、タイポグラフィ、アイコン、余白、角丸、エレベーション、装飾背景、モーション、重なり順。',
   ),
   title: l('Foundations', 'ファンデーション'),
   lead: l(
@@ -607,11 +619,76 @@ export const typographyPage = {
 
 // ---- Spacing --------------------------------------------------------------
 
+export const iconographyPage = {
+  sizeTitle: l('Size', 'サイズ'),
+  sizeLead: l(
+    'Match the icon to the text beside it: <code>sm</code> for small text, <code>md</code> for body text.',
+    '隣の文字に合わせる。小さな文字には <code>sm</code>、本文には <code>md</code> を使う。',
+  ),
+  sizes: [
+    { size: 'sm', px: '16px' },
+    { size: 'md', px: '20px' },
+    { size: 'lg', px: '24px' },
+  ],
+  colorTitle: l('Color', '色'),
+  colorLead: l(
+    'An Icon takes the color of the text around it (<code>inherit</code>). Set <code>color</code> to one of the values of Text when the icon needs its own.',
+    'Icon は、指定しなければ周りの文字と同じ色になる（<code>inherit</code>）。別の色にするときは、Text と同じ値を <code>color</code> に渡す。',
+  ),
+  colors: [
+    'default',
+    'muted',
+    'subtle',
+    'vermillion',
+    'indigo',
+    'error',
+    'success',
+    'warning',
+    'info',
+  ],
+  useTitle: l('Usage', '使い方'),
+  useLead: l(
+    'Import the icon and pass the component itself, not its name as a string. Only the icons you import end up in the bundle, and a misspelled name fails the type check.',
+    'アイコンを import し、名前の文字列ではなくコンポーネントを渡す。バンドルには import したアイコンだけが入り、名前を間違えると型エラーになる。',
+  ),
+  rules: [
+    l(
+      'An icon next to text that says the same thing needs no label; Icon hides it from assistive technology. An icon that stands alone needs an <code>aria-label</code>.',
+      '同じ意味の文字が隣にあるアイコンに、ラベルは要らない。Icon が支援技術から隠す。アイコンだけで意味を伝えるときは <code>aria-label</code> を付ける。',
+    ),
+    l(
+      'Components with an <code>icon</code> prop, such as Button, take the icon directly. Do not wrap it in Icon.',
+      'Button のように <code>icon</code> の prop を持つコンポーネントには、アイコンを直接渡す。Icon で包まない。',
+    ),
+    l(
+      'Use one icon for one meaning across the app.',
+      'アプリケーション全体で、1つの意味には同じアイコンを使う。',
+    ),
+    l(
+      'Draw your own <code>&lt;svg&gt;</code> only for a mark Lucide does not have, such as a brand logo.',
+      '自分で <code>&lt;svg&gt;</code> を描くのは、ブランドのロゴのように Lucide にないものだけにする。',
+    ),
+  ],
+  rawTitle: l('Always through Icon', 'Icon を通して描く'),
+  rawLead: l(
+    'An icon drawn directly is 24px and ignores the size steps, so it does not match the text beside it.',
+    'アイコンを直接描くと 24px になり、サイズの段階から外れるので、隣の文字と合わない。',
+  ),
+  sample: l('Search', '検索'),
+  galleryTitle: l('Common icons', 'よく使うアイコン'),
+  galleryLead: l(
+    'A selection, not a limit: Icon takes any icon in Lucide. Find the rest at <a href="https://lucide.dev/icons/">lucide.dev/icons</a>.',
+    '代表的なものを並べた。Icon には、Lucide のどのアイコンも渡せる。ほかのアイコンは <a href="https://lucide.dev/icons/">lucide.dev/icons</a> で探せる。',
+  ),
+}
+
+// ---- Spacing --------------------------------------------------------------
+
 export const spacingPage = {
   scaleTitle: l('Scale', '尺度'),
   scaleLead: l(
-    'These are the public, recommended values. Half steps such as <code>--spacing-0-5</code> and odd steps such as <code>--spacing-7</code> exist for use inside components, so application code does not normally reach for them.',
-    'ここに並ぶのが公開された推奨値である。<code>--spacing-0-5</code> のような半段や <code>--spacing-7</code> のような奇数の段はコンポーネント内部用で、アプリケーションでは基本的に使わない。',
+    'These are the public, recommended values. The CSS also defines half steps such as <code>--spacing-0-5</code> and in-between steps such as <code>--spacing-7</code>. They are not public, so do not use them.',
+    'ここに並ぶのが公開された推奨値である。CSS には <code>--spacing-0-5</code> や <code>--spacing-7</code> のような中間の値も定義されているが、公開トークンではないので使わない。',
   ),
   recommendedTitle: l('Recommended steps', '推奨する段階'),
   innerTitle: l('Inner spacing: gap and padding', '内側の余白: gap と padding'),
@@ -836,6 +913,10 @@ export const motionPage = {
       '理由なく動かさない。何が変わったかの理解に役立たないトランジションは入れない。',
     ),
     l(
+      'Dialog, Popover and Select appear by opacity alone. Fade your own floating surfaces too, without sliding or scaling them.',
+      'Dialog・Popover・Select は、不透明度の変化だけで現れる。自分で作る浮いた面もそれに合わせ、移動や拡大は加えない。',
+    ),
+    l(
       'Continuous loops such as the Spinner use timing of their own, not this scale.',
       'Spinner のような繰り返しの動きは、この尺度ではなく独自のタイミングを使う。',
     ),
@@ -918,6 +999,10 @@ export const backdropPage = {
       'クラスは外側の要素に付ける。<code>overflow: auto</code> などでスクロールする要素に付けると、ノイズが内容と一緒に流れて消える。',
     ),
     l(
+      'When you change the accent of the default backdrop, text keeps AA contrast with a color whose OKLCH lightness is 0.56 to 0.71, or with <code>--color-vermillion</code> or <code>--color-indigo</code> alone. Using those two together is not covered.',
+      '標準の背景でアクセントの色を変えるとき、文字が AA のコントラストを保つのは、OKLCH の明度が 0.56〜0.71 の色か、<code>--color-vermillion</code> と <code>--color-indigo</code> の片方だけを使う場合である。この2つを同時に使うと保証されない。',
+    ),
+    l(
       'With <code>forced-colors</code>, <code>prefers-contrast: more</code>, <code>prefers-reduced-transparency: reduce</code> and in print, the gradient and grain are removed and the element is painted in <code>--st-backdrop-base</code>.',
       '<code>forced-colors</code>、<code>prefers-contrast: more</code>、<code>prefers-reduced-transparency: reduce</code> の環境と印刷では、グラデーションとノイズを外し、<code>--st-backdrop-base</code> の単色にする。',
     ),
@@ -962,6 +1047,10 @@ export const zIndexPage = {
     l(
       'Keep your own z-index values outside the <code>0–100</code> band, so they cannot collide with Schatten’s overlays.',
       'Schatten のオーバーレイと衝突しないよう、自前の z-index は <code>0–100</code> の外に置く。',
+    ),
+    l(
+      'In inline styles, use <code>tokens.zIndex</code> from <code>@yasmro/schatten/tokens</code>. It holds references such as <code>var(--z-modal)</code>, not numbers.',
+      'インラインスタイルでは、<code>@yasmro/schatten/tokens</code> の <code>tokens.zIndex</code> を使える。中身は数値ではなく、<code>var(--z-modal)</code> のような参照である。',
     ),
   ],
 }
