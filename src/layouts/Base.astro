@@ -12,6 +12,7 @@ import '@yasmro/schatten/schatten.css'
 import { Button, Icon, Text } from '@yasmro/schatten'
 import { THEME_INIT_SCRIPT } from '@yasmro/schatten/theme-init'
 import { Moon, Sun } from 'lucide-react'
+import { GitHubIcon, StorybookIcon } from '../components/BrandIcons'
 import GoogleFonts from '../components/GoogleFonts.astro'
 import LinkButton from '../components/LinkButton'
 import { type Locale, localePath, locales, ui } from '../i18n/ui'
@@ -77,8 +78,22 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
         <LinkButton variant="tertiary" size="sm" href={`${localePath(locale)}brand/`}>
           {t.common.navBrand}
         </LinkButton>
-        <LinkButton variant="tertiary" size="sm" href="https://github.com/yasmro/schatten">GitHub</LinkButton>
-        <LinkButton variant="tertiary" size="sm" href={STORYBOOK_ORIGIN}>Storybook</LinkButton>
+        <LinkButton
+          variant="tertiary"
+          size="sm"
+          icon={GitHubIcon}
+          href="https://github.com/yasmro/schatten"
+          aria-label="GitHub"
+          title="GitHub"
+        />
+        <LinkButton
+          variant="tertiary"
+          size="sm"
+          icon={StorybookIcon}
+          href={STORYBOOK_ORIGIN}
+          aria-label="Storybook"
+          title="Storybook"
+        />
         <span class="site-header__divider" aria-hidden="true"></span>
         <LinkButton variant="tertiary" size="sm" href={hrefFor(otherLocale)} lang={otherLocale}>
           {t.common.langSwitchLabel}

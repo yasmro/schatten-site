@@ -83,6 +83,18 @@ export async function listComponents() {
 }
 
 /**
+ * A component's source directory on GitHub, at the tag of the installed
+ * release, so the code matches the version the page describes.
+ *
+ * @param {string} name
+ * @param {'lv1' | 'lv2'} level
+ * @returns {string}
+ */
+export function componentSourceUrl(name, level) {
+  return `https://github.com/yasmro/schatten/tree/v${libraryVersion()}/src/components/${level}/${name}`
+}
+
+/**
  * The components whose CSS reads each token, from the per-component subpaths
  * `dist/css/<slug>.css`. A component counts when its CSS has `var(--token)` or
  * `var(--token, fallback)`, so the list follows the installed release.

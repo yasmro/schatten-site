@@ -5,7 +5,8 @@
 // - guidelines: the anatomy diagram (ComponentAnatomy.tsx + src/i18n/anatomy.ts),
 //   then src/i18n/guides.ts with Do / Don't panels
 // - accessibility: src/i18n/a11y.ts
-// plus an icon link to Storybook, which is where behaviour is verified and tested.
+// plus icon links to the source on GitHub and to Storybook, which is where
+// behaviour is verified and tested.
 //
 // Built from Schatten's React components, rendered to static HTML. The tab bar
 // and the demo hydrate; the variants and the tables do not. See CLAUDE.md.
@@ -21,7 +22,7 @@ import {
   TableRow,
   Text,
 } from '@yasmro/schatten'
-import { ExternalLink } from 'lucide-react'
+import { GitHubIcon, StorybookIcon } from '../../../components/BrandIcons'
 import CodeBlock from '../../../components/CodeBlock.astro'
 import ComponentAnatomy, { isAnatomyMock } from '../../../components/ComponentAnatomy'
 import ComponentDemo from '../../../components/ComponentDemo'
@@ -36,7 +37,7 @@ import { a11y, wcagCriteria } from '../../../i18n/a11y'
 import { anatomy } from '../../../i18n/anatomy'
 import { groupByCategory, guides } from '../../../i18n/guides'
 import { defaultLocale, type Locale, locales, localePath, ui } from '../../../i18n/ui'
-import { listComponents } from '../../../lib/library.mjs'
+import { componentSourceUrl, listComponents } from '../../../lib/library.mjs'
 import { propTables } from '../../../lib/props'
 import { storybookDocsUrl } from '../../../lib/storybook-links.mjs'
 
@@ -121,15 +122,24 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
         <Badge variant="neutral" appearance="outline" size="sm">
           {t.components.categories[guide.category]}
         </Badge>
-        <LinkButton
-          variant="tertiary"
-          size="md"
-          icon={ExternalLink}
-          href={storybookDocsUrl(name, level)}
-          aria-label={t.detail.storybookCta}
-          title={t.detail.storybookCta}
-          className="detail__storybook"
-        />
+        <div class="detail__links">
+          <LinkButton
+            variant="tertiary"
+            size="md"
+            icon={GitHubIcon}
+            href={componentSourceUrl(name, level)}
+            aria-label={t.detail.sourceCta}
+            title={t.detail.sourceCta}
+          />
+          <LinkButton
+            variant="tertiary"
+            size="md"
+            icon={StorybookIcon}
+            href={storybookDocsUrl(name, level)}
+            aria-label={t.detail.storybookCta}
+            title={t.detail.storybookCta}
+          />
+        </div>
       </div>
       <Text as="p" size="lg" color="muted" leading="relaxed" className="detail__lead">
         {guide.summary[locale]}
@@ -372,7 +382,8 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
     gap: var(--spacing-3);
   }
 
-  .detail__storybook {
+  .detail__links {
+    display: flex;
     margin-left: auto;
   }
 
