@@ -102,6 +102,34 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  breadcrumb: [
+    {
+      id: 'link',
+      name: { en: 'Link', ja: 'リンク' },
+      api: '<BreadcrumbLink href>',
+      desc: {
+        en: 'A link to a page above the current one.',
+        ja: '現在のページより上の階層へのリンク。',
+      },
+    },
+    {
+      id: 'separator',
+      name: { en: 'Separator', ja: '区切り' },
+      desc: {
+        en: 'A slanted line between the levels, drawn by CSS.',
+        ja: '階層の間の斜めの線。CSS が描く。',
+      },
+    },
+    {
+      id: 'page',
+      name: { en: 'Current page', ja: '現在のページ' },
+      api: '<BreadcrumbPage>',
+      desc: {
+        en: 'The last level. It is text, not a link.',
+        ja: '最後の階層。リンクではなくテキスト。',
+      },
+    },
+  ],
   button: [
     {
       id: 'container',
@@ -792,6 +820,62 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  sidebar: [
+    {
+      id: 'group',
+      name: { en: 'Group', ja: 'グループ' },
+      api: '<SidebarGroup>',
+      desc: {
+        en: 'One list of links.',
+        ja: 'リンクの一覧1つ分。',
+      },
+    },
+    {
+      id: 'label',
+      name: { en: 'Group label', ja: 'グループのラベル' },
+      api: 'label',
+      desc: {
+        en: 'Optional. Names the list. It is not a heading element.',
+        ja: '省略できる。一覧の名前になる。見出し要素にはならない。',
+      },
+    },
+    {
+      id: 'icon',
+      name: { en: 'Icon', ja: 'アイコン' },
+      api: 'icon',
+      desc: {
+        en: 'Optional. A Lucide icon before the label.',
+        ja: '省略できる。ラベルの前に置く Lucide のアイコン。',
+      },
+    },
+    {
+      id: 'current',
+      name: { en: 'Current page', ja: '現在のページ' },
+      api: 'aria-current="page"',
+      desc: {
+        en: 'The link to the current page. The attribute adds the bar, the background and the heavier weight.',
+        ja: '現在のページへのリンク。この属性で、左端の線・背景・太字が付く。',
+      },
+    },
+    {
+      id: 'count',
+      name: { en: 'Count', ja: '件数' },
+      api: 'notificationCount',
+      desc: {
+        en: 'Optional. A number on the right. Nothing is shown for <code>0</code>.',
+        ja: '省略できる。右側に出す件数。<code>0</code> のときは何も表示しない。',
+      },
+    },
+    {
+      id: 'dot',
+      name: { en: 'Dot', ja: 'ドット' },
+      api: 'hasDot, dotLabel',
+      desc: {
+        en: 'Optional. Shows that something is new, without a number. <code>dotLabel</code> says what it means.',
+        ja: '省略できる。新しいものがあることを、件数なしで示す。意味は <code>dotLabel</code> に書く。',
+      },
+    },
+  ],
   skeleton: [
     {
       id: 'block',
@@ -993,6 +1077,15 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'Optional. One button, such as Undo. Without an action, a close button takes this place.',
         ja: '省略できる。「元に戻す」などのボタンを1つ置く。アクションがないときは、ここに閉じるボタンが入る。',
+      },
+    },
+    {
+      id: 'timer',
+      name: { en: 'Time left', ja: '残り時間' },
+      api: '<Toaster showTimer>',
+      desc: {
+        en: 'Shrinks until the toast closes. Not shown on a toast that does not close on its own.',
+        ja: 'Toast が閉じるまで縮んでいく。自動で閉じない Toast には表示しない。',
       },
     },
   ],

@@ -229,6 +229,14 @@ export interface DemoCopy {
   navBlog: string
   updatedAt: string
   tooltipLong: string
+  // Breadcrumb and Sidebar
+  breadcrumbName: string
+  sidebarName: string
+  workspace: string
+  settings: string
+  projects: string
+  inbox: string
+  unread: string
   learnMore: string
 }
 
@@ -514,6 +522,13 @@ export const ui: Record<Locale, Strings> = {
       navPricing: 'Pricing',
       navBlog: 'Blog',
       updatedAt: 'Updated Nov 14',
+      breadcrumbName: 'Example breadcrumb',
+      sidebarName: 'Example side menu',
+      workspace: 'Workspace',
+      settings: 'Settings',
+      projects: 'Projects',
+      inbox: 'Inbox',
+      unread: 'Unread notifications',
       tooltipLong:
         'Members can view and edit. Owners can also change billing and remove members. See the member settings for details.',
       learnMore: 'Learn more',
@@ -776,6 +791,13 @@ export const ui: Record<Locale, Strings> = {
       navHome: 'ホーム',
       navPricing: '料金',
       navBlog: 'ブログ',
+      breadcrumbName: 'パンくずリストの例',
+      sidebarName: 'サイドメニューの例',
+      workspace: 'ワークスペース',
+      settings: '設定',
+      projects: 'プロジェクト',
+      inbox: '受信箱',
+      unread: '未読の通知あり',
       updatedAt: '11月14日に更新',
       tooltipLong:
         'メンバーは閲覧と編集ができます。オーナーは請求の変更とメンバーの削除もできます。詳しくはメンバーの設定を見てください。',

@@ -14,6 +14,7 @@ export type Localized = Record<Locale, string>
 
 /** Do / Don't panel, rendered from real components in GuideExample.tsx. */
 export type ExampleId =
+  | 'breadcrumb-current'
   | 'button-priority'
   | 'button-destructive'
   | 'badge-tone'
@@ -36,6 +37,7 @@ export type ExampleId =
   | 'input-unit'
   | 'radio-many'
   | 'select-label'
+  | 'sidebar-current'
   | 'skeleton-shape'
   | 'spinner-button'
   | 'switch-label'
@@ -188,6 +190,56 @@ export const guides: Record<string, ComponentGuide> = {
           {
             en: 'Start from <code>subtle</code>, which suits list rows and status tags. Use <code>solid</code> only for a label that must stand out.',
             ja: '一覧の行やステータスには、標準の <code>subtle</code> を使う。<code>solid</code> は特に目立たせたいラベルに限る。',
+          },
+        ],
+      },
+    ],
+  },
+  breadcrumb: {
+    category: 'navigation',
+    summary: {
+      en: 'Links from the top of the site down to the current page.',
+      ja: 'サイトの最上位から現在のページまでの階層を、リンクで示す。',
+    },
+    usage: `import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '@yasmro/schatten'
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbPage>Settings</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+    sections: [
+      {
+        title: { en: 'Levels', ja: '階層' },
+        rules: [
+          {
+            en: 'List the levels from the top of the site, and put the current page last with <code>BreadcrumbPage</code>.',
+            ja: 'サイトの最上位から順に並べ、最後に現在のページを <code>BreadcrumbPage</code> で置く。',
+          },
+          {
+            en: 'Do not write separators in the markup. CSS draws them between the items.',
+            ja: '区切りの記号はマークアップに書かない。項目の間に CSS が描く。',
+          },
+        ],
+        example: 'breadcrumb-current',
+      },
+      {
+        title: { en: 'Router links', ja: 'ルーターのリンク' },
+        rules: [
+          {
+            en: 'To use your router’s link, put it in <code>BreadcrumbItem</code> and give it the class from <code>breadcrumbLinkVariants()</code> in <code>@yasmro/schatten/variants</code>.',
+            ja: 'ルーターのリンクを使うときは、<code>BreadcrumbItem</code> の中に置き、<code>@yasmro/schatten/variants</code> の <code>breadcrumbLinkVariants()</code> が返すクラスを付ける。',
           },
         ],
       },
@@ -944,6 +996,58 @@ import { Search } from 'lucide-react'
       },
     ],
   },
+  sidebar: {
+    category: 'navigation',
+    summary: {
+      en: 'A vertical list of links for moving between pages, with optional groups.',
+      ja: 'ページの間を移動するリンクを縦に並べる。グループに分けることもできる。',
+    },
+    usage: `import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '@yasmro/schatten'
+
+<Sidebar aria-label="Docs">
+  <SidebarGroup label="Settings">
+    <SidebarItem>
+      <SidebarLink href="/profile" aria-current="page" label="Profile" />
+    </SidebarItem>
+    <SidebarItem>
+      <SidebarLink href="/billing" label="Billing" />
+    </SidebarItem>
+  </SidebarGroup>
+</Sidebar>`,
+    sections: [
+      {
+        title: { en: 'Links', ja: 'リンク' },
+        rules: [
+          {
+            en: 'Set <code>aria-current="page"</code> on the link to the current page. The same attribute draws the current-page style.',
+            ja: '現在のページへのリンクに <code>aria-current="page"</code> を付ける。現在のページを示す見た目も、この属性で付く。',
+          },
+          {
+            en: 'Show a number with <code>notificationCount</code>, or only that something is new with <code>hasDot</code> and <code>dotLabel</code>. A link takes one of the two.',
+            ja: '件数は <code>notificationCount</code> で示す。新しいものがあることだけを示すなら、<code>hasDot</code> と <code>dotLabel</code> を使う。1つのリンクに使えるのは、どちらか一方。',
+          },
+          {
+            en: 'To use your router’s link, put it in <code>SidebarItem</code> and give it the class from <code>sidebarLinkVariants()</code> in <code>@yasmro/schatten/variants</code>.',
+            ja: 'ルーターのリンクを使うときは、<code>SidebarItem</code> の中に置き、<code>@yasmro/schatten/variants</code> の <code>sidebarLinkVariants()</code> が返すクラスを付ける。',
+          },
+        ],
+        example: 'sidebar-current',
+      },
+      {
+        title: { en: 'Placement', ja: '配置' },
+        rules: [
+          {
+            en: 'Sidebar sets no width, height or position. Place it in a column of your layout and size that column.',
+            ja: 'Sidebar は幅・高さ・位置を持たない。レイアウトの中の枠に置き、その枠の大きさを決める。',
+          },
+          {
+            en: 'It does not collapse or turn into a drawer. On narrow screens, hide it and offer another way to the same pages.',
+            ja: '折りたたみやドロワーへの切り替えはない。狭い画面では非表示にし、同じページへ移動できる別の手段を用意する。',
+          },
+        ],
+      },
+    ],
+  },
   skeleton: {
     category: 'feedback',
     summary: {
@@ -1202,6 +1306,10 @@ import { Search } from 'lucide-react'
           {
             en: 'Render <code>&lt;Toaster /&gt;</code> once at the app root.',
             ja: '<code>&lt;Toaster /&gt;</code> はアプリのルートに 1 度だけ置く。',
+          },
+          {
+            en: 'A bar on the bottom edge shows the time left before the toast closes. Turn it off with <code>&lt;Toaster showTimer={false}&gt;</code>.',
+            ja: '下端のバーは、自動で閉じるまでの残り時間を示す。表示しないときは <code>&lt;Toaster showTimer={false}&gt;</code> とする。',
           },
           {
             en: "The close button is read as “Close”. In an app in another language, pass <code>closeLabel</code>, as in <code>toast({ title: '保存しました', closeLabel: '閉じる' })</code>.",

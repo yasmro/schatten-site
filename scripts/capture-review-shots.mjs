@@ -33,7 +33,7 @@ export const DEPLOYED = 'https://yasmro.github.io/schatten-site'
 // Files that reach every page: the layout, shared chrome, global copy, and the
 // library itself (a bump changes every component and token on the site).
 const SYSTEM_WIDE_FILE_RE =
-  /^(?:src\/layouts\/|src\/components\/(?:SideNav|GoogleFonts|LinkButton)\.|package\.json$|pnpm-lock\.yaml$)/
+  /^(?:src\/layouts\/|src\/components\/(?:SideNav|SideMenu|GoogleFonts|LinkButton)\.|package\.json$|pnpm-lock\.yaml$)/
 export const SYSTEM_WIDE_PAGES = ['/', '/brand/', '/foundations/color/', '/components/button/']
 
 // Changed file → pages that render it. First match wins.
