@@ -115,6 +115,10 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
           title={t.common.headingTypeLabel}
         >
           <Icon icon={Type} size="sm" />
+          <span class="heading-type-toggle__text">{t.common.headingTypeText}</span>
+          <span class="heading-type-toggle__state" aria-hidden="true">
+            <span class="heading-type-toggle__on">ON</span><span class="heading-type-toggle__off">OFF</span>
+          </span>
         </Button>
         <Button
           type="button"
@@ -266,9 +270,37 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
     font-size: clamp(1.75rem, calc(1.5428rem + 0.8840vw), var(--text-4xl));
   }
 
-  /* Pressed state of the header button: the setting is on. */
-  [data-heading-type-toggle][aria-pressed="true"] {
+  /* Header button for the setting: icon, label and an ON / OFF word, so the
+   * state shows in text and shape as well as in the background. The state
+   * follows the attribute on <html>, which the <head> script sets before the
+   * first paint (aria-pressed is synced later, for assistive technology). */
+  .heading-type-toggle__state {
+    display: inline-block;
+    margin-left: var(--spacing-1);
+    padding: 0 var(--spacing-1);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  .heading-type-toggle__on,
+  html[data-heading-type="on"] .heading-type-toggle__off {
+    display: none;
+  }
+
+  html[data-heading-type="on"] .heading-type-toggle__on {
+    display: inline;
+  }
+
+  html[data-heading-type="on"] [data-heading-type-toggle] {
     background-color: var(--color-surface-hover);
+  }
+
+  html[data-heading-type="on"] .heading-type-toggle__state {
+    border-color: transparent;
+    background-color: var(--color-foreground);
+    color: var(--color-background);
   }
 
   @supports (width: calc(1px * progress(1px, 0px, 2px))) {
