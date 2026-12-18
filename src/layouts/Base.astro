@@ -11,11 +11,12 @@
 import '@yasmro/schatten/schatten.css'
 import { Button, Icon, Text } from '@yasmro/schatten'
 import { THEME_INIT_SCRIPT } from '@yasmro/schatten/theme-init'
-import { Moon, Sun } from 'lucide-react'
+import { Moon, Sun, Type } from 'lucide-react'
 import { GitHubIcon, StorybookIcon } from '../components/BrandIcons'
 import GoogleFonts from '../components/GoogleFonts.astro'
 import LinkButton from '../components/LinkButton'
 import { type Locale, localePath, locales, ui } from '../i18n/ui'
+import { HEADING_TYPE_INIT_SCRIPT, HEADING_TYPE_TOGGLE_SCRIPT } from '../lib/heading-type'
 import { seasonScript } from '../lib/season'
 import { STORYBOOK_ORIGIN } from '../lib/storybook-links.mjs'
 
@@ -63,7 +64,7 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
     <title>{title ? `${title} — Schatten` : 'Schatten — design system'}</title>
     <meta name="description" content={description} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(hrefFor(l), Astro.site)} />)}
-    <script is:inline set:html={THEME_INIT_SCRIPT + THEME_LIGHT_SUPPLEMENT + (season ? seasonScript() : '')} />
+    <script is:inline set:html={THEME_INIT_SCRIPT + THEME_LIGHT_SUPPLEMENT + HEADING_TYPE_INIT_SCRIPT + (season ? seasonScript() : '')} />
     <GoogleFonts serif />
   </head>
   <body>
@@ -108,6 +109,17 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
           type="button"
           variant="tertiary"
           size="sm"
+          data-heading-type-toggle
+          aria-pressed="false"
+          aria-label={t.common.headingTypeLabel}
+          title={t.common.headingTypeLabel}
+        >
+          <Icon icon={Type} size="sm" />
+        </Button>
+        <Button
+          type="button"
+          variant="tertiary"
+          size="sm"
           data-theme-toggle
           aria-label={t.common.themeToggleLabel}
           title={t.common.themeToggleLabel}
@@ -123,7 +135,7 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
     <footer class="site-footer">
       <Text as="span" size="sm" color="subtle">© yasmro — MIT License</Text>
     </footer>
-    <script is:inline set:html={THEME_TOGGLE_SCRIPT} />
+    <script is:inline set:html={THEME_TOGGLE_SCRIPT + HEADING_TYPE_TOGGLE_SCRIPT} />
   </body>
 </html>
 
@@ -223,6 +235,50 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
     display: flex;
     flex-direction: column;
     gap: var(--spacing-16);
+  }
+
+  /* Heading typography, opt-in (src/lib/heading-type.ts). Headings only: the
+   * `.st-text--heading` variant of Text. Buttons, tables and body text keep
+   * their own settings.
+   *
+   * Sizes: the top of each range is the library's token, so from 1280px up a
+   * heading looks as it does with the setting off. Below that it shrinks
+   * linearly to the bottom of the range at 375px. The `clamp()` form comes
+   * first, with slope and intercept worked out for that 375px–1280px range.
+   * Browsers with `progress()` then take the exact form, which clamps to 0–1
+   * on its own (no `no-clamp`). */
+  html[data-heading-type="on"] .st-text--heading {
+    font-feature-settings: "palt";
+  }
+
+  html[data-heading-type="on"] .st-text--heading.st-text--lg {
+    font-size: clamp(1.25rem, calc(1.1464rem + 0.4420vw), var(--text-2xl));
+  }
+
+  html[data-heading-type="on"] .st-text--heading.st-text--xl {
+    font-size: clamp(1.5rem, calc(1.3446rem + 0.6630vw), var(--text-3xl));
+  }
+
+  html[data-heading-type="on"] .st-text--heading.st-text--2xl {
+    font-size: clamp(1.75rem, calc(1.5428rem + 0.8840vw), var(--text-4xl));
+  }
+
+  @supports (width: calc(1px * progress(1px, 0px, 2px))) {
+    html[data-heading-type="on"] {
+      --heading-progress: progress(100svi, 375px, 1280px);
+    }
+
+    html[data-heading-type="on"] .st-text--heading.st-text--lg {
+      font-size: calc(1.25rem + (var(--text-2xl) - 1.25rem) * var(--heading-progress));
+    }
+
+    html[data-heading-type="on"] .st-text--heading.st-text--xl {
+      font-size: calc(1.5rem + (var(--text-3xl) - 1.5rem) * var(--heading-progress));
+    }
+
+    html[data-heading-type="on"] .st-text--heading.st-text--2xl {
+      font-size: calc(1.75rem + (var(--text-4xl) - 1.75rem) * var(--heading-progress));
+    }
   }
 
   /* Prose links inside Text components (set:html copy). */
