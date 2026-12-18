@@ -246,21 +246,29 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
    * linearly to the bottom of the range at 375px. The `clamp()` form comes
    * first, with slope and intercept worked out for that 375px–1280px range.
    * Browsers with `progress()` then take the exact form, which clamps to 0–1
-   * on its own (no `no-clamp`). */
+   * on its own (no `no-clamp`).
+   *
+   * The role samples on the Typography foundation page (`.fnd__role`) keep the
+   * token sizes: each is labelled with its token, so it must show that size. */
   html[data-heading-type="on"] .st-text--heading {
     font-feature-settings: "palt";
   }
 
-  html[data-heading-type="on"] .st-text--heading.st-text--lg {
-    font-size: clamp(1.25rem, calc(1.1464rem + 0.4420vw), var(--text-2xl));
+  html[data-heading-type="on"] .st-text--heading.st-text--lg:not(.fnd__role *) {
+    font-size: clamp(1.375rem, calc(1.3232rem + 0.2210vw), var(--text-2xl));
   }
 
-  html[data-heading-type="on"] .st-text--heading.st-text--xl {
+  html[data-heading-type="on"] .st-text--heading.st-text--xl:not(.fnd__role *) {
     font-size: clamp(1.5rem, calc(1.3446rem + 0.6630vw), var(--text-3xl));
   }
 
-  html[data-heading-type="on"] .st-text--heading.st-text--2xl {
+  html[data-heading-type="on"] .st-text--heading.st-text--2xl:not(.fnd__role *) {
     font-size: clamp(1.75rem, calc(1.5428rem + 0.8840vw), var(--text-4xl));
+  }
+
+  /* Pressed state of the header button: the setting is on. */
+  [data-heading-type-toggle][aria-pressed="true"] {
+    background-color: var(--color-surface-hover);
   }
 
   @supports (width: calc(1px * progress(1px, 0px, 2px))) {
@@ -268,15 +276,15 @@ const THEME_TOGGLE_SCRIPT = `(function(){var KEY='schatten-theme';var root=docum
       --heading-progress: progress(100svi, 375px, 1280px);
     }
 
-    html[data-heading-type="on"] .st-text--heading.st-text--lg {
-      font-size: calc(1.25rem + (var(--text-2xl) - 1.25rem) * var(--heading-progress));
+    html[data-heading-type="on"] .st-text--heading.st-text--lg:not(.fnd__role *) {
+      font-size: calc(1.375rem + (var(--text-2xl) - 1.375rem) * var(--heading-progress));
     }
 
-    html[data-heading-type="on"] .st-text--heading.st-text--xl {
+    html[data-heading-type="on"] .st-text--heading.st-text--xl:not(.fnd__role *) {
       font-size: calc(1.5rem + (var(--text-3xl) - 1.5rem) * var(--heading-progress));
     }
 
-    html[data-heading-type="on"] .st-text--heading.st-text--2xl {
+    html[data-heading-type="on"] .st-text--heading.st-text--2xl:not(.fnd__role *) {
       font-size: calc(1.75rem + (var(--text-4xl) - 1.75rem) * var(--heading-progress));
     }
   }
