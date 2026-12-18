@@ -1,0 +1,147 @@
+---
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  Text,
+} from '@yasmro/schatten'
+import { layoutPage as p } from '../../i18n/guidePages'
+import { type Locale, localePath } from '../../i18n/ui'
+import Rules from '../foundations/Rules.astro'
+import Section from '../foundations/Section.astro'
+import { StackedFields } from './FieldExamples'
+import LayoutExample from './LayoutExample.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = p.labels
+const cards = ['A', 'B', 'C', 'D', 'E']
+
+const actions = `.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}`
+
+const pageHeader = `.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}`
+
+const stack = `.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}`
+
+const grid = `.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: var(--spacing-4);
+}`
+
+const container = `.container {
+  box-sizing: border-box;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-4);
+}`
+
+const responsive = `.with-aside {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+@media (min-width: 48rem) {
+  .with-aside {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+}`
+---
+
+<Section title={p.rows.title[locale]} lead={p.rows.lead[locale]}>
+  <Section level="h3" title={p.rows.actions[locale]}>
+    <LayoutExample css={actions}>
+      <div class="actions">
+        <Button>{t.save[locale]}</Button>
+        <Button variant="secondary">{t.cancel[locale]}</Button>
+      </div>
+    </LayoutExample>
+  </Section>
+  <Section level="h3" title={p.rows.header[locale]}>
+    <LayoutExample css={pageHeader}>
+      <div class="page-header">
+        <Text as="span" variant="heading" size="lg">{t.title[locale]}</Text>
+        <Button>{t.create[locale]}</Button>
+      </div>
+    </LayoutExample>
+    <Rules rules={[p.rows.headerRule[locale]]} />
+  </Section>
+</Section>
+
+<Section title={p.columns.title[locale]} lead={p.columns.lead[locale]}>
+  <Section level="h3" title={p.columns.stack[locale]}>
+    <LayoutExample css={stack}>
+      <StackedFields
+        labels={{ name: t.name[locale], email: t.email[locale], save: t.save[locale] }}
+      />
+    </LayoutExample>
+  </Section>
+</Section>
+
+<Section title={p.grid.title[locale]} lead={p.grid.lead[locale]}>
+  <LayoutExample css={grid}>
+    <div class="cards">
+      {
+        cards.map((name) => (
+          <Card>
+            <CardHeader>
+              <CardTitle>{name}</CardTitle>
+            </CardHeader>
+          </Card>
+        ))
+      }
+    </div>
+  </LayoutExample>
+</Section>
+
+<Section title={p.width.title[locale]} lead={p.width.lead[locale]}>
+  <LayoutExample css={container} />
+  <Rules rules={[p.width.rule[locale]]} />
+</Section>
+
+<Section title={p.responsive.title[locale]} lead={p.responsive.lead[locale]}>
+  <LayoutExample css={responsive}>
+    <div class="with-aside">
+      <Card><CardHeader><CardTitle>{t.main[locale]}</CardTitle></CardHeader></Card>
+      <Card><CardHeader><CardTitle>{t.aside[locale]}</CardTitle></CardHeader></Card>
+    </div>
+  </LayoutExample>
+</Section>
+
+<Section title={p.moreTitle[locale]}>
+  <ul class="fnd__rules">
+    {
+      p.more.map(({ href, text }) => (
+        <li>
+          <Text as="span">
+            <a class="guide-page__link" href={`${localePath(locale)}${href}`}>{text[locale]}</a>
+          </Text>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

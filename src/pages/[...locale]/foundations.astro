@@ -1,0 +1,64 @@
+---
+// Foundations index: one card per page. See ./foundations/[slug].astro.
+import { Text } from '@yasmro/schatten'
+import Catalog from '../../components/Catalog.astro'
+import LinkButton from '../../components/LinkButton'
+import Base from '../../layouts/Base.astro'
+import { foundationPages, foundationsIndex as t } from '../../i18n/foundations'
+import { defaultLocale, type Locale, localePath, locales } from '../../i18n/ui'
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { locale: locale === defaultLocale ? undefined : locale },
+    props: { locale },
+  }))
+}
+
+const { locale } = Astro.props as { locale: Locale }
+---
+
+<Base
+  season={false}
+  locale={locale}
+  description={t.metaDescription[locale]}
+  title={t.title[locale]}
+  page="foundations"
+>
+  <main class="page">
+    <Catalog
+      title={t.title[locale]}
+      lead={t.lead[locale]}
+      items={foundationPages.map(({ slug, title, summary }) => ({
+        href: `${localePath(locale)}foundations/${slug}/`,
+        title: title[locale],
+        summary: summary[locale],
+      }))}
+    />
+
+    <section class="design-md" aria-labelledby="design-md-title">
+      <Text as="h2" id="design-md-title" variant="heading" size="lg">{t.designMd.title[locale]}</Text>
+      <Text as="p" color="muted" leading="relaxed" className="design-md__body">
+        {t.designMd.body[locale]}
+      </Text>
+      <div>
+        <LinkButton variant="secondary" href={`${localePath(defaultLocale)}DESIGN.md`}>
+          {t.designMd.link[locale]}
+        </LinkButton>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  /* LAYOUT only — type / color / controls come from the components. */
+  .design-md {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-12);
+  }
+
+  .design-md__body {
+    max-width: 44rem;
+  }
+</style>

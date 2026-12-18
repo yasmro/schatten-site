@@ -1,0 +1,78 @@
+import {
+  columnFilteringFeature, createColumnHelper, createFilteredRowModel, createPaginatedRowModel,
+  createSortedRowModel, filterFn_includesString, globalFilteringFeature, rowPaginationFeature,
+  rowSortingFeature, sortFn_text, tableFeatures, useTable,
+} from '@tanstack/react-table'
+import {
+  Button, Field, Input, Table, TableBody, TableCaption, TableCell, TableHead, TableHeader,
+  TableRow,
+} from '@yasmro/schatten'
+
+type Invoice = { customer: string; amount: number }
+
+// Outside the component, so the table gets the same objects on every render.
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: { text: sortFn_text },
+  columnFilteringFeature,
+  globalFilteringFeature,
+  filteredRowModel: createFilteredRowModel(),
+  filterFns: { includesString: filterFn_includesString },
+  rowPaginationFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+})
+const column = createColumnHelper<typeof features, Invoice>()
+const columns = column.columns([
+  column.accessor('customer', { header: 'Customer' }),
+  column.accessor('amount', { header: 'Amount' }),
+])
+const ariaSort = { asc: 'ascending', desc: 'descending' } as const
+
+export function InvoiceTable({ invoices }: { invoices: Invoice[] }) {
+  const table = useTable({
+    features,
+    columns,
+    data: invoices,
+    globalFilterFn: 'includesString',
+    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
+  })
+
+  return (
+    <>
+      <Field label="Filter invoices">
+        <Input type="search" onChange={(event) => table.setGlobalFilter(event.target.value)} />
+      </Field>
+      <Table>
+        <TableCaption>Invoices</TableCaption>
+        <TableHeader>
+          {table.getHeaderGroups().map((group) => (
+            <TableRow key={group.id}>
+              {group.headers.map((header) => {
+                const sorted = header.column.getIsSorted()
+                return (
+                  <TableHead key={header.id} scope="col" aria-sort={sorted ? ariaSort[sorted] : undefined}>
+                    <Button variant="tertiary" size="sm" onClick={header.column.getToggleSortingHandler()}>
+                      <table.FlexRender header={header} />
+                    </Button>
+                  </TableHead>
+                )
+              })}
+            </TableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {table.getRowModel().rows.map((row) => (
+            <TableRow key={row.id}>
+              {row.getAllCells().map((cell) => (
+                <TableCell key={cell.id}><table.FlexRender cell={cell} /></TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <Button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>Previous</Button>
+      <Button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>Next</Button>
+    </>
+  )
+}

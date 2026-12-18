@@ -1,0 +1,35 @@
+---
+// A text table of a guide page. Cells may carry inline <code>.
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Text } from '@yasmro/schatten'
+import type { Localized } from '../../i18n/guides'
+import type { Locale } from '../../i18n/ui'
+
+interface Props {
+  locale: Locale
+  columns: readonly Localized[]
+  rows: readonly (readonly Localized[])[]
+}
+
+const { locale, columns, rows } = Astro.props
+---
+
+<Table size="sm" className={columns.length > 2 ? 'guide-page__wide' : undefined}>
+  <TableHeader>
+    <TableRow>
+      {columns.map((column) => <TableHead scope="col">{column[locale]}</TableHead>)}
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {
+      rows.map((cells) => (
+        <TableRow>
+          {cells.map((cell) => (
+            <TableCell>
+              <Text as="span" size="sm" set:html={cell[locale]} />
+            </TableCell>
+          ))}
+        </TableRow>
+      ))
+    }
+  </TableBody>
+</Table>

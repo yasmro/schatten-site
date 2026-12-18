@@ -1,0 +1,153 @@
+---
+import { Icon, type IconProps, Text } from '@yasmro/schatten'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bell,
+  Calendar,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleAlert,
+  CircleCheck,
+  Copy,
+  Download,
+  ExternalLink,
+  Eye,
+  Info,
+  Minus,
+  Pencil,
+  Plus,
+  Search,
+  Settings,
+  Star,
+  Trash2,
+  TriangleAlert,
+  Upload,
+  User,
+  X,
+} from 'lucide-react'
+import { iconographyPage as p } from '../../i18n/foundations'
+import type { Locale } from '../../i18n/ui'
+import CodeBlock from '../CodeBlock.astro'
+import DoDont from '../DoDont.astro'
+import Rules from './Rules.astro'
+import Section from './Section.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const sizes = p.sizes as readonly { size: NonNullable<IconProps['size']>; px: string }[]
+const colors = p.colors as readonly NonNullable<IconProps['color']>[]
+const gallery = {
+  Search,
+  Plus,
+  Minus,
+  Check,
+  X,
+  Pencil,
+  Trash2,
+  Copy,
+  Download,
+  Upload,
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  ChevronDown,
+  ExternalLink,
+  Eye,
+  Bell,
+  Calendar,
+  Settings,
+  User,
+  Star,
+  Info,
+  CircleCheck,
+  TriangleAlert,
+  CircleAlert,
+}
+
+const usage = `import { Icon } from '@yasmro/schatten'
+import { Search, Trash2 } from 'lucide-react'
+
+<Icon icon={Search} size="sm" color="muted" />
+<Icon icon={Trash2} aria-label="Delete" />`
+---
+
+<Section title={p.sizeTitle[locale]} lead={p.sizeLead[locale]}>
+  <ul class="fnd__steps">
+    {
+      sizes.map(({ size, px }) => (
+        <li>
+          <Icon icon={Search} size={size} />
+          <Text as="span" size="xs"><code>{size}</code></Text>
+          <Text as="span" size="xs" color="muted">{px}</Text>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<Section title={p.colorTitle[locale]} lead={p.colorLead[locale]}>
+  <ul class="fnd__steps">
+    {
+      colors.map((color) => (
+        <li>
+          <Icon icon={Star} size="lg" color={color} />
+          <Text as="span" size="xs"><code>{color}</code></Text>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<Section title={p.useTitle[locale]} lead={p.useLead[locale]}>
+  <CodeBlock code={usage} lang="tsx" />
+  <Rules rules={p.rules.map((rule) => rule[locale])} />
+</Section>
+
+<Section title={p.rawTitle[locale]} lead={p.rawLead[locale]}>
+  <DoDont locale={locale}>
+    <Fragment slot="dont">
+      <Search aria-hidden="true" />
+      <Text as="span" size="sm">{p.sample[locale]}</Text>
+    </Fragment>
+    <Fragment slot="do">
+      <Icon icon={Search} size="sm" />
+      <Text as="span" size="sm">{p.sample[locale]}</Text>
+    </Fragment>
+  </DoDont>
+</Section>
+
+<Section title={p.galleryTitle[locale]} lead={p.galleryLead[locale]}>
+  <ul class="fnd__icons">
+    {
+      Object.entries(gallery).map(([name, icon]) => (
+        <li>
+          <Icon icon={icon} size="lg" />
+          <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style is:global>
+  .fnd__icons {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    gap: var(--spacing-6) var(--spacing-2);
+  }
+
+  .fnd__icons li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+</style>

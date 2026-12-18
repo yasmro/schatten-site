@@ -1,0 +1,107 @@
+---
+// `st-backdrop` is a CSS-only class with no component, so the specimens carry
+// the class themselves. The text and the panels on them are Schatten components.
+import { Card, CardHeader, CardTitle, Text } from '@yasmro/schatten'
+import { backdropPage as b } from '../../i18n/foundations'
+import { type Locale, ui } from '../../i18n/ui'
+import { listBackdropVariables, listSeasons } from '../../lib/library.mjs'
+import Rules from './Rules.astro'
+import Section from './Section.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const variables = listBackdropVariables()
+const missing = variables.filter((name) => !b.variables[name])
+if (missing.length > 0) {
+  throw new Error(`backdropPage.variables has no entry for ${missing.join(', ')}`)
+}
+const seasonNames = ui[locale].brand.seasonNames
+const seasons = listSeasons()
+---
+
+<Section title={b.variantsTitle[locale]}>
+  {
+    b.variants.map(({ className, title, body }, i) => (
+      <div class="fnd__group">
+        <Text as="h3" variant="heading" size="lg">{title[locale]}</Text>
+        <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={body[locale]} />
+        <div class:list={[className, 'fnd__backdrop']}>
+          {i === 0 ? (
+            <div class="fnd__text">
+              <Text as="span" variant="heading" size="lg" family="serif">{b.sampleTitle[locale]}</Text>
+              <Text as="span" size="sm" color="muted">{b.sampleBody[locale]}</Text>
+            </div>
+          ) : (
+            <Card>
+              <CardHeader>
+                <CardTitle>{b.panelTitle[locale]}</CardTitle>
+              </CardHeader>
+            </Card>
+          )}
+        </div>
+        <Text as="p" size="xs" color="muted"><code>{`class="${className}"`}</code></Text>
+      </div>
+    ))
+  }
+</Section>
+
+<Section title={b.seasonsTitle[locale]} lead={b.seasonsLead[locale]}>
+  <ul class="fnd__tiles">
+    {
+      seasons.map(({ id }, i) => (
+        <li>
+          <span class="st-backdrop st-backdrop--vivid fnd__backdrop-tile" data-theme={id} />
+          <Text as="span" size="sm">{seasonNames[i]}</Text>
+          <Text as="span" size="xs" color="muted"><code>{id}</code></Text>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<Section title={b.variablesTitle[locale]} lead={b.variablesLead[locale]}>
+  <ul class="fnd__list">
+    {
+      variables.map((name) => (
+        <li class="fnd__variable">
+          <Text as="span" size="xs"><code>{name}</code></Text>
+          <Text as="span" size="sm" color="muted" set:html={b.variables[name][locale]} />
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<Section title={b.rulesTitle[locale]}>
+  <Rules rules={b.rules.map((rule) => rule[locale])} />
+</Section>
+
+<style is:global>
+  .fnd__backdrop {
+    display: grid;
+    place-items: center;
+    min-height: 14rem;
+    padding: var(--spacing-8);
+    text-align: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-surface);
+  }
+
+  .fnd__backdrop-tile {
+    display: block;
+    height: 10rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-surface);
+  }
+
+  .fnd__variable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    padding: var(--spacing-3) 0;
+    overflow-wrap: anywhere;
+  }
+</style>

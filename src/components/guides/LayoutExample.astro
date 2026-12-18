@@ -1,0 +1,18 @@
+---
+// A layout and the CSS that makes it. The printed CSS is the CSS applied to the
+// example in the slot, so the two cannot differ. Without a slot, only the CSS shows.
+import { Card } from '@yasmro/schatten'
+import CodeBlock from '../CodeBlock.astro'
+
+const { css } = Astro.props as { css: string }
+---
+
+{
+  Astro.slots.has('default') && (
+    <Card className="guide-page__demo">
+      <slot />
+    </Card>
+  )
+}
+<CodeBlock code={css} lang="css" />
+<style is:inline set:html={css}></style>
