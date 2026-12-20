@@ -4,10 +4,13 @@ import {
   Card,
   CardHeader,
   CardTitle,
+  Flex,
+  Grid,
   Text,
 } from '@yasmro/schatten'
 import { layoutPage as p } from '../../i18n/guidePages'
 import { type Locale, localePath } from '../../i18n/ui'
+import CodeBlock from '../CodeBlock.astro'
 import Rules from '../foundations/Rules.astro'
 import Section from '../foundations/Section.astro'
 import { StackedFields } from './FieldExamples'
@@ -20,6 +23,18 @@ interface Props {
 const { locale } = Astro.props
 const t = p.labels
 const cards = ['A', 'B', 'C', 'D', 'E']
+
+const components = `import { Button, Card, Flex, Grid } from '@yasmro/schatten'
+
+<Flex align="center" justify="between" gap={4}>
+  <Button variant="secondary">Cancel</Button>
+  <Button>Save</Button>
+</Flex>
+
+<Grid autoFit="sm" gap={4}>
+  <Card>…</Card>
+  <Card>…</Card>
+</Grid>`
 
 const actions = `.actions {
   display: flex;
@@ -71,6 +86,30 @@ const responsive = `.with-aside {
   }
 }`
 ---
+
+<Section title={p.components.title[locale]} lead={p.components.lead[locale]}>
+  <Card className="guide-page__demo">
+    <Flex direction="column" gap={4}>
+      <Flex align="center" justify="between" gap={4}>
+        <Button variant="secondary">{t.cancel[locale]}</Button>
+        <Button>{t.save[locale]}</Button>
+      </Flex>
+      <Grid autoFit="sm" gap={4}>
+        {
+          cards.map((name) => (
+            <Card>
+              <CardHeader>
+                <CardTitle>{name}</CardTitle>
+              </CardHeader>
+            </Card>
+          ))
+        }
+      </Grid>
+    </Flex>
+  </Card>
+  <CodeBlock code={components} lang="tsx" />
+  <Rules rules={p.components.rules.map((rule) => rule[locale])} />
+</Section>
 
 <Section title={p.rows.title[locale]} lead={p.rows.lead[locale]}>
   <Section level="h3" title={p.rows.actions[locale]}>

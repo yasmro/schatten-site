@@ -12,8 +12,8 @@ importers:
         specifier: ^6.0.1
         version: 6.0.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yaml@2.9.1)
       '@yasmro/schatten':
-        specifier: ^1.6.0
-        version: 1.6.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(lucide-react@1.59.0(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.7.0
+        version: 1.7.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(lucide-react@1.59.0(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       astro:
         specifier: ^7.0.7
         version: 7.4.0(yaml@2.9.1)
@@ -1269,8 +1269,8 @@ packages:
   '@vscode/l10n@0.0.18':
     resolution: {integrity: sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ==}
 
-  '@yasmro/schatten@1.6.0':
-    resolution: {integrity: sha512-cbP/hR/Uil7AA/+e8Mp4fDZj8J+v+mNLJ/Qa4ECKd67pBXBrWCCfRg3SppTc6ghtpnkAtDa7AaUPMeKo+v/rcg==}
+  '@yasmro/schatten@1.7.0':
+    resolution: {integrity: sha512-wgwXjm3BhT5YB0JtzWIkmd1kC7ZzwuaaZUDJuKZTk3Z7HS6FZk9idpFqY8AgIF17KOgx8hcAvJRgyMt3Klz64A==}
     engines: {node: '>=18'}
     peerDependencies:
       lucide-react: ^1.0.0
@@ -3667,7 +3667,7 @@ snapshots:
 
   '@vscode/l10n@0.0.18': {}
 
-  '@yasmro/schatten@1.6.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(lucide-react@1.59.0(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@yasmro/schatten@1.7.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(lucide-react@1.59.0(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-accordion': 1.3.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-avatar': 1.3.5(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

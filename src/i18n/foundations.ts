@@ -712,10 +712,10 @@ export const spacingPage = {
   ],
   save: l('Save', '保存'),
   cancel: l('Cancel', 'キャンセル'),
-  layoutTitle: l('No layout components', 'レイアウト用コンポーネントはない'),
+  layoutTitle: l('Box, Flex and Grid take these steps', 'Box・Flex・Grid はこの段階を受け取る'),
   layoutLead: l(
-    'Schatten deliberately ships no <code>Stack</code> or <code>HStack</code>. Compose spacing directly with <code>flex</code> and <code>gap</code> on these tokens, so layout reads inline at the call site.',
-    'Schatten は意図的に <code>Stack</code> や <code>HStack</code> を提供していない。余白のトークンを使い、<code>flex</code> と <code>gap</code> で直接組む。レイアウトが呼び出し側のコードでそのまま読める。',
+    '<code>Box</code> takes <code>padding</code>, and <code>Flex</code> and <code>Grid</code> take <code>gap</code>, as a step of this scale. Use them to lay components out, or write <code>flex</code> and <code>gap</code> in your own CSS on these tokens. <code>Stack</code> and <code>HStack</code> do not exist.',
+    '<code>Box</code> の <code>padding</code> と、<code>Flex</code>・<code>Grid</code> の <code>gap</code> は、この尺度の段階で渡す。コンポーネントを並べるときに使う。自分の CSS で、これらのトークンを使って <code>flex</code> と <code>gap</code> を書いてもよい。<code>Stack</code> や <code>HStack</code> は提供していない。',
   ),
 }
 

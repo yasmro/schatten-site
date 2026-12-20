@@ -9,6 +9,7 @@
 // have no entry, and the page leaves the section out.
 import {
   Avatar,
+  AvatarGroup,
   Badge,
   Button,
   Callout,
@@ -25,6 +26,7 @@ import {
   Field,
   Icon,
   Input,
+  Progress,
   Radio,
   RadioGroup,
   Select,
@@ -118,6 +120,71 @@ const builders: Record<string, Builder> = {
         {
           label: 'fallback',
           cells: sizes.map((s) => <Avatar key={s} size={s} alt="Jane Doe" fallback="JD" />),
+        },
+      ],
+    },
+    {
+      title: 'status',
+      note: 'size = lg',
+      columns: ['online', 'away', 'busy', 'offline'],
+      rows: [
+        {
+          label: 'dot',
+          cells: (['online', 'away', 'busy', 'offline'] as const).map((status) => (
+            <Avatar
+              key={status}
+              size="lg"
+              alt="Jane Doe"
+              fallback="JD"
+              status={status}
+              statusLabel={status}
+            />
+          )),
+        },
+      ],
+    },
+  ],
+  avatargroup: (copy) => [
+    {
+      title: 'size',
+      columns: sizes,
+      rows: [
+        {
+          label: 'max = 3',
+          cells: sizes.map((s) => (
+            <AvatarGroup
+              key={s}
+              size={s}
+              max={3}
+              aria-label={copy.projectMembers}
+              overflowLabel={(n) => copy.moreMembers.replace('{n}', String(n))}
+              items={copy.memberNames.slice(0, 5).map((name, i) => ({
+                id: name,
+                name,
+                fallback: copy.memberInitials[i],
+              }))}
+            />
+          )),
+        },
+      ],
+    },
+  ],
+  progress: (copy) => [
+    {
+      title: 'size',
+      columns: sizes,
+      rows: [
+        {
+          label: 'value = 60',
+          cells: sizes.map((s) => (
+            <Progress key={s} size={s} value={60} aria-label={`${copy.uploadName} ${s}`} />
+          )),
+        },
+        {
+          label: 'indeterminate',
+          cells: sizes.map((s) => (
+            <Progress key={s} size={s} aria-label={`${copy.uploadName} ${s}`} />
+          )),
         },
       ],
     },
