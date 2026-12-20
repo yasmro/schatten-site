@@ -15,12 +15,12 @@ export const guidePages = [
     slug: 'layout',
     title: l('Layout', 'レイアウト'),
     summary: l(
-      'Rows, columns, grids and page width, in plain CSS with the spacing tokens.',
-      '横並び、縦並び、グリッド、ページの幅。素の CSS と余白のトークンで組む。',
+      'Rows, columns, grids and page width, with Box, Flex and Grid and with plain CSS on the spacing tokens.',
+      '横並び、縦並び、グリッド、ページの幅。Box・Flex・Grid と、余白のトークンを使った素の CSS で組む。',
     ),
     lead: l(
-      'Schatten ships no layout components. Arrange its components with your own CSS, and take every gap and padding from the <code>--spacing-*</code> tokens.',
-      'Schatten にレイアウト用のコンポーネントはない。コンポーネントは自分で書いた CSS で並べ、間隔と余白には <code>--spacing-*</code> のトークンを使う。',
+      'Box, Flex and Grid set padding, gaps and columns from the <code>--spacing-*</code> steps. For page width, breakpoints and anything they have no prop for, write your own CSS on the same tokens.',
+      'Box・Flex・Grid は、<code>--spacing-*</code> の段階で余白・間隔・列を決める。ページの幅、ブレークポイント、props にないものは、同じトークンを使って自分の CSS で書く。',
     ),
   },
   {
@@ -393,6 +393,27 @@ export const accessibilityPage = {
 // ---- Layout ---------------------------------------------------------------
 
 export const layoutPage = {
+  components: {
+    title: l('Box, Flex and Grid', 'Box・Flex・Grid'),
+    lead: l(
+      'Pass a spacing step to <code>padding</code> and <code>gap</code>: 0, 1, 2, 3, 4, 6, 8, 12 or 16. They stand for <code>--spacing-*</code>, so no margin or literal value is needed.',
+      '<code>padding</code> と <code>gap</code> には、0・1・2・3・4・6・8・12・16 の段階を渡す。<code>--spacing-*</code> のトークンに対応するので、margin や数値の直書きは要らない。',
+    ),
+    rules: [
+      l(
+        'Use <code>Flex</code> for a row or a column, and <code>Grid</code> for columns. <code>Grid</code> with <code>autoFit</code> changes the number of columns with the width, and needs no media query.',
+        '横並びと縦並びには <code>Flex</code>、列には <code>Grid</code> を使う。<code>Grid</code> の <code>autoFit</code> は幅に合わせて列の数を変えるので、メディアクエリーは要らない。',
+      ),
+      l(
+        'They have no reverse direction, no <code>order</code>, no <code>asChild</code> and no breakpoint props. For those, use the CSS below.',
+        '逆向きの方向、<code>order</code>、<code>asChild</code>、ブレークポイントの props はない。必要なときは、以下の CSS を使う。',
+      ),
+      l(
+        'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself and make every child an <code>&lt;li&gt;</code>.',
+        '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。',
+      ),
+    ],
+  },
   rows: {
     title: l('Rows', '横並び'),
     lead: l(
@@ -451,6 +472,10 @@ export const layoutPage = {
   },
   moreTitle: l('Related pages', '関連するページ'),
   more: [
+    {
+      href: 'components/flex/',
+      text: l('Flex, Grid and Box: props and parts', 'Flex・Grid・Box: props と構成'),
+    },
     {
       href: 'foundations/spacing/',
       text: l('Spacing: the scale and the recommended steps', '余白: 尺度と推奨する段階'),

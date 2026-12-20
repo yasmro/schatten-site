@@ -72,6 +72,35 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
         ja: '<code>src</code> の画像が読み込まれるまでと、読み込めなかったときに表示するイニシャル。画像が読み込まれると、イニシャルに代わって画像を表示する。',
       },
     },
+    {
+      id: 'status',
+      name: { en: 'Status dot', ja: '状態の点' },
+      api: 'status / statusLabel',
+      desc: {
+        en: 'Optional. A dot at the bottom-end corner, with a shape for each of <code>online</code>, <code>away</code>, <code>busy</code> and <code>offline</code>. <code>statusLabel</code> says what it means.',
+        ja: '省略できる。右下に重ねる点で、<code>online</code>・<code>away</code>・<code>busy</code>・<code>offline</code> ごとに形が違う。<code>statusLabel</code> で意味を伝える。',
+      },
+    },
+  ],
+  avatargroup: [
+    {
+      id: 'avatar',
+      name: { en: 'Avatar', ja: 'アバター' },
+      api: 'items',
+      desc: {
+        en: 'One Avatar for each item, overlapped. <code>name</code> is its accessible name, and <code>src</code> and <code>fallback</code> are the image and the initials.',
+        ja: '<code>items</code> の 1 件ごとに 1 つの Avatar を重ねる。<code>name</code> がアクセシブルネームで、<code>src</code> は画像、<code>fallback</code> はイニシャル。',
+      },
+    },
+    {
+      id: 'overflow',
+      name: { en: '“+N” chip', ja: '「+N」のチップ' },
+      api: 'max / formatCount / overflowLabel',
+      desc: {
+        en: 'Stands for the members beyond <code>max</code>. <code>formatCount</code> sets its text and <code>overflowLabel</code> its accessible name.',
+        ja: '<code>max</code> を超えたメンバーをまとめる。<code>formatCount</code> で表示する文字、<code>overflowLabel</code> でアクセシブルネームを決める。',
+      },
+    },
   ],
   badge: [
     {
@@ -99,6 +128,17 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'A word or two naming the status.',
         ja: '状態を表す短い語句。',
+      },
+    },
+  ],
+  box: [
+    {
+      id: 'container',
+      name: { en: 'Container', ja: '入れ物' },
+      api: 'padding / paddingX / paddingY / as',
+      desc: {
+        en: 'Sets padding from the spacing scale, on all sides or on one axis. <code>as</code> picks the element.',
+        ja: '余白の尺度から padding を決める。4 辺をそろえることも、軸ごとに分けることもできる。<code>as</code> で要素を選ぶ。',
       },
     },
   ],
@@ -656,6 +696,28 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  flex: [
+    {
+      id: 'container',
+      name: { en: 'Container', ja: '入れ物' },
+      api: 'direction / wrap / gap / align / justify',
+      desc: {
+        en: 'Lays its children out in a row or a column. <code>gap</code> sets the space between them, and <code>align</code> and <code>justify</code> place them.',
+        ja: '子を横または縦に並べる。<code>gap</code> で子の間隔を決め、<code>align</code> と <code>justify</code> で位置を揃える。',
+      },
+    },
+  ],
+  grid: [
+    {
+      id: 'container',
+      name: { en: 'Container', ja: '入れ物' },
+      api: 'columns / autoFit / gap / align',
+      desc: {
+        en: 'Lays its children out in columns. <code>columns</code> fixes the number, and <code>autoFit</code> follows the width.',
+        ja: '子を列に並べる。<code>columns</code> で列の数を固定し、<code>autoFit</code> で幅に合わせて列の数を変える。',
+      },
+    },
+  ],
   icon: [
     {
       id: 'glyph',
@@ -769,6 +831,17 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'Optional. Escape and a click outside also close the panel.',
         ja: '省略できる。Esc キーとパネルの外のクリックでも閉じる。',
+      },
+    },
+  ],
+  progress: [
+    {
+      id: 'bar',
+      name: { en: 'Bar and track', ja: 'バーとトラック' },
+      api: 'value / max / size',
+      desc: {
+        en: 'A native <code>&lt;progress&gt;</code>. The bar fills a faint track up to <code>value</code> out of <code>max</code>. <code>size</code> sets the thickness. Without <code>value</code>, the bar moves until the work finishes.',
+        ja: 'ブラウザ標準の <code>&lt;progress&gt;</code>。薄いトラックを、<code>max</code> のうち <code>value</code> までバーが塗る。<code>size</code> で太さを決める。<code>value</code> を省くと、作業が終わるまでバーが動き続ける。',
       },
     },
   ],

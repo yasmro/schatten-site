@@ -8,7 +8,9 @@ import {
   AccordionItem,
   AccordionTrigger,
   Avatar,
+  AvatarGroup,
   Badge,
+  Box,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -41,12 +43,15 @@ import {
   EmptyState,
   Field,
   FieldSet,
+  Flex,
+  Grid,
   Icon,
   Input,
   PageHeader,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  Progress,
   Radio,
   RadioGroup,
   Select,
@@ -85,6 +90,7 @@ import {
 import { Bell, Inbox, Plus, Search } from 'lucide-react'
 import { type MouseEvent, type ReactNode, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { layoutFrame } from './layoutFrame'
 
 function DialogDemo({ copy }: { copy: DemoCopy }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -168,12 +174,25 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       ))}
     </Accordion>
   ),
-  avatar: () => (
+  avatar: (copy) => (
     <>
       <Avatar size="sm" alt="Jane Doe" fallback="JD" />
       <Avatar size="md" alt="Jane Doe" fallback="JD" />
-      <Avatar size="lg" alt="Jane Doe" fallback="JD" />
+      <Avatar size="lg" alt="Jane Doe" fallback="JD" status="online" statusLabel={copy.online} />
     </>
+  ),
+  avatargroup: (copy) => (
+    <AvatarGroup
+      aria-label={copy.projectMembers}
+      size="lg"
+      max={4}
+      overflowLabel={(n) => copy.moreMembers.replace('{n}', String(n))}
+      items={copy.memberNames.map((name, i) => ({
+        id: name,
+        name,
+        fallback: copy.memberInitials[i],
+      }))}
+    />
   ),
   badge: (copy) => (
     <>
@@ -186,6 +205,11 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         {copy.delete}
       </Badge>
     </>
+  ),
+  box: (copy) => (
+    <Box padding={4} paddingY={2} style={layoutFrame}>
+      <Text>{copy.cardBody}</Text>
+    </Box>
   ),
   breadcrumb: (copy) => (
     <Breadcrumb aria-label={copy.breadcrumbName}>
@@ -316,6 +340,28 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       </Field>
     </FieldSet>
   ),
+  flex: (copy) => (
+    <Flex align="center" justify="between" gap={4} style={{ width: '100%' }}>
+      <Text as="span" variant="heading" size="lg">
+        {copy.projects}
+      </Text>
+      <Flex gap={2}>
+        <Button variant="secondary">{copy.cancel}</Button>
+        <Button>{copy.save}</Button>
+      </Flex>
+    </Flex>
+  ),
+  grid: () => (
+    <Grid autoFit="sm" gap={4} style={{ width: '100%' }}>
+      {['A', 'B', 'C', 'D'].map((name) => (
+        <Card key={name}>
+          <CardHeader>
+            <CardTitle>{name}</CardTitle>
+          </CardHeader>
+        </Card>
+      ))}
+    </Grid>
+  ),
   icon: () => (
     <>
       <Icon icon={Search} size="sm" />
@@ -368,6 +414,12 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         <Text size="sm">{copy.hint}</Text>
       </PopoverContent>
     </Popover>
+  ),
+  progress: (copy) => (
+    <Flex direction="column" gap={4} style={{ width: '100%' }}>
+      <Progress aria-label={copy.uploadName} value={60} />
+      <Progress aria-label={copy.uploadName} />
+    </Flex>
   ),
   radio: (copy) => (
     <Field label={copy.name}>

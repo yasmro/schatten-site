@@ -240,6 +240,14 @@ export interface DemoCopy {
   unread: string
   learnMore: string
   pageDescription: string
+  // AvatarGroup, Avatar status and Progress
+  memberNames: readonly string[]
+  memberInitials: readonly string[]
+  projectMembers: string
+  online: string
+  uploadName: string
+  /** Accessible name of the "+N" chip; `{n}` is replaced by the count. */
+  moreMembers: string
 }
 
 interface Strings {
@@ -401,6 +409,7 @@ export const ui: Record<Locale, Strings> = {
         display: 'Data display',
         navigation: 'Navigation',
         feedback: 'Feedback',
+        layout: 'Layout',
         overlay: 'Overlay',
       },
       storybookTitle: 'Storybook',
@@ -536,6 +545,20 @@ export const ui: Record<Locale, Strings> = {
         'Members can view and edit. Owners can also change billing and remove members. See the member settings for details.',
       learnMore: 'Learn more',
       pageDescription: 'Manage the members and notifications of this project.',
+      memberNames: [
+        'Jane Doe',
+        'Akira Kato',
+        'Yuki Ono',
+        'Mia Chen',
+        'Sam Lee',
+        'Ren Sato',
+        'Ana Silva',
+      ],
+      memberInitials: ['JD', 'AK', 'YO', 'MC', 'SL', 'RS', 'AS'],
+      projectMembers: 'Project members',
+      online: 'Online',
+      uploadName: 'Upload',
+      moreMembers: '{n} more members',
     },
   },
   ja: {
@@ -674,6 +697,7 @@ export const ui: Record<Locale, Strings> = {
         display: 'データ表示',
         navigation: 'ナビゲーション',
         feedback: 'フィードバック',
+        layout: 'レイアウト',
         overlay: 'オーバーレイ',
       },
       storybookTitle: 'Storybook',
@@ -808,6 +832,12 @@ export const ui: Record<Locale, Strings> = {
         'メンバーは閲覧と編集ができます。オーナーは請求の変更とメンバーの削除もできます。詳しくはメンバーの設定を見てください。',
       learnMore: '詳しく見る',
       pageDescription: 'このプロジェクトのメンバーと通知を管理します。',
+      memberNames: ['山田 花子', '加藤 明', '小野 雪', '陳 美亜', '李 三郎', '佐藤 蓮', '田中 愛'],
+      memberInitials: ['山', '加', '小', '陳', '李', '佐', '田'],
+      projectMembers: 'プロジェクトのメンバー',
+      online: 'オンライン',
+      uploadName: 'アップロード',
+      moreMembers: '他 {n} 人',
     },
   },
 }

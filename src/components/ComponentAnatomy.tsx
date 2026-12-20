@@ -12,7 +12,9 @@ import {
   AccordionItem,
   AccordionTrigger,
   Avatar,
+  AvatarGroup,
   Badge,
+  Box,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -35,9 +37,12 @@ import {
   EmptyState,
   Field,
   FieldSet,
+  Flex,
+  Grid,
   Icon,
   Input,
   PageHeader,
+  Progress,
   Radio,
   RadioGroup,
   Select,
@@ -81,6 +86,7 @@ import {
 import type { ReactNode } from 'react'
 import type { AnatomyPart } from '../i18n/anatomy'
 import type { DemoCopy } from '../i18n/ui'
+import { layoutFrame } from './layoutFrame'
 
 const DEMO_DATE = '2026-11-14'
 
@@ -134,10 +140,79 @@ const stages: Record<string, Stage> = {
     },
   },
   avatar: {
-    render: () => <Avatar size="lg" alt="" fallback="JD" />,
+    render: (copy) => (
+      <Avatar size="lg" alt="" fallback="JD" status="online" statusLabel={copy.online} />
+    ),
     targets: {
       frame: { sel: '.st-avatar', at: 0.1 },
       fallback: { sel: '.st-avatar__fallback', side: 'right' },
+      status: { sel: '.st-avatar__status', side: 'right' },
+    },
+  },
+  avatargroup: {
+    render: (copy) => (
+      <AvatarGroup
+        aria-label={copy.projectMembers}
+        size="lg"
+        max={3}
+        overflowLabel={(n) => copy.moreMembers.replace('{n}', String(n))}
+        items={copy.memberNames.map((name, i) => ({
+          id: name,
+          name,
+          fallback: copy.memberInitials[i],
+        }))}
+      />
+    ),
+    targets: {
+      avatar: { sel: '.st-avatar-group > .st-avatar:first-child', side: 'right' },
+      overflow: { sel: '.st-avatar-group > .st-avatar:last-child', side: 'right' },
+    },
+  },
+  box: {
+    render: (copy) => (
+      <Box padding={4} paddingY={2} style={layoutFrame}>
+        <Text>{copy.cardBody}</Text>
+      </Box>
+    ),
+    targets: {
+      container: { sel: '.st-box', side: 'right', frame: true },
+    },
+  },
+  flex: {
+    render: (copy) => (
+      <Flex align="center" gap={2} style={layoutFrame}>
+        <Button variant="secondary">{copy.cancel}</Button>
+        <Button>{copy.save}</Button>
+      </Flex>
+    ),
+    targets: {
+      container: { sel: '.st-flex', side: 'right', frame: true },
+    },
+  },
+  grid: {
+    render: () => (
+      <Grid columns={3} gap={2} style={layoutFrame}>
+        {['A', 'B', 'C'].map((name) => (
+          <Card key={name}>
+            <CardHeader>
+              <CardTitle>{name}</CardTitle>
+            </CardHeader>
+          </Card>
+        ))}
+      </Grid>
+    ),
+    targets: {
+      container: { sel: '.st-grid', side: 'right', frame: true },
+    },
+  },
+  progress: {
+    render: (copy) => (
+      <div className="mock__narrow">
+        <Progress size="lg" aria-label={copy.uploadName} value={60} />
+      </div>
+    ),
+    targets: {
+      bar: { sel: '.st-progress', side: 'right' },
     },
   },
   badge: {
