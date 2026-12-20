@@ -7,10 +7,10 @@ Published at https://yasmro.github.io/schatten-site/.
 
 ## How it relates to the library
 
-| Surface | Lives in | Tracks |
-|---|---|---|
-| This site | `yasmro/schatten-site` (here) | the **npm release** — `@yasmro/schatten` in `package.json` |
-| Storybook (behaviour verification and tests) | `yasmro/schatten` | the library's `develop` branch |
+| Surface                                      | Lives in                      | Tracks                                                     |
+| -------------------------------------------- | ----------------------------- | ---------------------------------------------------------- |
+| This site                                    | `yasmro/schatten-site` (here) | the **npm release** — `@yasmro/schatten` in `package.json` |
+| Storybook (behaviour verification and tests) | `yasmro/schatten`             | the library's `develop` branch                             |
 
 The site has no workspace link to the library source. It installs `@yasmro/schatten` from
 npm like any consumer, so it can only describe what is published. The `/components` list is
