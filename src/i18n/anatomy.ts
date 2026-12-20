@@ -72,6 +72,35 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
         ja: '<code>src</code> の画像が読み込まれるまでと、読み込めなかったときに表示するイニシャル。画像が読み込まれると、イニシャルに代わって画像を表示する。',
       },
     },
+    {
+      id: 'status',
+      name: { en: 'Status dot', ja: '状態の点' },
+      api: 'status / statusLabel',
+      desc: {
+        en: 'Optional. A dot at the bottom-end corner, with a shape for each of <code>online</code>, <code>away</code>, <code>busy</code> and <code>offline</code>. <code>statusLabel</code> says what it means.',
+        ja: '省略できる。右下に重ねる点で、<code>online</code>・<code>away</code>・<code>busy</code>・<code>offline</code> ごとに形が違う。<code>statusLabel</code> で意味を伝える。',
+      },
+    },
+  ],
+  avatargroup: [
+    {
+      id: 'avatar',
+      name: { en: 'Avatar', ja: 'アバター' },
+      api: 'items',
+      desc: {
+        en: 'One Avatar for each item, overlapped. <code>name</code> is its accessible name, and <code>src</code> and <code>fallback</code> are the image and the initials.',
+        ja: '<code>items</code> の 1 件ごとに 1 つの Avatar を重ねる。<code>name</code> がアクセシブルネームで、<code>src</code> は画像、<code>fallback</code> はイニシャル。',
+      },
+    },
+    {
+      id: 'overflow',
+      name: { en: '“+N” chip', ja: '「+N」のチップ' },
+      api: 'max / formatCount / overflowLabel',
+      desc: {
+        en: 'Stands for the members beyond <code>max</code>. <code>formatCount</code> sets its text and <code>overflowLabel</code> its accessible name.',
+        ja: '<code>max</code> を超えたメンバーをまとめる。<code>formatCount</code> で表示する文字、<code>overflowLabel</code> でアクセシブルネームを決める。',
+      },
+    },
   ],
   badge: [
     {
@@ -99,6 +128,45 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'A word or two naming the status.',
         ja: '状態を表す短い語句。',
+      },
+    },
+  ],
+  box: [
+    {
+      id: 'container',
+      name: { en: 'Container', ja: '入れ物' },
+      api: 'padding / paddingX / paddingY / as',
+      desc: {
+        en: 'Sets padding from the spacing scale, on all sides or on one axis. <code>as</code> picks the element.',
+        ja: '余白の尺度から padding を決める。4 辺をそろえることも、軸ごとに分けることもできる。<code>as</code> で要素を選ぶ。',
+      },
+    },
+  ],
+  breadcrumb: [
+    {
+      id: 'link',
+      name: { en: 'Link', ja: 'リンク' },
+      api: '<BreadcrumbLink href>',
+      desc: {
+        en: 'A link to a page above the current one.',
+        ja: '現在のページより上の階層へのリンク。',
+      },
+    },
+    {
+      id: 'separator',
+      name: { en: 'Separator', ja: '区切り' },
+      desc: {
+        en: 'A slanted line between the levels, drawn by CSS.',
+        ja: '階層の間の斜めの線。CSS が描く。',
+      },
+    },
+    {
+      id: 'page',
+      name: { en: 'Current page', ja: '現在のページ' },
+      api: '<BreadcrumbPage>',
+      desc: {
+        en: 'The last level. It is text, not a link.',
+        ja: '最後の階層。リンクではなくテキスト。',
       },
     },
   ],
@@ -558,8 +626,8 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       name: { en: 'Required marker', ja: '必須の印' },
       api: 'required',
       desc: {
-        en: 'Shown with <code>required</code>, which also sets <code>aria-required</code> on the control.',
-        ja: '<code>required</code> を付けると表示する。コントロールには <code>aria-required</code> が付く。',
+        en: 'Shown with <code>required</code>, which also sets <code>aria-required</code> on the control. <code>requiredLabel</code> replaces it with a Badge.',
+        ja: '<code>required</code> を付けると表示する。コントロールには <code>aria-required</code> が付く。<code>requiredLabel</code> を渡すと、Badge に替わる。',
       },
     },
     {
@@ -628,6 +696,28 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  flex: [
+    {
+      id: 'container',
+      name: { en: 'Container', ja: '入れ物' },
+      api: 'direction / wrap / gap / align / justify',
+      desc: {
+        en: 'Lays its children out in a row or a column. <code>gap</code> sets the space between them, and <code>align</code> and <code>justify</code> place them.',
+        ja: '子を横または縦に並べる。<code>gap</code> で子の間隔を決め、<code>align</code> と <code>justify</code> で位置を揃える。',
+      },
+    },
+  ],
+  grid: [
+    {
+      id: 'container',
+      name: { en: 'Container', ja: '入れ物' },
+      api: 'columns / autoFit / gap / align',
+      desc: {
+        en: 'Lays its children out in columns. <code>columns</code> fixes the number, and <code>autoFit</code> follows the width.',
+        ja: '子を列に並べる。<code>columns</code> で列の数を固定し、<code>autoFit</code> で幅に合わせて列の数を変える。',
+      },
+    },
+  ],
   icon: [
     {
       id: 'glyph',
@@ -677,6 +767,44 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  pageheader: [
+    {
+      id: 'breadcrumb',
+      name: { en: 'Breadcrumb', ja: 'パンくずリスト' },
+      api: 'breadcrumb',
+      desc: {
+        en: 'Optional. Pass a <code>Breadcrumb</code>. It comes before the title.',
+        ja: '省略できる。<code>Breadcrumb</code> を渡す。タイトルより前に置かれる。',
+      },
+    },
+    {
+      id: 'title',
+      name: { en: 'Title', ja: 'タイトル' },
+      api: 'title / headingLevel',
+      desc: {
+        en: 'Names the page. <code>headingLevel</code> sets the heading element, <code>h1</code> by default.',
+        ja: 'ページの名前を書く。<code>headingLevel</code> で見出しのレベルを決める。標準は <code>h1</code>。',
+      },
+    },
+    {
+      id: 'description',
+      name: { en: 'Description', ja: '説明' },
+      api: 'description',
+      desc: {
+        en: 'Optional. Says what the page is for.',
+        ja: '省略できる。このページで何ができるかを書く。',
+      },
+    },
+    {
+      id: 'actions',
+      name: { en: 'Actions', ja: 'アクション' },
+      api: 'actions',
+      desc: {
+        en: 'Optional. Buttons for the whole page, at the right of the title. They move below it on a narrow screen.',
+        ja: '省略できる。ページ全体への操作のボタンを、タイトルの右側に置く。幅が狭い画面では下に移る。',
+      },
+    },
+  ],
   popover: [
     {
       id: 'trigger',
@@ -703,6 +831,17 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'Optional. Escape and a click outside also close the panel.',
         ja: '省略できる。Esc キーとパネルの外のクリックでも閉じる。',
+      },
+    },
+  ],
+  progress: [
+    {
+      id: 'bar',
+      name: { en: 'Bar and track', ja: 'バーとトラック' },
+      api: 'value / max / size',
+      desc: {
+        en: 'A native <code>&lt;progress&gt;</code>. The bar fills a faint track up to <code>value</code> out of <code>max</code>. <code>size</code> sets the thickness. Without <code>value</code>, the bar moves until the work finishes.',
+        ja: 'ブラウザ標準の <code>&lt;progress&gt;</code>。薄いトラックを、<code>max</code> のうち <code>value</code> までバーが塗る。<code>size</code> で太さを決める。<code>value</code> を省くと、作業が終わるまでバーが動き続ける。',
       },
     },
   ],
@@ -789,6 +928,62 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'A horizontal or vertical rule. With <code>decorative={false}</code> screen readers announce it as a separator.',
         ja: '水平か垂直の線。<code>decorative={false}</code> にすると、区切りとして読み上げられる。',
+      },
+    },
+  ],
+  sidebar: [
+    {
+      id: 'group',
+      name: { en: 'Group', ja: 'グループ' },
+      api: '<SidebarGroup>',
+      desc: {
+        en: 'One list of links.',
+        ja: 'リンクの一覧1つ分。',
+      },
+    },
+    {
+      id: 'label',
+      name: { en: 'Group label', ja: 'グループのラベル' },
+      api: 'label',
+      desc: {
+        en: 'Optional. Names the list. It is not a heading element.',
+        ja: '省略できる。一覧の名前になる。見出し要素にはならない。',
+      },
+    },
+    {
+      id: 'icon',
+      name: { en: 'Icon', ja: 'アイコン' },
+      api: 'icon',
+      desc: {
+        en: 'Optional. A Lucide icon before the label.',
+        ja: '省略できる。ラベルの前に置く Lucide のアイコン。',
+      },
+    },
+    {
+      id: 'current',
+      name: { en: 'Current page', ja: '現在のページ' },
+      api: 'aria-current="page"',
+      desc: {
+        en: 'The link to the current page. The attribute adds the bar, the background and the heavier weight.',
+        ja: '現在のページへのリンク。この属性で、左端の線・背景・太字が付く。',
+      },
+    },
+    {
+      id: 'count',
+      name: { en: 'Count', ja: '件数' },
+      api: 'notificationCount',
+      desc: {
+        en: 'Optional. A number on the right. Nothing is shown for <code>0</code>.',
+        ja: '省略できる。右側に出す件数。<code>0</code> のときは何も表示しない。',
+      },
+    },
+    {
+      id: 'dot',
+      name: { en: 'Dot', ja: 'ドット' },
+      api: 'hasDot, dotLabel',
+      desc: {
+        en: 'Optional. Shows that something is new, without a number. <code>dotLabel</code> says what it means.',
+        ja: '省略できる。新しいものがあることを、件数なしで示す。意味は <code>dotLabel</code> に書く。',
       },
     },
   ],
@@ -993,6 +1188,15 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       desc: {
         en: 'Optional. One button, such as Undo. Without an action, a close button takes this place.',
         ja: '省略できる。「元に戻す」などのボタンを1つ置く。アクションがないときは、ここに閉じるボタンが入る。',
+      },
+    },
+    {
+      id: 'timer',
+      name: { en: 'Time left', ja: '残り時間' },
+      api: '<Toaster showTimer>',
+      desc: {
+        en: 'Shrinks until the toast closes. Not shown on a toast that does not close on its own.',
+        ja: 'Toast が閉じるまで縮んでいく。自動で閉じない Toast には表示しない。',
       },
     },
   ],

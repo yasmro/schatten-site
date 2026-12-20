@@ -2,7 +2,7 @@
 // package. No source checkout, no workspace link — if it is not published, the
 // site cannot see it.
 //
-// Plain .mjs on purpose: scripts/check-storybook-links.mjs runs under bare
+// Plain .mjs on purpose: scripts/check-links.mjs runs under bare
 // Node and must derive the SAME component list the pages render.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -80,6 +80,18 @@ export async function listComponents() {
       `@yasmro/schatten ships css/${slug}.css but exports no matching lv1 / lv2 component — the package layout changed; update src/lib/library.mjs`,
     )
   })
+}
+
+/**
+ * A component's source directory on GitHub, at the tag of the installed
+ * release, so the code matches the version the page describes.
+ *
+ * @param {string} name
+ * @param {'lv1' | 'lv2'} level
+ * @returns {string}
+ */
+export function componentSourceUrl(name, level) {
+  return `https://github.com/yasmro/schatten/tree/v${libraryVersion()}/src/components/${level}/${name}`
 }
 
 /**
@@ -331,4 +343,17 @@ export function componentPrimitiveRefs(primitives) {
         .filter((name) => names.has(name))
         .map((name) => `${f}: ${name}`),
     )
+}
+
+/**
+ * Public CSS variables of the `st-backdrop` classes, from the manifest.
+ * `listTokens` leaves `--st-*` out, so the Backdrop page reads them here.
+ *
+ * @returns {string[]}
+ */
+export function listBackdropVariables() {
+  const manifest = JSON.parse(readFileSync(join(distDir(), 'schatten.manifest.json'), 'utf8'))
+  return manifest.cssVariables.filter((/** @type {string} */ name) =>
+    name.startsWith('--st-backdrop-'),
+  )
 }

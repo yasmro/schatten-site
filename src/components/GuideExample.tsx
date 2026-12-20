@@ -14,6 +14,11 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -38,6 +43,10 @@ import {
   Select,
   SelectTrigger,
   SelectValue,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -93,6 +102,24 @@ function weekdays(locale: string) {
   const format = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' })
   // 2026-11-16 is a Monday.
   return Array.from({ length: 7 }, (_, i) => format.format(Date.UTC(2026, 10, 16 + i)))
+}
+
+function settingsMenu(copy: DemoCopy, marksCurrent: boolean) {
+  return (
+    <Sidebar aria-label={copy.sidebarName} className="mock__narrow">
+      <SidebarGroup label={copy.settings}>
+        <SidebarItem>
+          <SidebarLink label={copy.tabA} aria-current={marksCurrent ? 'page' : undefined} />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink label={copy.tabB} />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink label={copy.notifications} />
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  )
 }
 
 function deleteDialog(copy: DemoCopy, action: string) {
@@ -169,6 +196,34 @@ function fileList(copy: DemoCopy, parent: boolean | 'indeterminate') {
 }
 
 const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> = {
+  'breadcrumb-current': {
+    do: (copy) => (
+      <Breadcrumb aria-label={copy.breadcrumbName}>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink>{copy.projects}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+    dont: (copy) => (
+      <Breadcrumb aria-label={copy.breadcrumbName}>
+        <BreadcrumbList>
+          {[copy.navHome, copy.projects, copy.settings].map((label) => (
+            <BreadcrumbItem key={label}>
+              <BreadcrumbLink>{label}</BreadcrumbLink>
+            </BreadcrumbItem>
+          ))}
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+  },
   'button-priority': {
     do: (copy) => (
       <>
@@ -485,6 +540,10 @@ const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> =
         </SelectTrigger>
       </Select>
     ),
+  },
+  'sidebar-current': {
+    do: (copy) => settingsMenu(copy, true),
+    dont: (copy) => settingsMenu(copy, false),
   },
   'skeleton-shape': {
     do: (copy) =>

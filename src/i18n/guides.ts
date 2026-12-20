@@ -14,6 +14,7 @@ export type Localized = Record<Locale, string>
 
 /** Do / Don't panel, rendered from real components in GuideExample.tsx. */
 export type ExampleId =
+  | 'breadcrumb-current'
   | 'button-priority'
   | 'button-destructive'
   | 'badge-tone'
@@ -36,6 +37,7 @@ export type ExampleId =
   | 'input-unit'
   | 'radio-many'
   | 'select-label'
+  | 'sidebar-current'
   | 'skeleton-shape'
   | 'spinner-button'
   | 'switch-label'
@@ -50,7 +52,14 @@ export interface GuideSection {
   example?: ExampleId
 }
 
-export type CategoryId = 'action' | 'form' | 'display' | 'navigation' | 'feedback' | 'overlay'
+export type CategoryId =
+  | 'layout'
+  | 'action'
+  | 'form'
+  | 'display'
+  | 'navigation'
+  | 'feedback'
+  | 'overlay'
 
 export interface ComponentGuide {
   category: CategoryId
@@ -62,6 +71,7 @@ export interface ComponentGuide {
 
 /** Display order of the /components index. */
 export const categoryOrder: readonly CategoryId[] = [
+  'layout',
   'action',
   'form',
   'display',
@@ -152,6 +162,89 @@ export const guides: Record<string, ComponentGuide> = {
         ],
         example: 'avatar-fallback',
       },
+      {
+        title: { en: 'Status dot', ja: '状態の点' },
+        rules: [
+          {
+            en: '<code>status</code> draws a presence dot at the bottom-end corner: <code>online</code>, <code>away</code>, <code>busy</code> or <code>offline</code>. Each value has its own shape, so colour is not the only signal.',
+            ja: '<code>status</code> は右下に状態の点を重ねる。値は <code>online</code>・<code>away</code>・<code>busy</code>・<code>offline</code> の 4 つ。値ごとに形が違うので、色だけで伝えることにはならない。',
+          },
+          {
+            en: 'Pass <code>statusLabel</code> with it, in the language of the page. A dot carries no text, so this is all assistive technology gets, and Schatten embeds no wording. The type does not enforce it. Without it, the dot is hidden from assistive technology and development warns.',
+            ja: '<code>status</code> と一緒に、ページの言語で <code>statusLabel</code> を渡す。点には文字がなく、支援技術に伝わるのはこの文言だけで、Schatten は文言を持たない。型では必須にしていない。渡さないと、点は支援技術から隠れ、開発時に警告が出る。',
+          },
+        ],
+      },
+    ],
+  },
+  avatargroup: {
+    category: 'display',
+    summary: {
+      en: 'Avatars laid out in an overlapping row, with the members beyond a limit folded into a “+N” chip.',
+      ja: 'アバターを重ねて並べ、上限を超えた分を「+N」のチップにまとめる。',
+    },
+    usage: `import { AvatarGroup } from '@yasmro/schatten'
+
+<AvatarGroup
+  aria-label="Project members"
+  max={4}
+  items={[
+    { name: 'Jane Doe', fallback: 'JD' },
+    { name: 'Akira Kato', src: '/users/ak.png', fallback: 'AK' },
+  ]}
+/>`,
+    sections: [
+      {
+        title: { en: 'Name and members', ja: '名前とメンバー' },
+        rules: [
+          {
+            en: 'The root is <code>role="group"</code>. Name it with <code>aria-label</code> or <code>aria-labelledby</code>, such as “Project members”.',
+            ja: '根の要素は <code>role="group"</code> になる。<code>aria-label</code> か <code>aria-labelledby</code> で、「プロジェクトのメンバー」のように名前を付ける。',
+          },
+          {
+            en: 'Each item takes <code>name</code>, <code>src</code> and <code>fallback</code>. <code>name</code> is the avatar’s accessible name. The initials in <code>fallback</code> are not made from <code>name</code>, so pass them yourself.',
+            ja: '各要素には <code>name</code>・<code>src</code>・<code>fallback</code> を渡す。<code>name</code> は Avatar のアクセシブルネームになる。<code>fallback</code> のイニシャルは <code>name</code> から作られないので、自分で渡す。',
+          },
+          {
+            en: 'Pass <code>id</code> in each item, so the same member keeps the same element when the list is reordered.',
+            ja: '並び順が変わっても同じメンバーが同じ要素のままになるよう、各要素に <code>id</code> を渡す。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Limit and “+N” chip', ja: '上限と「+N」のチップ' },
+        rules: [
+          {
+            en: '<code>max</code> is the most avatars to show. The chip is not counted. The row does not wrap, so pass <code>max</code> on a narrow screen: 12 <code>lg</code> avatars are 444px wide.',
+            ja: '<code>max</code> は表示するアバターの上限で、チップは数えない。行は折り返さないので、狭い画面では <code>max</code> を渡す。<code>lg</code> のアバター 12 個は 444px の幅になる。',
+          },
+          {
+            en: 'The chip reads “+N”, and “99+” from 100 up. Change the text with <code>formatCount</code> and the name read aloud with <code>overflowLabel</code>, which carries the exact number.',
+            ja: 'チップは「+N」と表示し、100 以上は「99+」になる。表示する文字は <code>formatCount</code>、読み上げる名前は <code>overflowLabel</code> で変える。正確な人数は <code>overflowLabel</code> に入る。',
+          },
+          {
+            en: 'The names of the folded members are not read out, only their count.',
+            ja: '折りたたんだメンバーの名前は読み上げられず、人数だけが伝わる。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Limits', ja: '制約' },
+        rules: [
+          {
+            en: 'Nothing in it takes focus. When each member needs a link or a Tooltip, build the row yourself.',
+            ja: '中にフォーカスできるものはない。メンバーごとにリンクや Tooltip が要るときは、自分で並べて組む。',
+          },
+          {
+            en: 'The 2px ring between avatars is a <code>box-shadow</code> outside the box, so it also shows around the first avatar. Inside a parent with <code>overflow: hidden</code>, leave a margin.',
+            ja: 'アバターの間の 2px のリングは、枠の外にある <code>box-shadow</code> なので、先頭のアバターの周りにも出る。<code>overflow: hidden</code> の親の中では、余白を空ける。',
+          },
+          {
+            en: 'AvatarGroup is lv2 and ships for React only. Without React, compose the <code>.st-avatar</code> classes directly.',
+            ja: 'AvatarGroup は lv2 で、React 専用。React を使わないときは、<code>.st-avatar</code> のクラスを直接組み合わせる。',
+          },
+        ],
+      },
     ],
   },
   badge: {
@@ -188,6 +281,102 @@ export const guides: Record<string, ComponentGuide> = {
           {
             en: 'Start from <code>subtle</code>, which suits list rows and status tags. Use <code>solid</code> only for a label that must stand out.',
             ja: '一覧の行やステータスには、標準の <code>subtle</code> を使う。<code>solid</code> は特に目立たせたいラベルに限る。',
+          },
+        ],
+      },
+    ],
+  },
+  box: {
+    category: 'layout',
+    summary: {
+      en: 'A container that sets padding from the spacing scale. It has no role of its own.',
+      ja: '余白の尺度から padding を決める入れ物。自分の role は持たない。',
+    },
+    usage: `import { Box } from '@yasmro/schatten'
+
+<Box padding={4} paddingY={2}>…</Box>`,
+    sections: [
+      {
+        title: { en: 'Padding', ja: '余白' },
+        rules: [
+          {
+            en: '<code>padding</code>, <code>paddingX</code> and <code>paddingY</code> take a spacing step: 0, 1, 2, 3, 4, 6, 8, 12 or 16. They stand for <code>--spacing-*</code>.',
+            ja: '<code>padding</code>・<code>paddingX</code>・<code>paddingY</code> には、0・1・2・3・4・6・8・12・16 の段階を渡す。<code>--spacing-*</code> のトークンに対応する。',
+          },
+          {
+            en: '<code>paddingX</code> and <code>paddingY</code> win over <code>padding</code> on their own axis. When none is set, no class is added.',
+            ja: '<code>paddingX</code> と <code>paddingY</code> は、それぞれの軸で <code>padding</code> より優先する。どれも渡さないときは、クラスを付けない。',
+          },
+          {
+            en: 'Box sets no margin, background or border. Use Card for a surface.',
+            ja: 'Box は margin・背景・罫線を付けない。面が要るときは Card を使う。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Element and semantics', ja: '要素と意味' },
+        rules: [
+          {
+            en: '<code>as</code> takes <code>div</code>, <code>span</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>nav</code>, <code>ul</code> or <code>ol</code>. To give another element the same look, put the class from <code>boxVariants()</code> on it.',
+            ja: '<code>as</code> には <code>div</code>・<code>span</code>・<code>section</code>・<code>article</code>・<code>aside</code>・<code>nav</code>・<code>ul</code>・<code>ol</code> を指定できる。ほかの要素に同じ見た目を付けるときは、その要素に <code>boxVariants()</code> が返すクラスを付ける。',
+          },
+          {
+            en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself, and make every child an <code>&lt;li&gt;</code>. The preflight removes <code>list-style</code>, and Safari (VoiceOver) then drops the list semantics.',
+            ja: '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。preflight が <code>list-style</code> を外すので、Safari（VoiceOver）では一覧の意味が消える。',
+          },
+          {
+            en: '<code>as="section"</code> is a landmark only when it has <code>aria-label</code> or <code>aria-labelledby</code>. <code>as="nav"</code> needs an <code>aria-label</code> when the page has more than one navigation.',
+            ja: '<code>as="section"</code> は、<code>aria-label</code> か <code>aria-labelledby</code> があるときだけランドマークになる。<code>as="nav"</code> は、ページにナビゲーションが複数あるとき <code>aria-label</code> が要る。',
+          },
+        ],
+      },
+    ],
+  },
+  breadcrumb: {
+    category: 'navigation',
+    summary: {
+      en: 'Links from the top of the site down to the current page.',
+      ja: 'サイトの最上位から現在のページまでの階層を、リンクで示す。',
+    },
+    usage: `import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '@yasmro/schatten'
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbPage>Settings</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+    sections: [
+      {
+        title: { en: 'Levels', ja: '階層' },
+        rules: [
+          {
+            en: 'List the levels from the top of the site, and put the current page last with <code>BreadcrumbPage</code>.',
+            ja: 'サイトの最上位から順に並べ、最後に現在のページを <code>BreadcrumbPage</code> で置く。',
+          },
+          {
+            en: 'Do not write separators in the markup. CSS draws them between the items.',
+            ja: '区切りの記号はマークアップに書かない。項目の間に CSS が描く。',
+          },
+        ],
+        example: 'breadcrumb-current',
+      },
+      {
+        title: { en: 'Router links', ja: 'ルーターのリンク' },
+        rules: [
+          {
+            en: 'To use your router’s link, put it in <code>BreadcrumbItem</code> and give it the class from <code>breadcrumbLinkVariants()</code> in <code>@yasmro/schatten/variants</code>.',
+            ja: 'ルーターのリンクを使うときは、<code>BreadcrumbItem</code> の中に置き、<code>@yasmro/schatten/variants</code> の <code>breadcrumbLinkVariants()</code> が返すクラスを付ける。',
           },
         ],
       },
@@ -695,6 +884,27 @@ import { Inbox } from 'lucide-react'
         ],
         example: 'field-error',
       },
+      {
+        title: { en: 'Required and optional', ja: '必須と任意' },
+        rules: [
+          {
+            en: 'With <code>required</code> alone, the label shows <code>*</code>. To say it in words, add <code>requiredLabel="Required"</code>: a red Badge replaces the <code>*</code>.',
+            ja: '<code>required</code> だけなら、ラベルに <code>*</code> が付く。言葉で示すときは <code>requiredLabel="必須"</code> を足す。<code>*</code> の代わりに、赤い Badge が出る。',
+          },
+          {
+            en: '<code>optionalLabel="Optional"</code> puts a neutral Badge on a Field without <code>required</code>.',
+            ja: '<code>optionalLabel="任意"</code> を渡すと、<code>required</code> のない Field に無彩色の Badge が出る。',
+          },
+          {
+            en: 'Within one form, mark either the required fields or the optional ones, whichever are fewer. When you mark the optional ones, set <code>required</code> on the required controls themselves: on the Field, it would add the <code>*</code>.',
+            ja: '1つのフォームでは、必須と任意のうち数の少ないほうだけに印を付ける。任意に印を付けるときは、必須の <code>required</code> を Field ではなくコントロールに付ける。Field に付けると <code>*</code> が出るためだ。',
+          },
+          {
+            en: 'With the per-component CSS, load <code>css/badge</code> as well as <code>css/field</code>. The two Badges are styled by it.',
+            ja: 'コンポーネント別の CSS を読み込むときは、<code>css/field</code> に加えて <code>css/badge</code> も読み込む。2つの Badge の見た目は <code>css/badge</code> にある。',
+          },
+        ],
+      },
     ],
   },
   fieldset: {
@@ -727,6 +937,134 @@ import { Inbox } from 'lucide-react'
           },
         ],
         example: 'fieldset-legend',
+      },
+    ],
+  },
+  flex: {
+    category: 'layout',
+    summary: {
+      en: 'A flex container whose direction, gap, alignment and wrapping are props.',
+      ja: '方向・間隔・揃え・折り返しを props で決める flex の入れ物。',
+    },
+    usage: `import { Button, Flex } from '@yasmro/schatten'
+
+<Flex direction="column" gap={4}>
+  <Button>Save</Button>
+  <Button variant="secondary">Cancel</Button>
+</Flex>`,
+    sections: [
+      {
+        title: { en: 'Direction and gap', ja: '方向と間隔' },
+        rules: [
+          {
+            en: '<code>direction</code> is <code>row</code> or <code>column</code>. There is no reverse value: it would split the visual order from the DOM and focus order (WCAG 1.3.2, 2.4.3).',
+            ja: '<code>direction</code> は <code>row</code> か <code>column</code>。逆向きの値はない。見た目の順序と、DOM とフォーカスの順序が分かれてしまうためである（WCAG 1.3.2、2.4.3）。',
+          },
+          {
+            en: '<code>gap</code> takes a spacing step: 0, 1, 2, 3, 4, 6, 8, 12 or 16. Do not put margins on the children.',
+            ja: '<code>gap</code> には、0・1・2・3・4・6・8・12・16 の段階を渡す。子に margin は付けない。',
+          },
+          {
+            en: '<code>wrap</code> lets the children go onto the next line when the width runs out. <code>inline</code> renders <code>inline-flex</code>.',
+            ja: '<code>wrap</code> を付けると、幅が足りないときに子が次の行へ移る。<code>inline</code> を付けると <code>inline-flex</code> で描画する。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Alignment', ja: '揃え' },
+        rules: [
+          {
+            en: '<code>align</code> is the cross-axis alignment, CSS <code>align-items</code>, not <code>text-align</code>. It takes <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code> or <code>baseline</code>.',
+            ja: '<code>align</code> は交差軸の揃えで、CSS の <code>align-items</code> にあたる。<code>text-align</code> ではない。<code>start</code>・<code>center</code>・<code>end</code>・<code>stretch</code>・<code>baseline</code> を渡せる。',
+          },
+          {
+            en: '<code>justify</code> is the main-axis distribution, CSS <code>justify-content</code>. It takes <code>start</code>, <code>center</code>, <code>end</code> or <code>between</code>.',
+            ja: '<code>justify</code> は主軸の配置で、CSS の <code>justify-content</code> にあたる。<code>start</code>・<code>center</code>・<code>end</code>・<code>between</code> を渡せる。',
+          },
+          {
+            en: 'There is no prop for <code>order</code>, <code>asChild</code> or a breakpoint. For those, write your own CSS.',
+            ja: '<code>order</code>・<code>asChild</code>・ブレークポイントの props はない。必要なときは、自分の CSS で書く。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Element and semantics', ja: '要素と意味' },
+        rules: [
+          {
+            en: '<code>as</code> takes <code>div</code>, <code>span</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>nav</code>, <code>ul</code> or <code>ol</code>. To give another element the same look, put the class from <code>flexVariants()</code> on it.',
+            ja: '<code>as</code> には <code>div</code>・<code>span</code>・<code>section</code>・<code>article</code>・<code>aside</code>・<code>nav</code>・<code>ul</code>・<code>ol</code> を指定できる。ほかの要素に同じ見た目を付けるときは、その要素に <code>flexVariants()</code> が返すクラスを付ける。',
+          },
+          {
+            en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself, and make every child an <code>&lt;li&gt;</code>. The preflight removes <code>list-style</code>, and Safari (VoiceOver) then drops the list semantics.',
+            ja: '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。preflight が <code>list-style</code> を外すので、Safari（VoiceOver）では一覧の意味が消える。',
+          },
+          {
+            en: '<code>as="section"</code> is a landmark only when it has <code>aria-label</code> or <code>aria-labelledby</code>. <code>as="nav"</code> needs an <code>aria-label</code> when the page has more than one navigation.',
+            ja: '<code>as="section"</code> は、<code>aria-label</code> か <code>aria-labelledby</code> があるときだけランドマークになる。<code>as="nav"</code> は、ページにナビゲーションが複数あるとき <code>aria-label</code> が要る。',
+          },
+        ],
+      },
+    ],
+  },
+  grid: {
+    category: 'layout',
+    summary: {
+      en: 'A grid container whose columns, gap and alignment are props.',
+      ja: '列・間隔・揃えを props で決める grid の入れ物。',
+    },
+    usage: `import { Card, Grid } from '@yasmro/schatten'
+
+<Grid autoFit="md" gap={4}>
+  <Card>…</Card>
+  <Card>…</Card>
+</Grid>`,
+    sections: [
+      {
+        title: { en: 'Columns', ja: '列' },
+        rules: [
+          {
+            en: '<code>columns</code> is a fixed number of equal columns: 1, 2, 3, 4, 6 or 12. For another number, write <code>style={{ gridTemplateColumns }}</code>.',
+            ja: '<code>columns</code> は同じ幅の列の数で、1・2・3・4・6・12 のどれか。ほかの数にするときは、<code>style={{ gridTemplateColumns }}</code> を自分で書く。',
+          },
+          {
+            en: '<code>autoFit</code> fits as many columns as the container allows, each at least <code>sm</code> 12rem, <code>md</code> 16rem, <code>lg</code> 20rem or <code>xl</code> 28rem wide, and stretches them to fill the row. The grid reflows as its container resizes, with no breakpoint.',
+            ja: '<code>autoFit</code> は、入れ物に収まる数だけ列を並べ、行いっぱいに広げる。列の最小の幅は <code>sm</code> が 12rem、<code>md</code> が 16rem、<code>lg</code> が 20rem、<code>xl</code> が 28rem。ブレークポイントなしで、入れ物の幅に合わせて列の数が変わる。',
+          },
+          {
+            en: '<code>autoFit</code> wins over <code>columns</code>. With few items, the columns grow to fill the row.',
+            ja: '<code>autoFit</code> は <code>columns</code> より優先する。要素が少ないときは、列が広がって行を埋める。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Gap and alignment', ja: '間隔と揃え' },
+        rules: [
+          {
+            en: '<code>gap</code> takes a spacing step: 0, 1, 2, 3, 4, 6, 8, 12 or 16, for rows and columns alike.',
+            ja: '<code>gap</code> には、0・1・2・3・4・6・8・12・16 の段階を渡す。行の間隔にも列の間隔にも使われる。',
+          },
+          {
+            en: '<code>align</code> is how an item sits in its cell, CSS <code>align-items</code>, not <code>text-align</code>. It takes <code>start</code>, <code>center</code>, <code>end</code> or <code>stretch</code>.',
+            ja: '<code>align</code> は要素がセルの中のどこに寄るかで、CSS の <code>align-items</code> にあたる。<code>text-align</code> ではない。<code>start</code>・<code>center</code>・<code>end</code>・<code>stretch</code> を渡せる。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Element and semantics', ja: '要素と意味' },
+        rules: [
+          {
+            en: '<code>as</code> takes <code>div</code>, <code>span</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>nav</code>, <code>ul</code> or <code>ol</code>. To give another element the same look, put the class from <code>gridVariants()</code> on it.',
+            ja: '<code>as</code> には <code>div</code>・<code>span</code>・<code>section</code>・<code>article</code>・<code>aside</code>・<code>nav</code>・<code>ul</code>・<code>ol</code> を指定できる。ほかの要素に同じ見た目を付けるときは、その要素に <code>gridVariants()</code> が返すクラスを付ける。',
+          },
+          {
+            en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself, and make every child an <code>&lt;li&gt;</code>. The preflight removes <code>list-style</code>, and Safari (VoiceOver) then drops the list semantics.',
+            ja: '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。preflight が <code>list-style</code> を外すので、Safari（VoiceOver）では一覧の意味が消える。',
+          },
+          {
+            en: '<code>as="section"</code> is a landmark only when it has <code>aria-label</code> or <code>aria-labelledby</code>. <code>as="nav"</code> needs an <code>aria-label</code> when the page has more than one navigation.',
+            ja: '<code>as="section"</code> は、<code>aria-label</code> か <code>aria-labelledby</code> があるときだけランドマークになる。<code>as="nav"</code> は、ページにナビゲーションが複数あるとき <code>aria-label</code> が要る。',
+          },
+        ],
       },
     ],
   },
@@ -793,6 +1131,75 @@ import { Search } from 'lucide-react'
       },
     ],
   },
+  pageheader: {
+    category: 'navigation',
+    summary: {
+      en: 'The top of a page: an optional breadcrumb, a title with its description, and the page’s actions in a fixed layout.',
+      ja: 'ページの先頭に置く。パンくずリスト、タイトルと説明、ページの操作を、決まった配置で並べる。',
+    },
+    usage: `import { Button, PageHeader } from '@yasmro/schatten'
+
+<PageHeader
+  breadcrumb={<Breadcrumb aria-label="Breadcrumb">…</Breadcrumb>}
+  title="Settings"
+  description="Manage the members and notifications of this project."
+  actions={<Button>Save</Button>}
+/>`,
+    sections: [
+      {
+        title: { en: 'Title and size', ja: 'タイトルとサイズ' },
+        rules: [
+          {
+            en: '<code>headingLevel</code> defaults to 1, the page’s one <code>h1</code>. Set it to fit the outline when the header sits inside a panel.',
+            ja: '<code>headingLevel</code> の標準値は 1 で、ページに 1 つの <code>h1</code> になる。パネルの中に置くときは、見出し構造に合わせて指定する。',
+          },
+          {
+            en: 'Pick <code>size</code> by where it sits: <code>sm</code> in a panel or a drawer, <code>md</code> on an ordinary page, <code>lg</code> on a landing or a top-level section page.',
+            ja: '<code>size</code> は置く場所で選ぶ。パネルやドロワーには <code>sm</code>、ふつうのページには <code>md</code>、ランディングや最上位のセクションのページには <code>lg</code> を使う。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Breadcrumb and actions', ja: 'パンくずリストとアクション' },
+        rules: [
+          {
+            en: 'Pass a <code>Breadcrumb</code> to <code>breadcrumb</code>. It is placed before the title in the DOM, so the reading order matches the visual order.',
+            ja: '<code>breadcrumb</code> には <code>Breadcrumb</code> を渡す。DOM でもタイトルの前に置かれるので、読み上げの順序と見た目の順序が一致する。',
+          },
+          {
+            en: 'Put the page’s actions in <code>actions</code>: one or more Buttons, several wrapped in a fragment. Keep to one primary Button. On a narrow screen, the row moves below the title.',
+            ja: 'ページの操作は <code>actions</code> に置く。Button を 1 つ以上渡し、複数なら Fragment で包む。primary の Button は 1 つにする。幅が狭い画面では、タイトルの下に移る。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Landmarks and styling', ja: 'ランドマークと見た目' },
+        rules: [
+          {
+            en: 'PageHeader renders no <code>&lt;header&gt;</code> and has no role. Wrap it in <code>&lt;header&gt;</code> or <code>&lt;main&gt;</code> yourself when it should be a landmark.',
+            ja: 'PageHeader は <code>&lt;header&gt;</code> を描画せず、role も持たない。ランドマークにしたいときは、<code>&lt;header&gt;</code> や <code>&lt;main&gt;</code> で包む。',
+          },
+          {
+            en: 'It sets no background and no border. Add a divider with <code>className</code> when the page wants one.',
+            ja: '背景と罫線は付かない。区切りの線が必要なときは、<code>className</code> で足す。',
+          },
+          {
+            en: '<code>description</code> is rendered inside a <code>&lt;p&gt;</code>, so pass inline content only.',
+            ja: '<code>description</code> は <code>&lt;p&gt;</code> の中に描画するので、インライン要素だけを渡す。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Without React', ja: 'React を使わない場合' },
+        rules: [
+          {
+            en: 'PageHeader is lv2 and ships for React only. Without React, compose the <code>.st-text</code> / <code>.st-btn</code> classes directly.',
+            ja: 'PageHeader は lv2 で、React 専用。React を使わないときは、<code>.st-text</code> / <code>.st-btn</code> のクラスを直接組み合わせる。',
+          },
+        ],
+      },
+    ],
+  },
   popover: {
     category: 'overlay',
     summary: {
@@ -818,6 +1225,61 @@ import { Search } from 'lucide-react'
           {
             en: 'Use a Dialog when the user must finish the task before continuing.',
             ja: '作業を終えるまで先に進ませたくないときは Dialog を使う。',
+          },
+        ],
+      },
+    ],
+  },
+  progress: {
+    category: 'feedback',
+    summary: {
+      en: 'A bar that shows how far a task has got, built on the native progress element.',
+      ja: '作業がどこまで進んだかを示すバー。ブラウザ標準の progress 要素を土台にしている。',
+    },
+    usage: `import { Progress } from '@yasmro/schatten'
+
+<Progress aria-label="Upload" value={60} />`,
+    sections: [
+      {
+        title: { en: 'Name', ja: '名前' },
+        rules: [
+          {
+            en: 'Name it with <code>aria-label</code>, <code>aria-labelledby</code> or a <code>&lt;label htmlFor&gt;</code>. A native <code>&lt;progress&gt;</code> with no name is not reported by axe, so the check is yours. In development, Progress warns once when it has no name.',
+            ja: '<code>aria-label</code>・<code>aria-labelledby</code>・<code>&lt;label htmlFor&gt;</code> のどれかで名前を付ける。名前のない <code>&lt;progress&gt;</code> は axe が報告しないので、確かめるのは使う側になる。開発時に名前がないと、Progress は一度だけ警告を出す。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Value', ja: '値' },
+        rules: [
+          {
+            en: 'Pass <code>value</code> from 0 to <code>max</code>. <code>max</code> is 100 by default. A value outside the range is clamped, and a value that is not finite is treated as indeterminate. Both warn in development.',
+            ja: '<code>value</code> には 0 から <code>max</code> までの数を渡す。<code>max</code> の標準値は 100。範囲の外の値は範囲に収め、有限でない値は不確定として扱う。どちらも開発時に警告を出す。',
+          },
+          {
+            en: 'Leave <code>value</code> out, or pass <code>null</code>, when the amount is unknown. The bar moves until the work finishes. Under <code>prefers-reduced-motion: reduce</code>, it pulses in place instead of sliding.',
+            ja: '進み具合が分からないときは、<code>value</code> を省くか <code>null</code> を渡す。作業が終わるまでバーが動き続ける。<code>prefers-reduced-motion: reduce</code> の環境では、バーは流れずその場で明滅する。',
+          },
+          {
+            en: 'The default announcement is a percentage, “60%”. To read steps, pass <code>aria-valuetext</code>, such as “3 of 5 steps”, with <code>max</code>.',
+            ja: '読み上げは標準では「60%」のような割合になる。段階として読ませるときは、<code>max</code> と一緒に <code>aria-valuetext</code>（「5 段階のうち 3」など）を渡す。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Text and announcements', ja: '文字と通知' },
+        rules: [
+          {
+            en: 'Progress shows no text. For a visible “60%”, put a <code>&lt;label&gt;</code> or a Text beside it.',
+            ja: 'Progress は文字を表示しない。「60%」と見せたいときは、隣に <code>&lt;label&gt;</code> か Text を置く。',
+          },
+          {
+            en: 'It does not announce changes. For a completion message, keep a <code>role="status"</code> region mounted.',
+            ja: '値の変化は通知しない。完了を知らせるときは、<code>role="status"</code> の領域を残したまま表示を書き換える。',
+          },
+          {
+            en: 'The track is a faint tint, so at <code>value={0}</code> the bar’s full length is hard to see. Put a label beside it where that matters.',
+            ja: 'トラックは薄い色なので、<code>value={0}</code> のときはバーの全長が見えにくい。見えないと困るときは、隣にラベルを置く。',
           },
         ],
       },
@@ -923,6 +1385,66 @@ import { Search } from 'lucide-react'
       },
     ],
   },
+  sidebar: {
+    category: 'navigation',
+    summary: {
+      en: 'A vertical list of links for moving between pages, with optional groups.',
+      ja: 'ページの間を移動するリンクを縦に並べる。グループに分けることもできる。',
+    },
+    usage: `import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '@yasmro/schatten'
+
+<Sidebar aria-label="Docs">
+  <SidebarGroup label="Settings">
+    <SidebarItem>
+      <SidebarLink href="/profile" aria-current="page" label="Profile" />
+    </SidebarItem>
+    <SidebarItem>
+      <SidebarLink href="/billing" label="Billing" />
+    </SidebarItem>
+  </SidebarGroup>
+</Sidebar>`,
+    sections: [
+      {
+        title: { en: 'Links', ja: 'リンク' },
+        rules: [
+          {
+            en: 'Set <code>aria-current="page"</code> on the link to the current page. The same attribute draws the current-page style.',
+            ja: '現在のページへのリンクに <code>aria-current="page"</code> を付ける。現在のページを示す見た目もこの属性で付く。',
+          },
+          {
+            en: 'Show a number with <code>notificationCount</code>, or only that something is new with <code>hasDot</code> and <code>dotLabel</code>. A link takes one of the two.',
+            ja: '件数は <code>notificationCount</code> で示す。新しいものがあることだけを示すなら、<code>hasDot</code> と <code>dotLabel</code> を使う。1つのリンクに使えるのは、どちらか一方。',
+          },
+          {
+            en: 'Pass <code>formatCount</code> to change the count’s text, such as <code>99+</code> or <code>1,024</code>. What it returns is both the visible text and part of the link’s name (“Inbox 99+”), so a voice-control user can say what they see (WCAG 2.5.3). Put the real number in <code>countLabel</code> when it matters.',
+            ja: '件数の文字を <code>99+</code> や <code>1,024</code> の形にするときは、<code>formatCount</code> を渡す。返した文字列が、見た目とリンクの名前（「Inbox 99+」）の両方になるので、音声操作の利用者は見えている文字をそのまま言える（WCAG 2.5.3）。実際の数を読ませたいときは、<code>countLabel</code> に書く。',
+          },
+          {
+            en: '<code>formatCount</code> cannot be combined with <code>hasDot</code>. Sidebar embeds no locale, so it does not group digits on its own. An exception thrown inside the function stops rendering, so keep the function total.',
+            ja: '<code>formatCount</code> は <code>hasDot</code> と組み合わせられない。Sidebar はロケールを持たないので、桁区切りは自動では付かない。関数の中で例外を投げると描画が止まるので、どんな数でも値を返す関数にする。',
+          },
+          {
+            en: 'To use your router’s link, put it in <code>SidebarItem</code> and give it the class from <code>sidebarLinkVariants()</code> in <code>@yasmro/schatten/variants</code>.',
+            ja: 'ルーターのリンクを使うときは、<code>SidebarItem</code> の中に置き、<code>@yasmro/schatten/variants</code> の <code>sidebarLinkVariants()</code> が返すクラスを付ける。',
+          },
+        ],
+        example: 'sidebar-current',
+      },
+      {
+        title: { en: 'Placement', ja: '配置' },
+        rules: [
+          {
+            en: 'Sidebar sets no width, height or position. Place it in a column of your layout and size that column.',
+            ja: 'Sidebar は幅・高さ・位置を持たない。レイアウトの中の枠に置き、その枠の大きさを決める。',
+          },
+          {
+            en: 'It does not collapse or turn into a drawer. On narrow screens, hide it and offer another way to the same pages.',
+            ja: '折りたたみやドロワーへの切り替えはない。狭い画面では非表示にし、同じページへ移動できる別の手段を用意する。',
+          },
+        ],
+      },
+    ],
+  },
   skeleton: {
     category: 'feedback',
     summary: {
@@ -967,6 +1489,10 @@ import { Search } from 'lucide-react'
           {
             en: 'Set <code>label</code> to say what is loading. It is read by screen readers and defaults to “Loading”.',
             ja: '<code>label</code> には読み込んでいる対象を書く。スクリーンリーダーが読み上げる文言で、標準値は「Loading」。',
+          },
+          {
+            en: 'Under <code>prefers-reduced-motion: reduce</code>, the Spinner stops rotating and scaling and pulses its opacity slowly. No setting is needed.',
+            ja: '<code>prefers-reduced-motion: reduce</code> の環境では、回転と拡大縮小をやめ、不透明度だけがゆっくり変わる明滅になる。設定は要らない。',
           },
           {
             en: 'Use <code>variant="inverted"</code> on a saturated surface.',
@@ -1177,6 +1703,14 @@ import { Search } from 'lucide-react'
           {
             en: 'Render <code>&lt;Toaster /&gt;</code> once at the app root.',
             ja: '<code>&lt;Toaster /&gt;</code> はアプリのルートに 1 度だけ置く。',
+          },
+          {
+            en: 'A bar on the bottom edge shows the time left before the toast closes. Turn it off with <code>&lt;Toaster showTimer={false}&gt;</code>.',
+            ja: '下端のバーは、自動で閉じるまでの残り時間を示す。表示しないときは <code>&lt;Toaster showTimer={false}&gt;</code> とする。',
+          },
+          {
+            en: "The close button is read as “Close”. In an app in another language, pass <code>closeLabel</code>, as in <code>toast({ title: '保存しました', closeLabel: '閉じる' })</code>.",
+            ja: "閉じるボタンは「Close」と読み上げられる。日本語のアプリでは <code>toast({ title: '保存しました', closeLabel: '閉じる' })</code> のように、<code>closeLabel</code> を渡す。",
           },
         ],
       },

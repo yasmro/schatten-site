@@ -1,0 +1,58 @@
+---
+import { Card, Text } from '@yasmro/schatten'
+import { formPage as p } from '../../i18n/guidePages'
+import type { Locale } from '../../i18n/ui'
+import libraryForm from '../../samples/react-hook-form.tsx.txt?raw'
+import plainForm from '../../samples/sign-up-form.tsx.txt?raw'
+import CodeBlock from '../CodeBlock.astro'
+import FormDemo, { type FormDemoCopy } from '../FormDemo'
+import Rules from '../foundations/Rules.astro'
+import Section from '../foundations/Section.astro'
+import { FieldStates } from './FieldExamples'
+import GuideTable from './GuideTable.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const inLocale = (rules: readonly { en: string; ja: string }[]) => rules.map((r) => r[locale])
+const copy = Object.fromEntries(
+  Object.entries(p.demo).map(([key, value]) => [key, value[locale]]),
+) as unknown as FormDemoCopy
+---
+
+<Section title={p.wrap.title[locale]} lead={p.wrap.lead[locale]}>
+  <GuideTable locale={locale} columns={p.wrap.columns} rows={p.wrap.rows} />
+  <Rules rules={inLocale(p.wrap.rules)} />
+</Section>
+
+<Section title={p.complete.title[locale]} lead={p.complete.lead[locale]}>
+  <Card className="guide-page__demo">
+    <FormDemo client:visible copy={copy} />
+  </Card>
+  <Text as="p" color="muted">{p.complete.codeLead[locale]}</Text>
+  <CodeBlock code={plainForm.trim()} lang="tsx" />
+  <Rules rules={inLocale(p.complete.rules)} />
+</Section>
+
+<Section title={p.states.title[locale]} lead={p.states.lead[locale]}>
+  <Card className="guide-page__demo">
+    <FieldStates
+      labels={{
+        error: p.states.error[locale],
+        readOnly: p.states.readOnly[locale],
+        disabled: p.states.disabled[locale],
+      }}
+      message={p.states.message[locale]}
+      value={p.states.value[locale]}
+    />
+  </Card>
+  <Rules rules={inLocale(p.states.rules)} />
+</Section>
+
+<Section title={p.library.title[locale]} lead={p.library.lead[locale]}>
+  <GuideTable locale={locale} columns={p.library.columns} rows={p.library.rows} />
+  <CodeBlock code={libraryForm.trim()} lang="tsx" />
+  <Rules rules={inLocale(p.library.rules)} />
+</Section>

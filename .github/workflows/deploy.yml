@@ -34,6 +34,8 @@ jobs:
       # Same gates as CI — a deploy must not publish what a PR would have failed on.
       - run: pnpm check
       - run: pnpm check:links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build site
         env:
           SITE_BASE: /${{ github.event.repository.name }}/

@@ -38,6 +38,18 @@ export const foundationPages = [
     ),
   },
   {
+    slug: 'iconography',
+    title: l('Iconography', 'アイコン'),
+    summary: l(
+      'Lucide icons in three sizes, in the same colors as text.',
+      'Lucide のアイコン。サイズは3種類で、色は文字と同じものを使う。',
+    ),
+    lead: l(
+      'Schatten uses the icons of Lucide, from the <code>lucide-react</code> package. Draw them through <code>Icon</code>, which sets the size, the color and the accessibility attributes.',
+      'Schatten は <code>lucide-react</code> パッケージにある Lucide のアイコンを使う。<code>Icon</code> を通して描くと、サイズ・色・アクセシビリティの属性が揃う。',
+    ),
+  },
+  {
     slug: 'spacing',
     title: l('Spacing', '余白'),
     summary: l(
@@ -74,6 +86,18 @@ export const foundationPages = [
     ),
   },
   {
+    slug: 'backdrop',
+    title: l('Backdrop', '装飾背景'),
+    summary: l(
+      'A CSS-only mesh gradient with grain, in three strengths, for large sections.',
+      '大きな区画に敷く、粒状のノイズ入りのグラデーション。濃さと配色は 3 種類。',
+    ),
+    lead: l(
+      'The class <code>st-backdrop</code> paints a soft mesh gradient with fine grain behind an element. It is CSS only, with no image files or JavaScript, and no component uses it by default. Use it behind large sections such as a hero or a sign-in screen, not as the surface of a Card or Popover.',
+      'クラス <code>st-backdrop</code> を付けると、要素の背面に、粒状のノイズを重ねた柔らかいグラデーションが敷かれる。CSS だけで描き、画像ファイルも JavaScript も要らない。既定で使うコンポーネントはない。ヒーローやログイン画面のような大きな区画の背景に使い、Card や Popover の面には使わない。',
+    ),
+  },
+  {
     slug: 'motion',
     title: l('Motion', 'モーション'),
     summary: l(
@@ -103,8 +127,8 @@ export type FoundationSlug = (typeof foundationPages)[number]['slug']
 
 export const foundationsIndex = {
   metaDescription: l(
-    'Schatten foundations — color, typography, spacing, radius, elevation, motion and z-index.',
-    'Schatten のファンデーション: 色、タイポグラフィ、余白、角丸、エレベーション、モーション、重なり順。',
+    'Schatten foundations — color, typography, iconography, spacing, radius, elevation, backdrop, motion and z-index.',
+    'Schatten のファンデーション: 色、タイポグラフィ、アイコン、余白、角丸、エレベーション、装飾背景、モーション、重なり順。',
   ),
   title: l('Foundations', 'ファンデーション'),
   lead: l(
@@ -595,11 +619,76 @@ export const typographyPage = {
 
 // ---- Spacing --------------------------------------------------------------
 
+export const iconographyPage = {
+  sizeTitle: l('Size', 'サイズ'),
+  sizeLead: l(
+    'Match the icon to the text beside it: <code>sm</code> for small text, <code>md</code> for body text.',
+    '隣の文字に合わせる。小さな文字には <code>sm</code>、本文には <code>md</code> を使う。',
+  ),
+  sizes: [
+    { size: 'sm', px: '16px' },
+    { size: 'md', px: '20px' },
+    { size: 'lg', px: '24px' },
+  ],
+  colorTitle: l('Color', '色'),
+  colorLead: l(
+    'An Icon takes the color of the text around it (<code>inherit</code>). Set <code>color</code> to one of the values of Text when the icon needs its own.',
+    'Icon は、色を指定しなければ周りの文字と同じ色になる（<code>inherit</code>）。別の色にするときは、Text と同じ値を <code>color</code> に渡す。',
+  ),
+  colors: [
+    'default',
+    'muted',
+    'subtle',
+    'vermillion',
+    'indigo',
+    'error',
+    'success',
+    'warning',
+    'info',
+  ],
+  useTitle: l('Usage', '使い方'),
+  useLead: l(
+    'Import the icon and pass the component itself, not its name as a string. Only the icons you import end up in the bundle, and a misspelled name fails the type check.',
+    'アイコンを import し、名前の文字列ではなくコンポーネントを渡す。バンドルには import したアイコンだけが入り、名前を間違えると型エラーになる。',
+  ),
+  rules: [
+    l(
+      'An icon next to text that says the same thing needs no label; Icon hides it from assistive technology. An icon that stands alone needs an <code>aria-label</code>.',
+      '同じ意味の文字が隣にあるアイコンに、ラベルは要らない。Icon が支援技術から隠す。アイコンだけで意味を伝えるときは <code>aria-label</code> を付ける。',
+    ),
+    l(
+      'Components with an <code>icon</code> prop, such as Button, take the icon directly. Do not wrap it in Icon.',
+      'Button のように <code>icon</code> の prop を持つコンポーネントには、アイコンを直接渡す。Icon で包まない。',
+    ),
+    l(
+      'Use one icon for one meaning across the app.',
+      'アプリケーション全体で、1つの意味には同じアイコンを使う。',
+    ),
+    l(
+      'Draw your own <code>&lt;svg&gt;</code> only for a mark Lucide does not have, such as a brand logo.',
+      '自分で <code>&lt;svg&gt;</code> を描くのは、ブランドのロゴのように Lucide にないものだけにする。',
+    ),
+  ],
+  rawTitle: l('Always through Icon', 'Icon を通して描く'),
+  rawLead: l(
+    'An icon drawn directly is 24px and ignores the size steps, so it does not match the text beside it.',
+    'アイコンを直接描くと 24px になり、サイズの段階から外れるので、隣の文字と合わない。',
+  ),
+  sample: l('Search', '検索'),
+  galleryTitle: l('Common icons', 'よく使うアイコン'),
+  galleryLead: l(
+    'A selection, not a limit: Icon takes any icon in Lucide. Find the rest at <a href="https://lucide.dev/icons/">lucide.dev/icons</a>.',
+    '代表的なものを並べた。Icon には Lucide のどのアイコンも渡せる。ほかのアイコンは <a href="https://lucide.dev/icons/">lucide.dev/icons</a> で探せる。',
+  ),
+}
+
+// ---- Spacing --------------------------------------------------------------
+
 export const spacingPage = {
   scaleTitle: l('Scale', '尺度'),
   scaleLead: l(
-    'These are the public, recommended values. Half steps such as <code>--spacing-0-5</code> and odd steps such as <code>--spacing-7</code> exist for use inside components, so application code does not normally reach for them.',
-    'ここに並ぶのが公開された推奨値である。<code>--spacing-0-5</code> のような半段や <code>--spacing-7</code> のような奇数の段はコンポーネント内部用で、アプリケーションでは基本的に使わない。',
+    'These are the public, recommended values. The CSS also defines half steps such as <code>--spacing-0-5</code> and in-between steps such as <code>--spacing-7</code>. They are not public, so do not use them.',
+    'ここに並ぶのが公開された推奨値である。CSS には <code>--spacing-0-5</code> や <code>--spacing-7</code> のような中間の値も定義されているが、公開トークンではないので使わない。',
   ),
   recommendedTitle: l('Recommended steps', '推奨する段階'),
   innerTitle: l('Inner spacing: gap and padding', '内側の余白: gap と padding'),
@@ -623,10 +712,10 @@ export const spacingPage = {
   ],
   save: l('Save', '保存'),
   cancel: l('Cancel', 'キャンセル'),
-  layoutTitle: l('No layout components', 'レイアウト用コンポーネントはない'),
+  layoutTitle: l('Box, Flex and Grid take these steps', 'Box・Flex・Grid はこの段階を受け取る'),
   layoutLead: l(
-    'Schatten deliberately ships no <code>Stack</code> or <code>HStack</code>. Compose spacing directly with <code>flex</code> and <code>gap</code> on these tokens, so layout reads inline at the call site.',
-    'Schatten は意図的に <code>Stack</code> や <code>HStack</code> を提供していない。余白のトークンを使い、<code>flex</code> と <code>gap</code> で直接組む。レイアウトが呼び出し側のコードでそのまま読める。',
+    '<code>Box</code> takes <code>padding</code>, and <code>Flex</code> and <code>Grid</code> take <code>gap</code>, as a step of this scale. Use them to lay components out, or write <code>flex</code> and <code>gap</code> in your own CSS on these tokens. <code>Stack</code> and <code>HStack</code> do not exist.',
+    '<code>Box</code> の <code>padding</code> と、<code>Flex</code>・<code>Grid</code> の <code>gap</code> は、この尺度の段階で渡す。コンポーネントを並べるときに使う。自分の CSS で、これらのトークンを使って <code>flex</code> と <code>gap</code> を書いてもよい。<code>Stack</code> や <code>HStack</code> は提供していない。',
   ),
 }
 
@@ -816,16 +905,114 @@ export const motionPage = {
   rulesTitle: l('Principles', '原則'),
   rules: [
     l(
-      'Respect <code>prefers-reduced-motion</code>. Every animated component turns motion off under it, and new motion must do the same.',
-      '<code>prefers-reduced-motion</code> を尊重する。動きのあるコンポーネントはすべて、これが有効なら動きを止める。新しい動きも同様にする。',
+      'Respect <code>prefers-reduced-motion</code>. Animated components stop moving under it (the Spinner keeps only a slow opacity pulse), and new motion must do the same.',
+      '<code>prefers-reduced-motion</code> を尊重する。これが有効なら、動きのあるコンポーネントは動きを止める（Spinner は不透明度の明滅だけを残す）。新しい動きも同様にする。',
     ),
     l(
       'Do not animate without a reason. If a transition does not help the user see what changed, leave it out.',
       '理由なく動かさない。何が変わったかの理解に役立たないトランジションは入れない。',
     ),
     l(
+      'Dialog, Popover and Select appear by opacity alone. Fade your own floating surfaces too, without sliding or scaling them.',
+      'Dialog・Popover・Select は、不透明度の変化だけで現れる。自分で作る浮いた面もそれに合わせ、移動や拡大は加えない。',
+    ),
+    l(
       'Continuous loops such as the Spinner use timing of their own, not this scale.',
       'Spinner のような繰り返しの動きは、この尺度ではなく独自のタイミングを使う。',
+    ),
+  ],
+}
+
+// ---- Backdrop -------------------------------------------------------------
+
+export const backdropPage = {
+  variantsTitle: l('Variants', '種類'),
+  variants: [
+    {
+      className: 'st-backdrop',
+      title: l('Default', '標準'),
+      body: l(
+        'Mixes a little of the Theme color into the page background, and follows dark mode. <code>--color-foreground</code> and <code>--color-foreground-muted</code> keep AA contrast on it, so text can sit on it directly.',
+        'ページの背景に Theme の色を少しだけ混ぜ、ダークモードに従う。<code>--color-foreground</code> と <code>--color-foreground-muted</code> は、この上でも AA のコントラストを保つので、文字を直接置ける。',
+      ),
+    },
+    {
+      className: 'st-backdrop st-backdrop--deep',
+      title: l('Deep', '濃い背景'),
+      body: l(
+        'The same mesh with the accent mixed in at 40%. Contrast of text on it is not guaranteed. Put text and forms on an opaque panel such as a Card.',
+        '同じグラデーションに、アクセントの色を 40% 混ぜる。この上の文字のコントラストは保証されない。文字とフォームは、Card などの不透明なパネルに載せる。',
+      ),
+    },
+    {
+      className: 'st-backdrop st-backdrop--vivid',
+      title: l('Vivid', '鮮やかな背景'),
+      body: l(
+        'Four colors running from dark to light, the same in light and dark mode. With no seasonal theme it is a warm gray. Contrast of text on it is not guaranteed, so put text on an opaque panel.',
+        '暗い色から明るい色へ進む 4 色で、ライトでもダークでも同じ色になる。季節テーマがなければ、温かい灰色である。この上の文字のコントラストも保証されないので、文字は不透明なパネルに載せる。',
+      ),
+    },
+  ],
+  sampleTitle: l('Section title', '区画の見出し'),
+  sampleBody: l('Body text in the muted color.', '補助的な色の本文。'),
+  panelTitle: l('Text on a Card', 'Card に載せた文字'),
+  seasonsTitle: l('Vivid in each season', '季節ごとの鮮やかな背景'),
+  seasonsLead: l(
+    '<code>st-backdrop--vivid</code> takes its four colors from the seasonal theme in <code>data-theme</code>. The palettes are drawn from the scenes in the first section of <cite>The Pillow Book</cite>: dawn in spring, night in summer, dusk in autumn and early morning in winter.',
+    '<code>st-backdrop--vivid</code> の 4 色は、<code>data-theme</code> の季節テーマで替わる。配色は『枕草子』第一段の情景（春はあけぼの、夏は夜、秋は夕暮れ、冬はつとめて）がもとになっている。',
+  ),
+  variablesTitle: l('CSS variables', 'CSS 変数'),
+  variablesLead: l(
+    'Set them on the element or an ancestor to change the backdrop. The names come from the package manifest.',
+    '要素か、その祖先に指定すると、背景を変えられる。変数の一覧は、パッケージの manifest から作っている。',
+  ),
+  variables: {
+    '--st-backdrop-base': l(
+      'Color under the mesh. Defaults to <code>--color-background</code>.',
+      'グラデーションの下地の色。既定は <code>--color-background</code>。',
+    ),
+    '--st-backdrop-accent': l(
+      'First color mixed in, for the default and deep. Defaults to <code>--color-theme-500</code>.',
+      '標準と濃い背景に混ぜる、1つ目の色。既定は <code>--color-theme-500</code>。',
+    ),
+    '--st-backdrop-accent-2': l(
+      'Second color mixed in. Follows <code>--st-backdrop-accent</code> when that is set, and is <code>--color-theme-300</code> otherwise.',
+      '混ぜる2つ目の色。指定しなければ <code>--st-backdrop-accent</code> に従い、それもなければ <code>--color-theme-300</code> になる。',
+    ),
+    '--st-backdrop-grain': l(
+      'Opacity of the grain, as a number. <code>0</code> turns it off. Default 0.08 up to 0.1; on vivid, default 0.18 up to 0.25.',
+      '粒状のノイズの不透明度。数値で指定し、<code>0</code> で消える。既定は 0.08、上限は 0.1。鮮やかな背景では、既定が 0.18、上限が 0.25。',
+    ),
+    '--st-backdrop-grain-size': l(
+      'Size of one tile of grain. Defaults to <code>240px</code>.',
+      'ノイズの画像1枚の大きさ。既定は <code>240px</code>。',
+    ),
+    '--st-backdrop-stop-1': l('Vivid: the darkest color.', '鮮やかな背景の、最も暗い色。'),
+    '--st-backdrop-stop-2': l('Vivid: the second color.', '鮮やかな背景の、2番目に暗い色。'),
+    '--st-backdrop-stop-3': l('Vivid: the third color.', '鮮やかな背景の、3番目に暗い色。'),
+    '--st-backdrop-stop-4': l('Vivid: the lightest color.', '鮮やかな背景の、最も明るい色。'),
+  } as Record<string, Localized>,
+  rulesTitle: l('Usage', '使い方'),
+  rules: [
+    l(
+      'Put the class on an outer element. On an element that scrolls, such as one with <code>overflow: auto</code>, the grain scrolls away with the content.',
+      'クラスは外側の要素に付ける。<code>overflow: auto</code> などでスクロールする要素に付けると、ノイズが内容と一緒に流れて消える。',
+    ),
+    l(
+      'When you change the accent of the default backdrop, text keeps AA contrast with a color whose OKLCH lightness is 0.56 to 0.71, or with <code>--color-vermillion</code> or <code>--color-indigo</code> alone. Using those two together is not covered.',
+      '標準の背景でアクセントの色を変えるとき、文字が AA のコントラストを保つのは、OKLCH の明度が 0.56〜0.71 の色か、<code>--color-vermillion</code> と <code>--color-indigo</code> の片方だけを使う場合である。この2つを同時に使うと保証されない。',
+    ),
+    l(
+      'With <code>forced-colors</code>, <code>prefers-contrast: more</code>, <code>prefers-reduced-transparency: reduce</code> and in print, the gradient and grain are removed and the element is painted in <code>--st-backdrop-base</code>.',
+      '<code>forced-colors</code>、<code>prefers-contrast: more</code>、<code>prefers-reduced-transparency: reduce</code> の環境と印刷では、グラデーションとノイズを外し、<code>--st-backdrop-base</code> の単色にする。',
+    ),
+    l(
+      'The grain is an SVG in a <code>data:</code> URL. Where a CSP forbids <code>img-src data:</code>, only the gradient is drawn.',
+      'ノイズは <code>data:</code> URL の SVG である。CSP が <code>img-src data:</code> を禁じる環境では、グラデーションだけが描かれる。',
+    ),
+    l(
+      'The class ships in <code>schatten.css</code> only. There is no <code>css/backdrop</code> subpath.',
+      'クラスは <code>schatten.css</code> にだけ入っている。<code>css/backdrop</code> という単独のファイルはない。',
     ),
   ],
 }
@@ -860,6 +1047,10 @@ export const zIndexPage = {
     l(
       'Keep your own z-index values outside the <code>0–100</code> band, so they cannot collide with Schatten’s overlays.',
       'Schatten のオーバーレイと衝突しないよう、自前の z-index は <code>0–100</code> の外に置く。',
+    ),
+    l(
+      'In inline styles, use <code>tokens.zIndex</code> from <code>@yasmro/schatten/tokens</code>. It holds references such as <code>var(--z-modal)</code>, not numbers.',
+      'インラインスタイルでは <code>@yasmro/schatten/tokens</code> の <code>tokens.zIndex</code> を使える。中身は数値ではなく、<code>var(--z-modal)</code> のような参照である。',
     ),
   ],
 }

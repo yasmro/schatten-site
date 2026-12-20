@@ -33,7 +33,7 @@ export const DEPLOYED = 'https://yasmro.github.io/schatten-site'
 // Files that reach every page: the layout, shared chrome, global copy, and the
 // library itself (a bump changes every component and token on the site).
 const SYSTEM_WIDE_FILE_RE =
-  /^(?:src\/layouts\/|src\/components\/(?:SideNav|GoogleFonts|LinkButton)\.|package\.json$|pnpm-lock\.yaml$)/
+  /^(?:src\/layouts\/|src\/components\/(?:SideNav|SideMenu|GoogleFonts|LinkButton)\.|package\.json$|pnpm-lock\.yaml$)/
 export const SYSTEM_WIDE_PAGES = ['/', '/brand/', '/foundations/color/', '/components/button/']
 
 // Changed file → pages that render it. First match wins.
@@ -52,11 +52,32 @@ const PAGE_RULES = [
   ],
   [/^src\/components\/foundations\/(?:Color|Swatch|SemanticSteps)/, ['/foundations/color/']],
   [/^src\/components\/foundations\/Typography\./, ['/foundations/typography/']],
+  [/^src\/components\/foundations\/Iconography\./, ['/foundations/iconography/']],
   [/^src\/components\/foundations\/Spacing\./, ['/foundations/spacing/']],
   [/^src\/components\/foundations\/Radius\./, ['/foundations/radius/']],
   [/^src\/components\/foundations\/Elevation\./, ['/foundations/elevation/']],
+  [/^src\/components\/foundations\/Backdrop\./, ['/foundations/backdrop/']],
   [/^src\/components\/foundations\/Motion\./, ['/foundations/motion/']],
   [/^src\/components\/foundations\/ZIndex\./, ['/foundations/z-index/']],
+  [/^src\/pages\/\[\.\.\.locale\]\/guides\.astro$/, ['/guides/']],
+  [
+    /^src\/pages\/\[\.\.\.locale\]\/guides\/\[slug\]\.astro$|^src\/components\/(?:guides\/Accessibility|FocusDemo)\.|^src\/lib\/contrast\.mjs$/,
+    ['/guides/accessibility/'],
+  ],
+  [/^src\/i18n\/guidePages\.ts$/, ['/guides/', '/guides/accessibility/']],
+  [/^src\/components\/guides\/Layout/, ['/guides/layout/']],
+  [
+    /^src\/components\/(?:guides\/(?:FormComposition|FieldExamples)|FormDemo)\.|^src\/samples\/(?:sign-up|react-hook)-form\./,
+    ['/guides/form-composition/'],
+  ],
+  [
+    /^src\/components\/(?:guides\/DataTable|SortDemo)\.|^src\/samples\/\w+-table\./,
+    ['/guides/data-table/'],
+  ],
+  [/^src\/components\/guides\/Composition\./, ['/guides/composition/']],
+  [/^src\/components\/guides\/Testing\./, ['/guides/testing/']],
+  [/^src\/components\/guides\/GuideTable\./, ['/guides/form-composition/', '/guides/testing/']],
+  [/^src\/components\/Catalog\./, ['/foundations/', '/guides/']],
   [/^src\/components\/foundations\//, ['/foundations/color/', '/foundations/spacing/']],
   [/^src\/i18n\/foundations\.ts$/, ['/foundations/', '/foundations/color/']],
   // guides.ts is resolved per component from the diff (guidePages); this is
@@ -66,7 +87,8 @@ const PAGE_RULES = [
     ['/components/button/'],
   ],
   [/^src\/i18n\/ui\.ts$/, ['/', '/brand/']],
-  [/^src\/components\/(?:LiveDemo|MotionDemo|CopyToast)\./, ['/']],
+  [/^src\/components\/ComponentCard\./, ['/', '/components/']],
+  [/^src\/components\/(?:LiveDemo|MotionDemo|CopyToast|SeasonStage)\./, ['/']],
   [/^src\/lib\//, ['/components/', '/foundations/color/']],
 ]
 

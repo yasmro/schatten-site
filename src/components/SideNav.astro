@@ -1,52 +1,33 @@
 ---
 // Side menu of the two-column pages (components, foundations), and the `.docs`
-// layout it sits in. Links are LinkButtons, so the look is the Button's.
-import { Text } from '@yasmro/schatten'
-import LinkButton from './LinkButton'
+// layout it sits in. The menu is Schatten's Sidebar, which leaves width, height
+// and position to the page.
+import SideMenu, { type SideMenuProps } from './SideMenu'
 
-interface Props {
-  /** Accessible name of the menu. */
-  label: string
-  groups: readonly {
-    title?: string
-    items: readonly { href: string; label: string; current: boolean }[]
-  }[]
-}
+type Props = Omit<SideMenuProps, 'className'>
 
 const { label, groups } = Astro.props
 ---
 
-<nav class="sidenav" aria-label={label}>
+<SideMenu label={label} groups={groups} className="sidenav" />
+
+{/* Runs before the first paint. The menu scrolls on its own, so the page stays at the top. */}
+<script is:inline>
   {
-    groups.map(({ title, items }) => (
-      <div class="sidenav__group">
-        {title && (
-          <Text as="span" variant="label" size="xs" color="subtle" className="sidenav__category">
-            {title}
-          </Text>
-        )}
-        <ul class="sidenav__list">
-          {items.map((item) => (
-            <li>
-              <LinkButton
-                variant="tertiary"
-                size="sm"
-                href={item.href}
-                aria-current={item.current ? 'page' : undefined}
-                className="sidenav__link"
-              >
-                {item.label}
-              </LinkButton>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))
+    const menu = document.querySelector('.sidenav')
+    const current = menu?.querySelector('[aria-current="page"]')
+    if (current) {
+      const { top, bottom } = current.getBoundingClientRect()
+      const visibleBottom = Math.min(menu.getBoundingClientRect().bottom, window.innerHeight)
+      if (bottom > visibleBottom) {
+        menu.scrollTop = top - menu.getBoundingClientRect().top - menu.clientHeight / 2
+      }
+    }
   }
-</nav>
+</script>
 
 <style is:global>
-  /* LAYOUT only — type / color / controls come from the components. */
+  /* LAYOUT only — type / color / links come from the components. */
   .docs {
     flex: 1;
     display: grid;
@@ -67,40 +48,9 @@ const { label, groups } = Astro.props
     max-height: 100dvh;
     box-sizing: border-box;
     overflow-y: auto;
-    padding: var(--spacing-8) var(--spacing-4) var(--spacing-8) var(--spacing-8);
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-6);
-  }
-
-  .sidenav__group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-  }
-
-  .sidenav__category {
-    padding-left: var(--spacing-3);
-  }
-
-  .sidenav__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* A Button stretched to the column; the look is the Button's. */
-  .sidenav__link {
-    width: 100%;
-    justify-content: flex-start;
-    text-decoration: none;
-  }
-
-  /* An inset shadow takes no space, so the label stays in line with the others
-   * (secondary's border would push it in by 1px). Button draws its focus ring
-   * with box-shadow too; leave that one in place. */
-  .sidenav__link[aria-current='page']:not(:focus-visible) {
-    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+    /* The bottom padding clears the header: until the page scrolls, the menu ends
+     * that far below the window. */
+    padding: var(--spacing-8) var(--spacing-4) var(--spacing-24) var(--spacing-8);
   }
 
   /* Too narrow for two columns: back to one, with the link to the index. */

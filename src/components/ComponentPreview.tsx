@@ -12,7 +12,14 @@ import {
   AccordionItem,
   AccordionTrigger,
   Avatar,
+  AvatarGroup,
   Badge,
+  Box,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -25,14 +32,22 @@ import {
   EmptyState,
   Field,
   FieldSet,
+  Flex,
+  Grid,
   Icon,
   Input,
+  PageHeader,
+  Progress,
   Radio,
   RadioGroup,
   Select,
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -48,9 +63,10 @@ import {
   Text,
   Textarea,
 } from '@yasmro/schatten'
-import { Check, Copy, Inbox, Pencil, Search, Trash2 } from 'lucide-react'
+import { Bell, Check, Copy, Inbox, Pencil, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { layoutFrame } from './layoutFrame'
 
 const DEMO_DATE = '2026-11-14'
 
@@ -86,12 +102,25 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       </AccordionItem>
     </Accordion>
   ),
-  avatar: () => (
+  avatar: (copy) => (
     <>
       <Avatar size="sm" alt="" fallback="JD" />
       <Avatar size="md" alt="" fallback="AK" />
-      <Avatar size="lg" alt="" fallback="YO" />
+      <Avatar size="lg" alt="" fallback="YO" status="online" statusLabel={copy.online} />
     </>
+  ),
+  avatargroup: (copy) => (
+    <AvatarGroup
+      aria-label={copy.projectMembers}
+      size="sm"
+      max={3}
+      overflowLabel={(n) => copy.moreMembers.replace('{n}', String(n))}
+      items={copy.memberNames.map((name, i) => ({
+        id: name,
+        name,
+        fallback: copy.memberInitials[i],
+      }))}
+    />
   ),
   badge: (copy) => (
     <>
@@ -103,6 +132,23 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
         {copy.delete}
       </Badge>
     </>
+  ),
+  box: () => (
+    <Box padding={4} style={layoutFrame}>
+      <Text size="sm">padding={'{4}'}</Text>
+    </Box>
+  ),
+  breadcrumb: (copy) => (
+    <Breadcrumb aria-label={copy.breadcrumbName}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   ),
   button: (copy) => (
     <>
@@ -198,6 +244,30 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       </Field>
     </FieldSet>
   ),
+  flex: () => (
+    <Flex align="center" gap={2}>
+      <Button size="sm" variant="secondary">
+        A
+      </Button>
+      <Button size="sm" variant="secondary">
+        B
+      </Button>
+      <Button size="sm" variant="secondary">
+        C
+      </Button>
+    </Flex>
+  ),
+  grid: () => (
+    <Grid columns={3} gap={2} className="preview__fill">
+      {['A', 'B', 'C'].map((name) => (
+        <Card key={name}>
+          <CardHeader>
+            <CardTitle>{name}</CardTitle>
+          </CardHeader>
+        </Card>
+      ))}
+    </Grid>
+  ),
   icon: () => (
     <>
       <Icon icon={Search} size="lg" />
@@ -206,6 +276,14 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
     </>
   ),
   input: (copy) => <Input size="sm" iconLeft={Search} placeholder={copy.name} />,
+  pageheader: (copy) => (
+    <PageHeader
+      className="preview__fill"
+      size="sm"
+      title={copy.settings}
+      description={copy.pageDescription}
+    />
+  ),
   popover: (copy) => (
     <div className="preview__stack preview__stack--center">
       <Card className="preview__bubble">
@@ -216,6 +294,12 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Button size="sm" variant="secondary">
         {copy.open}
       </Button>
+    </div>
+  ),
+  progress: (copy) => (
+    <div className="preview__fill preview__stack">
+      <Progress size="sm" aria-label={copy.uploadName} value={60} />
+      <Progress size="sm" aria-label={copy.uploadName} value={30} />
     </div>
   ),
   radio: (copy) => (
@@ -237,6 +321,18 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Separator className="preview__rule" />
       <Text size="sm">{copy.tabB}</Text>
     </div>
+  ),
+  sidebar: (copy) => (
+    <Sidebar aria-label={copy.sidebarName} className="preview__fill">
+      <SidebarGroup aria-label={copy.workspace}>
+        <SidebarItem>
+          <SidebarLink icon={Inbox} label={copy.inbox} notificationCount={12} aria-current="page" />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink icon={Bell} label={copy.notifications} />
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
   ),
   skeleton: () => (
     <div className="preview__fill preview__stack">

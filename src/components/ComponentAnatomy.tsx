@@ -12,7 +12,14 @@ import {
   AccordionItem,
   AccordionTrigger,
   Avatar,
+  AvatarGroup,
   Badge,
+  Box,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -30,14 +37,22 @@ import {
   EmptyState,
   Field,
   FieldSet,
+  Flex,
+  Grid,
   Icon,
   Input,
+  PageHeader,
+  Progress,
   Radio,
   RadioGroup,
   Select,
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -56,10 +71,22 @@ import {
   Textarea,
   TooltipProvider,
 } from '@yasmro/schatten'
-import { Check, Copy, Inbox, MoreHorizontal, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
+import {
+  Bell,
+  Check,
+  Copy,
+  Inbox,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  X,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { AnatomyPart } from '../i18n/anatomy'
 import type { DemoCopy } from '../i18n/ui'
+import { layoutFrame } from './layoutFrame'
 
 const DEMO_DATE = '2026-11-14'
 
@@ -113,10 +140,79 @@ const stages: Record<string, Stage> = {
     },
   },
   avatar: {
-    render: () => <Avatar size="lg" alt="" fallback="JD" />,
+    render: (copy) => (
+      <Avatar size="lg" alt="" fallback="JD" status="online" statusLabel={copy.online} />
+    ),
     targets: {
       frame: { sel: '.st-avatar', at: 0.1 },
       fallback: { sel: '.st-avatar__fallback', side: 'right' },
+      status: { sel: '.st-avatar__status', side: 'right' },
+    },
+  },
+  avatargroup: {
+    render: (copy) => (
+      <AvatarGroup
+        aria-label={copy.projectMembers}
+        size="lg"
+        max={3}
+        overflowLabel={(n) => copy.moreMembers.replace('{n}', String(n))}
+        items={copy.memberNames.map((name, i) => ({
+          id: name,
+          name,
+          fallback: copy.memberInitials[i],
+        }))}
+      />
+    ),
+    targets: {
+      avatar: { sel: '.st-avatar-group > .st-avatar:first-child', side: 'right' },
+      overflow: { sel: '.st-avatar-group > .st-avatar:last-child', side: 'right' },
+    },
+  },
+  box: {
+    render: (copy) => (
+      <Box padding={4} paddingY={2} style={layoutFrame}>
+        <Text>{copy.cardBody}</Text>
+      </Box>
+    ),
+    targets: {
+      container: { sel: '.st-box', side: 'right', frame: true },
+    },
+  },
+  flex: {
+    render: (copy) => (
+      <Flex align="center" gap={2} style={layoutFrame}>
+        <Button variant="secondary">{copy.cancel}</Button>
+        <Button>{copy.save}</Button>
+      </Flex>
+    ),
+    targets: {
+      container: { sel: '.st-flex', side: 'right', frame: true },
+    },
+  },
+  grid: {
+    render: () => (
+      <Grid columns={3} gap={2} style={layoutFrame}>
+        {['A', 'B', 'C'].map((name) => (
+          <Card key={name}>
+            <CardHeader>
+              <CardTitle>{name}</CardTitle>
+            </CardHeader>
+          </Card>
+        ))}
+      </Grid>
+    ),
+    targets: {
+      container: { sel: '.st-grid', side: 'right', frame: true },
+    },
+  },
+  progress: {
+    render: (copy) => (
+      <div className="mock__narrow">
+        <Progress size="lg" aria-label={copy.uploadName} value={60} />
+      </div>
+    ),
+    targets: {
+      bar: { sel: '.st-progress', side: 'right' },
     },
   },
   badge: {
@@ -129,6 +225,29 @@ const stages: Record<string, Stage> = {
       container: { sel: '.st-badge', side: 'right' },
       icon: { sel: '.st-badge svg' },
       label: { sel: part('label') },
+    },
+  },
+  breadcrumb: {
+    render: (copy) => (
+      <Breadcrumb aria-label={copy.breadcrumbName}>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink>{copy.projects}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+    targets: {
+      link: { sel: '.st-breadcrumb__link' },
+      // The separator is the item's ::before, at its left end.
+      separator: { sel: '.st-breadcrumb__item:nth-child(2)', side: 'bottom', at: 0.13 },
+      page: { sel: '.st-breadcrumb__page' },
     },
   },
   button: {
@@ -452,6 +571,37 @@ const stages: Record<string, Stage> = {
       textRight: { sel: '.st-input__text-right' },
     },
   },
+  pageheader: {
+    render: (copy) => (
+      <PageHeader
+        className="mock__header"
+        title={copy.settings}
+        description={copy.pageDescription}
+        breadcrumb={
+          <Breadcrumb aria-label={copy.breadcrumbName}>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbLink>{copy.projects}</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        }
+        actions={<Button variant="primary">{copy.save}</Button>}
+      />
+    ),
+    targets: {
+      breadcrumb: { sel: '.st-breadcrumb__page', side: 'right' },
+      title: { sel: '.st-page-header .st-text--heading', side: 'right' },
+      description: { sel: '.st-page-header .st-text--body', side: 'right' },
+      actions: { sel: '.st-page-header .st-btn', side: 'right' },
+    },
+  },
   popover: {
     mock: true,
     render: (copy) => (
@@ -532,6 +682,36 @@ const stages: Record<string, Stage> = {
     ),
     targets: {
       line: { sel: '.st-separator', side: 'right' },
+    },
+  },
+  sidebar: {
+    render: (copy) => (
+      <Sidebar aria-label={copy.sidebarName} className="mock__narrow">
+        <SidebarGroup label={copy.workspace}>
+          <SidebarItem>
+            <SidebarLink icon={Inbox} label={copy.inbox} notificationCount={12} />
+          </SidebarItem>
+          <SidebarItem>
+            <SidebarLink icon={Bell} label={copy.notifications} hasDot dotLabel={copy.unread} />
+          </SidebarItem>
+        </SidebarGroup>
+        <SidebarGroup label={copy.settings}>
+          <SidebarItem>
+            <SidebarLink label={copy.tabA} aria-current="page" />
+          </SidebarItem>
+          <SidebarItem>
+            <SidebarLink label={copy.tabB} />
+          </SidebarItem>
+        </SidebarGroup>
+      </Sidebar>
+    ),
+    targets: {
+      group: { sel: '.st-sidebar__group:last-child', side: 'bottom', frame: true },
+      label: { sel: '.st-sidebar__group-label', at: 0.2 },
+      icon: { sel: '.st-sidebar__link svg' },
+      current: { sel: '.st-sidebar__link[aria-current="page"]', side: 'right' },
+      count: { sel: '.st-sidebar__trailing', side: 'right' },
+      dot: { sel: '.st-sidebar__dot', side: 'right' },
     },
   },
   skeleton: {
@@ -646,7 +826,7 @@ const stages: Record<string, Stage> = {
   toast: {
     mock: true,
     render: (copy) => (
-      <div className="mock__wide">
+      <div className="mock__wide mock__timed">
         <Callout
           variant="success"
           appearance="solid"
@@ -658,9 +838,11 @@ const stages: Record<string, Stage> = {
             </Button>
           }
         />
+        <span className="mock__timer" data-part="timer" />
       </div>
     ),
     targets: {
+      timer: { sel: part('timer'), side: 'bottom', at: 0.8 },
       icon: { sel: '.st-callout__icon' },
       title: { sel: '.st-callout__title', at: 0.3 },
       description: { sel: '.st-callout__body', side: 'right' },

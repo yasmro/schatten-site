@@ -13,6 +13,7 @@ import type { Localized } from './guides'
 export const wcagCriteria = {
   '1.1.1': { en: 'Non-text Content', ja: '非テキストコンテンツ' },
   '1.3.1': { en: 'Info and Relationships', ja: '情報及び関係性' },
+  '1.3.2': { en: 'Meaningful Sequence', ja: '意味のある順序' },
   '1.3.5': { en: 'Identify Input Purpose', ja: '入力目的の特定' },
   '1.4.1': { en: 'Use of Color', ja: '色の使用' },
   '1.4.13': {
@@ -25,6 +26,7 @@ export const wcagCriteria = {
   '2.4.3': { en: 'Focus Order', ja: 'フォーカス順序' },
   '2.4.6': { en: 'Headings and Labels', ja: '見出し及びラベル' },
   '2.4.7': { en: 'Focus Visible', ja: 'フォーカスの可視化' },
+  '2.5.3': { en: 'Label in Name', ja: '名前の中にラベル' },
   '3.3.1': { en: 'Error Identification', ja: 'エラーの特定' },
   '3.3.2': { en: 'Labels or Instructions', ja: 'ラベル又は説明' },
   '3.3.3': { en: 'Error Suggestion', ja: 'エラー修正の提案' },
@@ -113,6 +115,14 @@ export const a11y: Record<string, ComponentA11y> = {
         en: 'In development, passing <code>src</code> without <code>alt</code> logs a warning.',
         ja: '開発時に <code>alt</code> を付けずに <code>src</code> を渡すと、警告を出す。',
       },
+      {
+        en: 'The status dot has a shape for each value, so colour is not the only signal. <code>statusLabel</code> is its accessible name.',
+        ja: '状態の点は値ごとに形が違うので、色だけで伝えることにはならない。<code>statusLabel</code> が点のアクセシブルネームになる。',
+      },
+      {
+        en: 'Without a <code>statusLabel</code>, or with a blank one, the dot is hidden from assistive technology and development warns.',
+        ja: '<code>statusLabel</code> がないか空のときは、点を支援技術から隠し、開発時に警告を出す。',
+      },
     ],
     yourJob: [
       {
@@ -123,8 +133,43 @@ export const a11y: Record<string, ComponentA11y> = {
         en: 'Initials do not replace the person’s name. When only the fallback can show, place the name next to the avatar or pass <code>aria-label</code>.',
         ja: 'イニシャルは人の名前の代わりにならない。フォールバックだけが表示されるときは、隣に名前を置くか <code>aria-label</code> を渡す。',
       },
+      {
+        en: 'Pass <code>statusLabel</code> with <code>status</code>, in the language of the page, such as “Online”. The type does not enforce it.',
+        ja: '<code>status</code> には、ページの言語で <code>statusLabel</code>（「オンライン」など）を一緒に渡す。型では必須にしていない。',
+      },
     ],
     wcag: ['1.1.1'],
+  },
+  avatargroup: {
+    builtIn: [
+      {
+        en: 'The root is <code>role="group"</code>. Each avatar is an image named by the member’s <code>name</code>, and the “+N” chip is named by <code>overflowLabel</code>.',
+        ja: '根の要素は <code>role="group"</code> になる。各アバターは画像として、メンバーの <code>name</code> を名前に持つ。「+N」のチップは <code>overflowLabel</code> が名前になる。',
+      },
+      {
+        en: 'The names of the folded members are not read out, only their count.',
+        ja: '折りたたんだメンバーの名前は読み上げず、人数だけを伝える。',
+      },
+      {
+        en: 'Nothing in it takes focus.',
+        ja: '中にフォーカスできるものはない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the group with <code>aria-label</code> or <code>aria-labelledby</code>, in the language of the page.',
+        ja: 'グループには、ページの言語で <code>aria-label</code> か <code>aria-labelledby</code> を渡して名前を付ける。',
+      },
+      {
+        en: 'Pass <code>overflowLabel</code> in the language of the page. Its default is English: “3 more”.',
+        ja: '<code>overflowLabel</code> は、ページの言語で渡す。標準は英語の「3 more」。',
+      },
+      {
+        en: 'When each member needs a link or a Tooltip, build the row yourself.',
+        ja: 'メンバーごとにリンクや Tooltip が要るときは、自分で並べて組む。',
+      },
+    ],
+    wcag: ['1.1.1', '1.3.1', '4.1.2'],
   },
   badge: {
     builtIn: [
@@ -152,6 +197,62 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['1.1.1', '1.4.1'],
+  },
+  box: {
+    builtIn: [
+      {
+        en: 'It has no role, name or keyboard behaviour of its own. Those come from the element <code>as</code> renders.',
+        ja: '自分の role・名前・キーボード操作は持たない。これらは <code>as</code> で描画した要素から得る。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself and make every child an <code>&lt;li&gt;</code>. Without it, Safari (VoiceOver) drops the list semantics.',
+        ja: '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。渡さないと、Safari（VoiceOver）では一覧の意味が消える。',
+      },
+      {
+        en: 'Give <code>as="section"</code> an <code>aria-label</code> or <code>aria-labelledby</code>, or it is not a landmark. Give <code>as="nav"</code> an <code>aria-label</code> when the page has more than one navigation.',
+        ja: '<code>as="section"</code> には <code>aria-label</code> か <code>aria-labelledby</code> を渡す。渡さないとランドマークにならない。ページにナビゲーションが複数あるときは、<code>as="nav"</code> に <code>aria-label</code> を渡す。',
+      },
+    ],
+    wcag: ['1.3.1'],
+  },
+  breadcrumb: {
+    builtIn: [
+      {
+        en: 'Renders <code>&lt;nav&gt;</code>, <code>&lt;ol&gt;</code> and <code>&lt;li&gt;</code>, so a screen reader can tell it is navigation and how many levels there are.',
+        ja: '<code>&lt;nav&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code> で描画する。スクリーンリーダーに、ナビゲーションであることと階層の数が伝わる。',
+      },
+      {
+        en: '<code>BreadcrumbPage</code> carries <code>aria-current="page"</code>. It is not a link and takes no focus.',
+        ja: '<code>BreadcrumbPage</code> には <code>aria-current="page"</code> が付く。リンクではないので、フォーカスは止まらない。',
+      },
+      {
+        en: 'The separators are drawn by CSS and have no text, so they are not read out.',
+        ja: '区切りは CSS が描き、テキストを持たないので読み上げられない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'The <code>&lt;nav&gt;</code> is named “Breadcrumb” by default. Pass <code>aria-label</code> in the language of the page, such as “パンくずリスト” on a Japanese page.',
+        ja: '<code>&lt;nav&gt;</code> の名前は渡さなければ「Breadcrumb」になる。<code>aria-label</code> に「パンくずリスト」のようにページの言語の文言を渡す。',
+      },
+      {
+        en: 'If the current page stays a link, set <code>aria-current="page"</code> on that <code>BreadcrumbLink</code>.',
+        ja: '現在のページもリンクにするときは、その <code>BreadcrumbLink</code> に <code>aria-current="page"</code> を付ける。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves to the next link. The current page is skipped.',
+          ja: '次のリンクに移る。現在のページには止まらない。',
+        },
+      },
+      { key: 'Enter', action: { en: 'Follows the link.', ja: 'リンク先に移動する。' } },
+    ],
+    wcag: ['1.3.1', '2.1.1', '2.4.7', '4.1.2'],
   },
   button: {
     builtIn: [
@@ -484,6 +585,10 @@ export const a11y: Record<string, ComponentA11y> = {
         ja: '開くと、本文の最初のフォーカス可能な要素にフォーカスが移る。本文になければ、実行ボタンに移る。開いている間、Tab での移動はダイアログの中にとどまる。',
       },
       {
+        en: 'On close, focus returns to the element that was focused before the dialog opened, usually the button that opened it.',
+        ja: '閉じると、開く前にフォーカスしていた要素（多くは開くボタン）にフォーカスが戻る。',
+      },
+      {
         en: 'While open, the rest of the page is hidden from assistive technology.',
         ja: '開いている間、ページのほかの部分は支援技術から隠れる。',
       },
@@ -494,8 +599,8 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     yourJob: [
       {
-        en: 'Dialog has no trigger of its own, so it does not move focus back when it closes. After it closes, focus the element that opened it.',
-        ja: 'Dialog は自身のトリガーを持たないので、閉じてもフォーカスを元に戻さない。閉じたあと、ダイアログを開いた要素にフォーカスを戻す。',
+        en: 'An element with <code>autoFocus</code> in the body keeps Dialog from recording what was focused before it opened. In that case, focus the element that opened the dialog yourself after it closes.',
+        ja: '本文に <code>autoFocus</code> の要素があると、Dialog は開く前のフォーカスの位置を記録できない。その場合は、閉じたあと、ダイアログを開いた要素に自分でフォーカスを戻す。',
       },
       {
         en: 'Write the question or task in <code>title</code>, and name <code>actionButton</code> after the action, such as “Delete”.',
@@ -637,6 +742,10 @@ export const a11y: Record<string, ComponentA11y> = {
         en: 'The error state sets <code>aria-invalid</code> on the control, and <code>required</code> sets <code>aria-required</code>.',
         ja: 'エラー状態ではコントロールに <code>aria-invalid</code> を付け、<code>required</code> では <code>aria-required</code> を付ける。',
       },
+      {
+        en: 'The <code>requiredLabel</code> and <code>optionalLabel</code> Badges are <code>aria-hidden</code> and sit outside the <code>&lt;label&gt;</code>, so they are not part of the control’s name.',
+        ja: '<code>requiredLabel</code> と <code>optionalLabel</code> の Badge は <code>aria-hidden</code> で、<code>&lt;label&gt;</code> の外にある。コントロールの名前には含まれない。',
+      },
     ],
     yourJob: [
       {
@@ -654,6 +763,10 @@ export const a11y: Record<string, ComponentA11y> = {
       {
         en: 'The <code>tooltip</code> text is not linked to the control. Put anything needed to fill in the field in <code>description</code>.',
         ja: '<code>tooltip</code> の文はコントロールに関連付かない。入力に必要な情報は <code>description</code> に書く。',
+      },
+      {
+        en: 'DateCalendar and DateRangeCalendar cannot take <code>aria-required</code>. With <code>requiredLabel</code>, pass the requirement as text through <code>aria-describedby</code>.',
+        ja: 'DateCalendar と DateRangeCalendar には <code>aria-required</code> を付けられない。<code>requiredLabel</code> を使うときは、必須であることを <code>aria-describedby</code> の文で伝える。',
       },
     ],
     wcag: ['1.3.1', '3.3.1', '3.3.2', '3.3.3', '4.1.2'],
@@ -684,6 +797,48 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['1.3.1', '3.3.2'],
+  },
+  flex: {
+    builtIn: [
+      {
+        en: 'It has no role, name or keyboard behaviour of its own. Those come from the element <code>as</code> renders.',
+        ja: '自分の role・名前・キーボード操作は持たない。これらは <code>as</code> で描画した要素から得る。',
+      },
+      {
+        en: 'It has no reverse direction, so the visual order always matches the DOM and focus order.',
+        ja: '逆向きの方向はないので、見た目の順序は、DOM とフォーカスの順序と必ず一致する。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself and make every child an <code>&lt;li&gt;</code>. Without it, Safari (VoiceOver) drops the list semantics.',
+        ja: '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。渡さないと、Safari（VoiceOver）では一覧の意味が消える。',
+      },
+      {
+        en: 'Give <code>as="section"</code> an <code>aria-label</code> or <code>aria-labelledby</code>, or it is not a landmark. Give <code>as="nav"</code> an <code>aria-label</code> when the page has more than one navigation.',
+        ja: '<code>as="section"</code> には <code>aria-label</code> か <code>aria-labelledby</code> を渡す。渡さないとランドマークにならない。ページにナビゲーションが複数あるときは、<code>as="nav"</code> に <code>aria-label</code> を渡す。',
+      },
+    ],
+    wcag: ['1.3.1', '1.3.2', '2.4.3'],
+  },
+  grid: {
+    builtIn: [
+      {
+        en: 'It has no role, name or keyboard behaviour of its own. Those come from the element <code>as</code> renders.',
+        ja: '自分の role・名前・キーボード操作は持たない。これらは <code>as</code> で描画した要素から得る。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code> yourself and make every child an <code>&lt;li&gt;</code>. Without it, Safari (VoiceOver) drops the list semantics.',
+        ja: '<code>as="ul"</code> や <code>as="ol"</code> にするときは、<code>role="list"</code> を自分で渡し、子はすべて <code>&lt;li&gt;</code> にする。渡さないと、Safari（VoiceOver）では一覧の意味が消える。',
+      },
+      {
+        en: 'Give <code>as="section"</code> an <code>aria-label</code> or <code>aria-labelledby</code>, or it is not a landmark. Give <code>as="nav"</code> an <code>aria-label</code> when the page has more than one navigation.',
+        ja: '<code>as="section"</code> には <code>aria-label</code> か <code>aria-labelledby</code> を渡す。渡さないとランドマークにならない。ページにナビゲーションが複数あるときは、<code>as="nav"</code> に <code>aria-label</code> を渡す。',
+      },
+    ],
+    wcag: ['1.3.1'],
   },
   icon: {
     builtIn: [
@@ -743,6 +898,37 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.3.1', '1.3.5', '3.3.2', '4.1.2'],
   },
+  pageheader: {
+    builtIn: [
+      {
+        en: '<code>title</code> renders as a heading element, <code>&lt;h1&gt;</code> by default.',
+        ja: '<code>title</code> は見出し要素として描画する。標準は <code>&lt;h1&gt;</code>。',
+      },
+      {
+        en: 'The breadcrumb comes before the title in the DOM, so the reading order matches the visual order. On a narrow screen, the actions move below the title and keep their place in the order.',
+        ja: 'パンくずリストは DOM でもタイトルの前に置かれるので、読み上げの順序と見た目の順序が一致する。幅が狭い画面でアクションがタイトルの下に移っても、順序は変わらない。',
+      },
+      {
+        en: 'It has no role and renders no <code>&lt;header&gt;</code>, so it adds no landmark. The <code>Breadcrumb</code> brings its own <code>&lt;nav&gt;</code>.',
+        ja: 'role を持たず、<code>&lt;header&gt;</code> も描画しないので、ランドマークは増えない。<code>Breadcrumb</code> は自前の <code>&lt;nav&gt;</code> を持つ。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>headingLevel</code> to fit the page outline. The page’s title is normally its one <code>h1</code>.',
+        ja: '<code>headingLevel</code> はページの見出し構造に合わせて指定する。ページのタイトルは、ふつうそのページの唯一の <code>h1</code> にする。',
+      },
+      {
+        en: 'Wrap it in <code>&lt;header&gt;</code> or <code>&lt;main&gt;</code> when it should be a landmark. A <code>&lt;header&gt;</code> is a banner only at the top level of the page.',
+        ja: 'ランドマークにしたいときは、<code>&lt;header&gt;</code> か <code>&lt;main&gt;</code> で包む。<code>&lt;header&gt;</code> が banner になるのは、ページの最上位にあるときだけ。',
+      },
+      {
+        en: 'Name the <code>Breadcrumb</code> with <code>aria-label</code> in the language of the page.',
+        ja: '<code>Breadcrumb</code> には、ページの言語の文言で <code>aria-label</code> を渡す。',
+      },
+    ],
+    wcag: ['1.3.1', '2.4.6'],
+  },
   popover: {
     builtIn: [
       {
@@ -796,6 +982,41 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['2.1.1', '2.4.3', '4.1.2'],
+  },
+  progress: {
+    builtIn: [
+      {
+        en: 'Built on the native <code>&lt;progress&gt;</code>. The browser supplies the <code>progressbar</code> role and the value.',
+        ja: 'ブラウザ標準の <code>&lt;progress&gt;</code> を使っている。<code>progressbar</code> の role と値はブラウザが与える。',
+      },
+      {
+        en: 'The default announcement is a percentage, “60%”.',
+        ja: '読み上げは標準では「60%」のような割合になる。',
+      },
+      {
+        en: 'In development, it warns once when no <code>aria-label</code>, <code>aria-labelledby</code> or <code>&lt;label&gt;</code> names it.',
+        ja: '開発時に <code>aria-label</code>・<code>aria-labelledby</code>・<code>&lt;label&gt;</code> のどれにも名前がないと、一度だけ警告を出す。',
+      },
+      {
+        en: 'Under <code>prefers-reduced-motion: reduce</code>, the indeterminate bar pulses in place instead of sliding.',
+        ja: '<code>prefers-reduced-motion: reduce</code> の環境では、不確定のバーは流れずその場で明滅する。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name it with <code>aria-label</code>, <code>aria-labelledby</code> or a <code>&lt;label htmlFor&gt;</code>. axe does not report a native <code>&lt;progress&gt;</code> with no name.',
+        ja: '<code>aria-label</code>・<code>aria-labelledby</code>・<code>&lt;label htmlFor&gt;</code> のどれかで名前を付ける。名前のない <code>&lt;progress&gt;</code> を axe は報告しない。',
+      },
+      {
+        en: 'To read steps, pass <code>aria-valuetext</code>, such as “3 of 5 steps”.',
+        ja: '段階として読ませるときは、<code>aria-valuetext</code>（「5 段階のうち 3」など）を渡す。',
+      },
+      {
+        en: 'Progress does not announce changes. For a completion message, keep a <code>role="status"</code> region mounted.',
+        ja: 'Progress は値の変化を通知しない。完了を知らせるときは、<code>role="status"</code> の領域を残したまま表示を書き換える。',
+      },
+    ],
+    wcag: ['1.3.1', '4.1.2', '4.1.3'],
   },
   radio: {
     builtIn: [
@@ -923,6 +1144,53 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.3.1'],
   },
+  sidebar: {
+    builtIn: [
+      {
+        en: 'Renders a <code>&lt;nav&gt;</code> with one <code>&lt;ul&gt;</code> per group. The group’s <code>label</code> names its list.',
+        ja: '<code>&lt;nav&gt;</code> の中に、グループごとの <code>&lt;ul&gt;</code> を描画する。グループの <code>label</code> がその一覧の名前になる。',
+      },
+      {
+        en: 'The current page is marked by a bar and a heavier weight as well as a background, so it does not depend on color.',
+        ja: '現在のページは背景のほかに左端の線と文字の太さでも示す。色だけに頼らない。',
+      },
+      {
+        en: 'A count is read as part of the link’s name, as in “Inbox 12”. The icon is hidden from assistive technology.',
+        ja: '件数は「受信箱 12」のように、リンクの名前の一部として読み上げられる。アイコンは支援技術からは隠れる。',
+      },
+      {
+        en: 'With <code>formatCount</code>, the text it returns is both what is shown and part of the link’s name (“Inbox 99+”), so a voice-control user can say what they see (WCAG 2.5.3).',
+        ja: '<code>formatCount</code> を使うと、返した文字列が見た目とリンクの名前（「受信箱 99+」）の両方になる。音声操作の利用者は、見えている文字をそのまま言える（WCAG 2.5.3）。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name the Sidebar with <code>aria-label</code> or <code>aria-labelledby</code>. It has no default name, and a page often has more than one <code>&lt;nav&gt;</code>.',
+        ja: 'Sidebar に <code>aria-label</code> か <code>aria-labelledby</code> で名前を付ける。既定の名前はなく、ページに <code>&lt;nav&gt;</code> が複数あることも多い。',
+      },
+      {
+        en: 'Set <code>aria-current="page"</code> on the link to the current page.',
+        ja: '現在のページへのリンクに <code>aria-current="page"</code> を付ける。',
+      },
+      {
+        en: 'Write what the dot means in <code>dotLabel</code>, such as “Unread messages”. The dot itself has no text.',
+        ja: 'ドットの意味を「未読のメッセージあり」のように <code>dotLabel</code> に書く。ドット自体にはテキストがない。',
+      },
+      {
+        en: 'When <code>formatCount</code> caps the number, as in <code>99+</code>, put the real number in <code>countLabel</code> if it matters, such as “unread, over 99”.',
+        ja: '<code>formatCount</code> で <code>99+</code> のように上限を付けて、実際の数が大事なときは、<code>countLabel</code> に「未読、99 件超」のように書く。',
+      },
+      {
+        en: 'A group’s <code>label</code> is not a heading. For a group without a visible label, pass <code>aria-label</code> to <code>SidebarGroup</code>.',
+        ja: 'グループの <code>label</code> は見出し要素にならない。ラベルを表示しないグループには、<code>SidebarGroup</code> に <code>aria-label</code> を渡す。',
+      },
+    ],
+    keys: [
+      { key: 'Tab', action: { en: 'Moves to the next link.', ja: '次のリンクに移る。' } },
+      { key: 'Enter', action: { en: 'Follows the link.', ja: 'リンク先に移動する。' } },
+    ],
+    wcag: ['1.3.1', '1.4.1', '2.1.1', '2.4.7', '2.5.3', '4.1.2'],
+  },
   skeleton: {
     builtIn: [
       {
@@ -955,6 +1223,10 @@ export const a11y: Record<string, ComponentA11y> = {
       {
         en: 'The animated graphic is hidden from assistive technology.',
         ja: 'アニメーションの図形は、支援技術からは隠れる。',
+      },
+      {
+        en: 'Under <code>prefers-reduced-motion: reduce</code>, the rotation and scaling stop, and a slow opacity pulse shows that work is still running.',
+        ja: '<code>prefers-reduced-motion: reduce</code> の環境では、回転と拡大縮小を止める。処理が続いていることは、不透明度のゆっくりした明滅で示す。',
       },
     ],
     yourJob: [
@@ -1156,18 +1428,26 @@ export const a11y: Record<string, ComponentA11y> = {
         ja: 'Toast は polite のライブリージョンに表示する。スクリーンリーダーは読み上げ中の内容を遮らずに読み上げる。',
       },
       {
-        en: 'The timer that closes a toast pauses while the pointer is over the toasts and while the browser tab is hidden.',
-        ja: 'ポインターが Toast の上にある間と、ブラウザーのタブが隠れている間は、自動で閉じるまでの時間が止まる。',
+        en: 'The timer that closes a toast pauses while the pointer is over the toasts, while focus is inside them, and while the browser tab is hidden.',
+        ja: 'ポインターが Toast の上にある間、Toast の中にフォーカスがある間、ブラウザーのタブが隠れている間は、自動で閉じるまでの時間が止まる。',
       },
       {
-        en: 'The variant icon is hidden from assistive technology, and the close button is named “Close”.',
-        ja: 'variant のアイコンは支援技術からは隠れる。閉じるボタンの名前は「Close」になる。',
+        en: 'The bar that shows the time left is hidden from assistive technology. Under <code>prefers-reduced-motion</code>, it shrinks in four steps instead of continuously.',
+        ja: '残り時間を示すバーは支援技術からは隠れる。<code>prefers-reduced-motion</code> が有効なときは、なめらかに縮まず、4段階で短くなる。',
+      },
+      {
+        en: 'The variant icon is hidden from assistive technology. The close button is named “Close” unless <code>closeLabel</code> is passed.',
+        ja: 'variant のアイコンは支援技術からは隠れる。閉じるボタンの名前は、<code>closeLabel</code> を渡さなければ「Close」になる。',
       },
     ],
     yourJob: [
       {
         en: 'Do not make a toast the only way to reach an action. It closes after 5 seconds by default.',
         ja: '操作の手段を Toast だけにしない。Toast は標準で 5 秒後に閉じる。',
+      },
+      {
+        en: 'Pass <code>closeLabel</code> in the language of the page, such as “閉じる” on a Japanese page.',
+        ja: '<code>closeLabel</code> には、「閉じる」のようにページの言語の文言を渡す。',
       },
       {
         en: 'Give <code>toast.loading</code> a <code>title</code>. Without it, a screen reader has nothing to announce.',

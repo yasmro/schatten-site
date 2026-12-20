@@ -8,7 +8,14 @@ import {
   AccordionItem,
   AccordionTrigger,
   Avatar,
+  AvatarGroup,
   Badge,
+  Box,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -36,11 +43,15 @@ import {
   EmptyState,
   Field,
   FieldSet,
+  Flex,
+  Grid,
   Icon,
   Input,
+  PageHeader,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  Progress,
   Radio,
   RadioGroup,
   Select,
@@ -49,6 +60,10 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -72,9 +87,10 @@ import {
   TooltipTrigger,
   toast,
 } from '@yasmro/schatten'
-import { Inbox, Plus, Search } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { Bell, Inbox, Plus, Search } from 'lucide-react'
+import { type MouseEvent, type ReactNode, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { layoutFrame } from './layoutFrame'
 
 function DialogDemo({ copy }: { copy: DemoCopy }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -92,6 +108,47 @@ function DialogDemo({ copy }: { copy: DemoCopy }) {
         cancelButton={{ label: copy.cancel }}
       />
     </>
+  )
+}
+
+// The demo links have nowhere to go, so a click stays on the page.
+const stay = (event: MouseEvent) => event.preventDefault()
+
+function SidebarDemo({ copy }: { copy: DemoCopy }) {
+  const [current, setCurrent] = useState('account')
+  const link = (id: string) => ({
+    href: `#${id}`,
+    'aria-current': current === id ? ('page' as const) : undefined,
+    onClick: (event: MouseEvent) => {
+      event.preventDefault()
+      setCurrent(id)
+    },
+  })
+  return (
+    <Sidebar aria-label={copy.sidebarName} style={{ width: '16rem' }}>
+      <SidebarGroup label={copy.workspace}>
+        <SidebarItem>
+          <SidebarLink {...link('inbox')} icon={Inbox} label={copy.inbox} notificationCount={12} />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink
+            {...link('notifications')}
+            icon={Bell}
+            label={copy.notifications}
+            hasDot
+            dotLabel={copy.unread}
+          />
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup label={copy.settings}>
+        <SidebarItem>
+          <SidebarLink {...link('account')} label={copy.tabA} />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink {...link('billing')} label={copy.tabB} />
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
   )
 }
 
@@ -117,12 +174,25 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       ))}
     </Accordion>
   ),
-  avatar: () => (
+  avatar: (copy) => (
     <>
       <Avatar size="sm" alt="Jane Doe" fallback="JD" />
       <Avatar size="md" alt="Jane Doe" fallback="JD" />
-      <Avatar size="lg" alt="Jane Doe" fallback="JD" />
+      <Avatar size="lg" alt="Jane Doe" fallback="JD" status="online" statusLabel={copy.online} />
     </>
+  ),
+  avatargroup: (copy) => (
+    <AvatarGroup
+      aria-label={copy.projectMembers}
+      size="lg"
+      max={4}
+      overflowLabel={(n) => copy.moreMembers.replace('{n}', String(n))}
+      items={copy.memberNames.map((name, i) => ({
+        id: name,
+        name,
+        fallback: copy.memberInitials[i],
+      }))}
+    />
   ),
   badge: (copy) => (
     <>
@@ -135,6 +205,30 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         {copy.delete}
       </Badge>
     </>
+  ),
+  box: (copy) => (
+    <Box padding={4} paddingY={2} style={layoutFrame}>
+      <Text>{copy.cardBody}</Text>
+    </Box>
+  ),
+  breadcrumb: (copy) => (
+    <Breadcrumb aria-label={copy.breadcrumbName}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#home" onClick={stay}>
+            {copy.navHome}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#projects" onClick={stay}>
+            {copy.projects}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   ),
   button: (copy) => (
     <>
@@ -246,6 +340,28 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       </Field>
     </FieldSet>
   ),
+  flex: (copy) => (
+    <Flex align="center" justify="between" gap={4} style={{ width: '100%' }}>
+      <Text as="span" variant="heading" size="lg">
+        {copy.projects}
+      </Text>
+      <Flex gap={2}>
+        <Button variant="secondary">{copy.cancel}</Button>
+        <Button>{copy.save}</Button>
+      </Flex>
+    </Flex>
+  ),
+  grid: () => (
+    <Grid autoFit="sm" gap={4} style={{ width: '100%' }}>
+      {['A', 'B', 'C', 'D'].map((name) => (
+        <Card key={name}>
+          <CardHeader>
+            <CardTitle>{name}</CardTitle>
+          </CardHeader>
+        </Card>
+      ))}
+    </Grid>
+  ),
   icon: () => (
     <>
       <Icon icon={Search} size="sm" />
@@ -258,6 +374,37 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Input type="email" iconLeft={Search} />
     </Field>
   ),
+  pageheader: (copy) => (
+    <PageHeader
+      title={copy.settings}
+      description={copy.pageDescription}
+      breadcrumb={
+        <Breadcrumb aria-label={copy.breadcrumbName}>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#home" onClick={stay}>
+                {copy.navHome}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#projects" onClick={stay}>
+                {copy.projects}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
+      actions={
+        <>
+          <Button variant="secondary">{copy.cancel}</Button>
+          <Button variant="primary">{copy.save}</Button>
+        </>
+      }
+    />
+  ),
   popover: (copy) => (
     <Popover>
       <PopoverTrigger>
@@ -267,6 +414,12 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         <Text size="sm">{copy.hint}</Text>
       </PopoverContent>
     </Popover>
+  ),
+  progress: (copy) => (
+    <Flex direction="column" gap={4} style={{ width: '100%' }}>
+      <Progress aria-label={copy.uploadName} value={60} />
+      <Progress aria-label={copy.uploadName} />
+    </Flex>
   ),
   radio: (copy) => (
     <Field label={copy.name}>
@@ -296,6 +449,7 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Text size="sm">{copy.tabB}</Text>
     </div>
   ),
+  sidebar: (copy) => <SidebarDemo copy={copy} />,
   skeleton: () => (
     // biome-ignore lint/a11y/useSemanticElements: the pattern Skeleton's TSDoc documents
     <div

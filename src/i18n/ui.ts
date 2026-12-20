@@ -24,20 +24,34 @@ interface Common {
   navBrand: string
   navComponents: string
   navFoundations: string
+  navGuides: string
 }
 
 interface Landing {
   metaDescription: string
-  heroTitle: string
-  heroLead: Html
+  heroTitle: Html
+  heroLead: string
   ctaGetStarted: string
   ctaComponents: string
-  proofTitle: string
-  proofDesc: string
-  proofRenderLabel: string
-  proofRenderButton: string
-  proofFooter: Html
-  calloutNote: Html
+  installCopy: string
+  seasonTitle: string
+  seasonLead: string
+  seasonLabel: string
+  seasonNone: string
+  layersTitle: string
+  layersLead: string
+  layersReact: string
+  layersHtml: string
+  layersNote: Html
+  sampleButton: string
+  componentsTitle: string
+  componentsLead: string
+  componentsAll: string
+  groundTitle: string
+  foundationsTitle: string
+  foundationsBody: string
+  brandTitle: string
+  brandBody: string
 }
 
 interface Brand {
@@ -114,6 +128,7 @@ interface ComponentDetail {
   doLabel: string
   dontLabel: string
   storybookCta: string
+  sourceCta: string
   breadcrumbLabel: string
   tabs: { overview: string; guidelines: string; accessibility: string }
   anatomyTitle: string
@@ -148,6 +163,8 @@ export interface DemoCopy {
   name: string
   email: string
   errorMessage: string
+  requiredBadge: string
+  optionalBadge: string
   notifications: string
   terms: string
   message: string
@@ -213,7 +230,24 @@ export interface DemoCopy {
   navBlog: string
   updatedAt: string
   tooltipLong: string
+  // Breadcrumb and Sidebar
+  breadcrumbName: string
+  sidebarName: string
+  workspace: string
+  settings: string
+  projects: string
+  inbox: string
+  unread: string
   learnMore: string
+  pageDescription: string
+  // AvatarGroup, Avatar status and Progress
+  memberNames: readonly string[]
+  memberInitials: readonly string[]
+  projectMembers: string
+  online: string
+  uploadName: string
+  /** Accessible name of the "+N" chip; `{n}` is replaced by the count. */
+  moreMembers: string
 }
 
 interface Strings {
@@ -233,24 +267,40 @@ export const ui: Record<Locale, Strings> = {
       navBrand: 'Brand',
       navComponents: 'Components',
       navFoundations: 'Foundations',
+      navGuides: 'Guides',
     },
     landing: {
       metaDescription:
         'Schatten design system — React components and a framework-agnostic CSS class API on one token foundation.',
-      heroTitle: 'Interfaces with shadow, shipped in two layers.',
+      heroTitle: 'One design system,<br>for React and plain HTML',
       heroLead:
-        'React components, and CSS classes you can use in plain HTML. Schatten ships both on one set of design tokens.<br>This page is built with the React components and rendered to static HTML at build time; what reaches your browser is that HTML and the single stylesheet we publish.',
+        'Use Schatten as React components, or write its CSS classes straight into your markup. Both read the same design tokens, so a button looks the same either way.',
       ctaGetStarted: 'Get started',
       ctaComponents: 'Browse components',
-      proofTitle: 'One button, two ways to write it',
-      proofDesc:
-        'React or plain HTML — the same single stylesheet arrives, so the render is identical.',
-      proofRenderLabel: 'Render (live on this page)',
-      proofRenderButton: 'Save',
-      proofFooter:
-        'This sample is painted by the same <code>dist/schatten.css</code> as the page you are reading.',
-      calloutNote:
-        'Dark mode follows the OS setting (<code>prefers-color-scheme</code>). That switch is the token layer’s job too — zero page-side code.',
+      installCopy: 'Copy the install command',
+      seasonTitle: 'Colors that follow the calendar',
+      seasonLead:
+        'This page opens in the season of today’s date. Pick another one and only the colors change. Every season has the same lightness, so text stays just as readable.',
+      seasonLabel: 'Season',
+      seasonNone: 'No season',
+      layersTitle: 'Write it in React or in HTML',
+      layersLead:
+        'The button under each sample is live: one is the React component, the other is the HTML as written.',
+      layersReact: 'React',
+      layersHtml: 'HTML',
+      layersNote:
+        'For components that open, close or select, such as Dialog and Select, the CSS covers the look only. The behavior comes from the React component or your own JavaScript.',
+      sampleButton: 'Save',
+      componentsTitle: '{count} components, documented',
+      componentsLead:
+        'Each page has a live demo, usage guidelines, props, and accessibility notes.',
+      componentsAll: 'See all components',
+      groundTitle: 'What the look is built on',
+      foundationsTitle: 'Foundations',
+      foundationsBody:
+        'Color, typography, spacing, motion and the other tokens, with their values and when to use them.',
+      brandTitle: 'Brand concept',
+      brandBody: 'Why a library named “shadow” is drawn as a gradation between paper and ink.',
     },
     brand: {
       pageTitle: 'Brand Concept',
@@ -359,6 +409,7 @@ export const ui: Record<Locale, Strings> = {
         display: 'Data display',
         navigation: 'Navigation',
         feedback: 'Feedback',
+        layout: 'Layout',
         overlay: 'Overlay',
       },
       storybookTitle: 'Storybook',
@@ -371,6 +422,7 @@ export const ui: Record<Locale, Strings> = {
       doLabel: 'Do',
       dontLabel: 'Don’t',
       storybookCta: 'Open in Storybook',
+      sourceCta: 'View source on GitHub',
       breadcrumbLabel: 'Breadcrumb',
       tabs: { overview: 'Overview', guidelines: 'Guidelines', accessibility: 'Accessibility' },
       anatomyTitle: 'Parts',
@@ -418,6 +470,8 @@ export const ui: Record<Locale, Strings> = {
       name: 'Name',
       email: 'Email address',
       errorMessage: 'Enter a full address, like name@example.com.',
+      requiredBadge: 'Required',
+      optionalBadge: 'Optional',
       notifications: 'Notifications',
       terms: 'Accept the terms',
       message: 'Message',
@@ -480,9 +534,31 @@ export const ui: Record<Locale, Strings> = {
       navPricing: 'Pricing',
       navBlog: 'Blog',
       updatedAt: 'Updated Nov 14',
+      breadcrumbName: 'Example breadcrumb',
+      sidebarName: 'Example side menu',
+      workspace: 'Workspace',
+      settings: 'Settings',
+      projects: 'Projects',
+      inbox: 'Inbox',
+      unread: 'Unread notifications',
       tooltipLong:
         'Members can view and edit. Owners can also change billing and remove members. See the member settings for details.',
       learnMore: 'Learn more',
+      pageDescription: 'Manage the members and notifications of this project.',
+      memberNames: [
+        'Jane Doe',
+        'Akira Kato',
+        'Yuki Ono',
+        'Mia Chen',
+        'Sam Lee',
+        'Ren Sato',
+        'Ana Silva',
+      ],
+      memberInitials: ['JD', 'AK', 'YO', 'MC', 'SL', 'RS', 'AS'],
+      projectMembers: 'Project members',
+      online: 'Online',
+      uploadName: 'Upload',
+      moreMembers: '{n} more members',
     },
   },
   ja: {
@@ -492,23 +568,39 @@ export const ui: Record<Locale, Strings> = {
       navBrand: 'ブランド',
       navComponents: 'コンポーネント',
       navFoundations: 'ファンデーション',
+      navGuides: 'ガイド',
     },
     landing: {
       metaDescription:
         'Schatten design system — React コンポーネントと、フレームワークに依存しない CSS クラス API を、共通のトークン基盤の上に。',
-      heroTitle: '階調のあるインターフェースを、ふたつの配信層で。',
+      heroTitle: 'React でも素の HTML でも、<br>同じ見た目をつくる',
       heroLead:
-        'React のコンポーネントと、素の HTML で使える CSS クラス。Schatten はこの両方を、共通のデザイントークンの上で提供しています。<br>このページ自体も React コンポーネントで組み、ビルド時に静的 HTML へ書き出しています。ブラウザに届くのは、その HTML と配布している CSS 1 枚です。',
-      ctaGetStarted: 'Get started',
+        'Schatten は、React のコンポーネントとしても、HTML に直接書く CSS クラスとしても使えるデザインシステムです。どちらも同じデザイントークンを参照するので、見た目がそろいます。',
+      ctaGetStarted: '使い始める',
       ctaComponents: 'コンポーネントを見る',
-      proofTitle: 'ひとつのボタン、ふたつの書き方',
-      proofDesc: 'React でも、素の HTML でも、届く CSS は同じ 1 枚。だから描画も同じになります。',
-      proofRenderLabel: 'Render(このページの実物)',
-      proofRenderButton: '保存',
-      proofFooter:
-        'この見本を描画しているのも、いま読んでいるページ全体と同じ <code>dist/schatten.css</code> です。',
-      calloutNote:
-        'ダークモードは OS 設定に追従します(<code>prefers-color-scheme</code>)。この切り替えもトークン層の仕事で、ページ側のコードはゼロです。',
+      installCopy: 'インストールコマンドをコピー',
+      seasonTitle: '暦に合わせて変わる色',
+      seasonLead:
+        'このページは、今日の日付の季節で開きます。ほかの季節を選ぶと、色だけが変わります。どの季節も明度は同じなので、文字の読みやすさは変わりません。',
+      seasonLabel: '季節',
+      seasonNone: '季節なし',
+      layersTitle: 'React でも HTML でも書ける',
+      layersLead:
+        'コードの下のボタンは、どちらも実物です。React のほうはコンポーネント、HTML のほうはコードをそのまま書いたものです。',
+      layersReact: 'React',
+      layersHtml: 'HTML',
+      layersNote:
+        'Dialog や Select のように、開閉や選択の動きがあるコンポーネントでは、CSS が受け持つのは見た目だけです。動きには、React のコンポーネントか自前の JavaScript を使います。',
+      sampleButton: '保存',
+      componentsTitle: '{count} 個のコンポーネント',
+      componentsLead:
+        '各ページに、動くデモ、使い方の指針、Props、アクセシビリティの説明があります。',
+      componentsAll: 'すべてのコンポーネントを見る',
+      groundTitle: '見た目のもとになる考え方',
+      foundationsTitle: 'ファンデーション',
+      foundationsBody: '色、文字、余白、動きなどのトークンの値と、使い分けの決まり。',
+      brandTitle: 'ブランドコンセプト',
+      brandBody: '「影」を名前に持つライブラリを、紙と墨のあいだの階調で表した理由。',
     },
     brand: {
       pageTitle: 'ブランドコンセプト',
@@ -605,6 +697,7 @@ export const ui: Record<Locale, Strings> = {
         display: 'データ表示',
         navigation: 'ナビゲーション',
         feedback: 'フィードバック',
+        layout: 'レイアウト',
         overlay: 'オーバーレイ',
       },
       storybookTitle: 'Storybook',
@@ -617,6 +710,7 @@ export const ui: Record<Locale, Strings> = {
       doLabel: '良い例',
       dontLabel: '悪い例',
       storybookCta: 'Storybook で開く',
+      sourceCta: 'GitHub でソースを見る',
       breadcrumbLabel: 'パンくずリスト',
       tabs: { overview: '概要', guidelines: 'ガイドライン', accessibility: 'アクセシビリティ' },
       anatomyTitle: 'パーツ',
@@ -663,6 +757,8 @@ export const ui: Record<Locale, Strings> = {
       name: '名前',
       email: 'メールアドレス',
       errorMessage: 'name@example.com の形式で入力してください。',
+      requiredBadge: '必須',
+      optionalBadge: '任意',
       notifications: '通知',
       terms: '利用規約に同意する',
       message: 'メッセージ',
@@ -724,10 +820,24 @@ export const ui: Record<Locale, Strings> = {
       navHome: 'ホーム',
       navPricing: '料金',
       navBlog: 'ブログ',
+      breadcrumbName: 'パンくずリストの例',
+      sidebarName: 'サイドメニューの例',
+      workspace: 'ワークスペース',
+      settings: '設定',
+      projects: 'プロジェクト',
+      inbox: '受信箱',
+      unread: '未読の通知あり',
       updatedAt: '11月14日に更新',
       tooltipLong:
         'メンバーは閲覧と編集ができます。オーナーは請求の変更とメンバーの削除もできます。詳しくはメンバーの設定を見てください。',
       learnMore: '詳しく見る',
+      pageDescription: 'このプロジェクトのメンバーと通知を管理します。',
+      memberNames: ['山田 花子', '加藤 明', '小野 雪', '陳 美亜', '李 三郎', '佐藤 蓮', '田中 愛'],
+      memberInitials: ['山', '加', '小', '陳', '李', '佐', '田'],
+      projectMembers: 'プロジェクトのメンバー',
+      online: 'オンライン',
+      uploadName: 'アップロード',
+      moreMembers: '他 {n} 人',
     },
   },
 }
