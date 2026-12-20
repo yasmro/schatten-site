@@ -6,6 +6,7 @@ import type { LucideIcon, LucideProps } from 'lucide-react'
 import { forwardRef } from 'react'
 
 function brandIcon(displayName: string, path: string): LucideIcon {
+  // biome-ignore lint/correctness/noComponentHookFactories: called only at module level, once per icon
   const BrandIcon = forwardRef<SVGSVGElement, LucideProps>(
     ({ size = 24, strokeWidth: _, ...props }, ref) => (
       <svg

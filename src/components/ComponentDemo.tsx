@@ -451,7 +451,6 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
   ),
   sidebar: (copy) => <SidebarDemo copy={copy} />,
   skeleton: () => (
-    // biome-ignore lint/a11y/useSemanticElements: the pattern Skeleton's TSDoc documents
     <div
       role="status"
       aria-busy="true"
