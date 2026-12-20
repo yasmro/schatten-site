@@ -352,7 +352,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 Build UI from Schatten's components before writing new CSS.
 
 - **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Icon`, `Input`, `Popover`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Text`, `Textarea`, `Toast`, `Tooltip`
-- **Composites (lv2)** — React only: `DatePicker`, `EmptyState`
+- **Composites (lv2)** — React only: `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
 `import { Button, EmptyState } from '@yasmro/schatten'`. Primitives and
