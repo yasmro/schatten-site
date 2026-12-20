@@ -43,6 +43,7 @@ import {
   FieldSet,
   Icon,
   Input,
+  PageHeader,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -326,6 +327,37 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
     <Field label={copy.email}>
       <Input type="email" iconLeft={Search} />
     </Field>
+  ),
+  pageheader: (copy) => (
+    <PageHeader
+      title={copy.settings}
+      description={copy.pageDescription}
+      breadcrumb={
+        <Breadcrumb aria-label={copy.breadcrumbName}>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#home" onClick={stay}>
+                {copy.navHome}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#projects" onClick={stay}>
+                {copy.projects}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
+      actions={
+        <>
+          <Button variant="secondary">{copy.cancel}</Button>
+          <Button variant="primary">{copy.save}</Button>
+        </>
+      }
+    />
   ),
   popover: (copy) => (
     <Popover>

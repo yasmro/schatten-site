@@ -32,6 +32,7 @@ import {
   FieldSet,
   Icon,
   Input,
+  PageHeader,
   Radio,
   RadioGroup,
   Select,
@@ -227,6 +228,14 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
     </>
   ),
   input: (copy) => <Input size="sm" iconLeft={Search} placeholder={copy.name} />,
+  pageheader: (copy) => (
+    <PageHeader
+      className="preview__fill"
+      size="sm"
+      title={copy.settings}
+      description={copy.pageDescription}
+    />
+  ),
   popover: (copy) => (
     <div className="preview__stack preview__stack--center">
       <Card className="preview__bubble">

@@ -37,6 +37,7 @@ import {
   FieldSet,
   Icon,
   Input,
+  PageHeader,
   Radio,
   RadioGroup,
   Select,
@@ -493,6 +494,37 @@ const stages: Record<string, Stage> = {
       textLeft: { sel: '.st-input__text-left' },
       field: { sel: '.st-input' },
       textRight: { sel: '.st-input__text-right' },
+    },
+  },
+  pageheader: {
+    render: (copy) => (
+      <PageHeader
+        className="mock__header"
+        title={copy.settings}
+        description={copy.pageDescription}
+        breadcrumb={
+          <Breadcrumb aria-label={copy.breadcrumbName}>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink>{copy.navHome}</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbLink>{copy.projects}</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbItem>
+                <BreadcrumbPage>{copy.settings}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        }
+        actions={<Button variant="primary">{copy.save}</Button>}
+      />
+    ),
+    targets: {
+      breadcrumb: { sel: '.st-breadcrumb__page', side: 'right' },
+      title: { sel: '.st-page-header .st-text--heading', side: 'right' },
+      description: { sel: '.st-page-header .st-text--body', side: 'right' },
+      actions: { sel: '.st-page-header .st-btn', side: 'right' },
     },
   },
   popover: {

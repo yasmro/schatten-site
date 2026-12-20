@@ -239,6 +239,7 @@ export interface DemoCopy {
   inbox: string
   unread: string
   learnMore: string
+  pageDescription: string
 }
 
 interface Strings {
@@ -534,6 +535,7 @@ export const ui: Record<Locale, Strings> = {
       tooltipLong:
         'Members can view and edit. Owners can also change billing and remove members. See the member settings for details.',
       learnMore: 'Learn more',
+      pageDescription: 'Manage the members and notifications of this project.',
     },
   },
   ja: {
@@ -805,6 +807,7 @@ export const ui: Record<Locale, Strings> = {
       tooltipLong:
         'メンバーは閲覧と編集ができます。オーナーは請求の変更とメンバーの削除もできます。詳しくはメンバーの設定を見てください。',
       learnMore: '詳しく見る',
+      pageDescription: 'このプロジェクトのメンバーと通知を管理します。',
     },
   },
 }

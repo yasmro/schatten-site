@@ -866,6 +866,75 @@ import { Search } from 'lucide-react'
       },
     ],
   },
+  pageheader: {
+    category: 'navigation',
+    summary: {
+      en: 'The top of a page: an optional breadcrumb, a title with its description, and the page’s actions in a fixed layout.',
+      ja: 'ページの先頭に置く。パンくずリスト、タイトルと説明、ページの操作を、決まった配置で並べる。',
+    },
+    usage: `import { Button, PageHeader } from '@yasmro/schatten'
+
+<PageHeader
+  breadcrumb={<Breadcrumb aria-label="Breadcrumb">…</Breadcrumb>}
+  title="Settings"
+  description="Manage the members and notifications of this project."
+  actions={<Button>Save</Button>}
+/>`,
+    sections: [
+      {
+        title: { en: 'Title and size', ja: 'タイトルとサイズ' },
+        rules: [
+          {
+            en: '<code>headingLevel</code> defaults to 1, the page’s one <code>h1</code>. Set it to fit the outline when the header sits inside a panel.',
+            ja: '<code>headingLevel</code> の標準値は 1 で、ページに 1 つの <code>h1</code> になる。パネルの中に置くときは、見出し構造に合わせて指定する。',
+          },
+          {
+            en: 'Pick <code>size</code> by where it sits: <code>sm</code> in a panel or a drawer, <code>md</code> on an ordinary page, <code>lg</code> on a landing or a top-level section page.',
+            ja: '<code>size</code> は置く場所で選ぶ。パネルやドロワーには <code>sm</code>、ふつうのページには <code>md</code>、ランディングや最上位のセクションのページには <code>lg</code> を使う。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Breadcrumb and actions', ja: 'パンくずリストとアクション' },
+        rules: [
+          {
+            en: 'Pass a <code>Breadcrumb</code> to <code>breadcrumb</code>. It is placed before the title in the DOM, so the reading order matches the visual order.',
+            ja: '<code>breadcrumb</code> には <code>Breadcrumb</code> を渡す。DOM でもタイトルの前に置かれるので、読み上げの順序と見た目の順序が一致する。',
+          },
+          {
+            en: 'Put the page’s actions in <code>actions</code>: one or more Buttons, several wrapped in a fragment. Keep to one primary Button. On a narrow screen, the row moves below the title.',
+            ja: 'ページの操作は <code>actions</code> に置く。Button を 1 つ以上渡し、複数なら Fragment で包む。primary の Button は 1 つにする。幅が狭い画面では、タイトルの下に移る。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Landmarks and styling', ja: 'ランドマークと見た目' },
+        rules: [
+          {
+            en: 'PageHeader renders no <code>&lt;header&gt;</code> and has no role. Wrap it in <code>&lt;header&gt;</code> or <code>&lt;main&gt;</code> yourself when it should be a landmark.',
+            ja: 'PageHeader は <code>&lt;header&gt;</code> を描画せず、role も持たない。ランドマークにしたいときは、<code>&lt;header&gt;</code> や <code>&lt;main&gt;</code> で包む。',
+          },
+          {
+            en: 'It sets no background and no border. Add a divider with <code>className</code> when the page wants one.',
+            ja: '背景と罫線は付かない。区切りの線が必要なときは、<code>className</code> で足す。',
+          },
+          {
+            en: '<code>description</code> is rendered inside a <code>&lt;p&gt;</code>, so pass inline content only.',
+            ja: '<code>description</code> は <code>&lt;p&gt;</code> の中に描画するので、インライン要素だけを渡す。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Without React', ja: 'React を使わない場合' },
+        rules: [
+          {
+            en: 'PageHeader is lv2 and ships for React only. Without React, compose the <code>.st-text</code> / <code>.st-btn</code> classes directly.',
+            ja: 'PageHeader は lv2 で、React 専用。React を使わないときは、<code>.st-text</code> / <code>.st-btn</code> のクラスを直接組み合わせる。',
+          },
+        ],
+      },
+    ],
+  },
   popover: {
     category: 'overlay',
     summary: {
