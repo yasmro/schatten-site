@@ -792,6 +792,37 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.3.1', '1.3.5', '3.3.2', '4.1.2'],
   },
+  pageheader: {
+    builtIn: [
+      {
+        en: '<code>title</code> renders as a heading element, <code>&lt;h1&gt;</code> by default.',
+        ja: '<code>title</code> は見出し要素として描画する。標準は <code>&lt;h1&gt;</code>。',
+      },
+      {
+        en: 'The breadcrumb comes before the title in the DOM, so the reading order matches the visual order. On a narrow screen, the actions move below the title and keep their place in the order.',
+        ja: 'パンくずリストは DOM でもタイトルの前に置かれるので、読み上げの順序と見た目の順序が一致する。幅が狭い画面でアクションがタイトルの下に移っても、順序は変わらない。',
+      },
+      {
+        en: 'It has no role and renders no <code>&lt;header&gt;</code>, so it adds no landmark. The <code>Breadcrumb</code> brings its own <code>&lt;nav&gt;</code>.',
+        ja: 'role を持たず、<code>&lt;header&gt;</code> も描画しないので、ランドマークは増えない。<code>Breadcrumb</code> は自前の <code>&lt;nav&gt;</code> を持つ。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Set <code>headingLevel</code> to fit the page outline. The page’s title is normally its one <code>h1</code>.',
+        ja: '<code>headingLevel</code> はページの見出し構造に合わせて指定する。ページのタイトルは、ふつうそのページの唯一の <code>h1</code> にする。',
+      },
+      {
+        en: 'Wrap it in <code>&lt;header&gt;</code> or <code>&lt;main&gt;</code> when it should be a landmark. A <code>&lt;header&gt;</code> is a banner only at the top level of the page.',
+        ja: 'ランドマークにしたいときは、<code>&lt;header&gt;</code> か <code>&lt;main&gt;</code> で包む。<code>&lt;header&gt;</code> が banner になるのは、ページの最上位にあるときだけ。',
+      },
+      {
+        en: 'Name the <code>Breadcrumb</code> with <code>aria-label</code> in the language of the page.',
+        ja: '<code>Breadcrumb</code> には、ページの言語の文言で <code>aria-label</code> を渡す。',
+      },
+    ],
+    wcag: ['1.3.1', '2.4.6'],
+  },
   popover: {
     builtIn: [
       {

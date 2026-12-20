@@ -705,6 +705,44 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  pageheader: [
+    {
+      id: 'breadcrumb',
+      name: { en: 'Breadcrumb', ja: 'パンくずリスト' },
+      api: 'breadcrumb',
+      desc: {
+        en: 'Optional. Pass a <code>Breadcrumb</code>. It comes before the title.',
+        ja: '省略できる。<code>Breadcrumb</code> を渡す。タイトルより前に置かれる。',
+      },
+    },
+    {
+      id: 'title',
+      name: { en: 'Title', ja: 'タイトル' },
+      api: 'title / headingLevel',
+      desc: {
+        en: 'Names the page. <code>headingLevel</code> sets the heading element, <code>h1</code> by default.',
+        ja: 'ページの名前を書く。<code>headingLevel</code> で見出しのレベルを決める。標準は <code>h1</code>。',
+      },
+    },
+    {
+      id: 'description',
+      name: { en: 'Description', ja: '説明' },
+      api: 'description',
+      desc: {
+        en: 'Optional. Says what the page is for.',
+        ja: '省略できる。このページで何ができるかを書く。',
+      },
+    },
+    {
+      id: 'actions',
+      name: { en: 'Actions', ja: 'アクション' },
+      api: 'actions',
+      desc: {
+        en: 'Optional. Buttons for the whole page, at the right of the title. They move below it on a narrow screen.',
+        ja: '省略できる。ページ全体への操作のボタンを、タイトルの右側に置く。幅が狭い画面では下に移る。',
+      },
+    },
+  ],
   popover: [
     {
       id: 'trigger',

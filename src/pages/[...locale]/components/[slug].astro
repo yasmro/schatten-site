@@ -726,6 +726,16 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
     padding-left: var(--spacing-6);
   }
 
+  /* PageHeader's text block is as wide as the free space, so a marker line on its
+     right edge would end in the blank. Size it to its text for the parts diagram. */
+  .mock__header > :last-child > :first-child {
+    flex: 0 1 auto;
+  }
+
+  .mock__header > :last-child > :first-child > * {
+    align-self: flex-start;
+  }
+
   /* The remaining-time bar on the bottom edge of a toast. */
   .mock__timed {
     position: relative;
