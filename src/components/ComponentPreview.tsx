@@ -36,6 +36,8 @@ import {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectTrigger,
   PageHeader,
   Progress,
   Radio,
@@ -60,12 +62,15 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
+  Tag,
+  TagsInput,
   Text,
   Textarea,
 } from '@yasmro/schatten'
 import { Bell, Check, Copy, Inbox, Pencil, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { Counts } from './CellGroupExamples'
 import { layoutFrame } from './layoutFrame'
 
 const DEMO_DATE = '2026-11-14'
@@ -167,6 +172,7 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       </CardHeader>
     </Card>
   ),
+  cellgroup: (copy) => <Counts copy={copy} />,
   checkbox: (copy) => (
     <div className="preview__stack">
       <Checkbox size="sm" label={copy.terms} defaultChecked />
@@ -276,6 +282,11 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
     </>
   ),
   input: (copy) => <Input size="sm" iconLeft={Search} placeholder={copy.name} />,
+  multiselect: (copy) => (
+    <MultiSelect defaultValue={copy.countries.slice(0, 2)}>
+      <MultiSelectTrigger size="sm" aria-label={copy.country} />
+    </MultiSelect>
+  ),
   pageheader: (copy) => (
     <PageHeader
       className="preview__fill"
@@ -382,6 +393,18 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
         <TabsTrigger value="b">{copy.tabB}</TabsTrigger>
       </TabsList>
     </Tabs>
+  ),
+  tag: (copy) => (
+    <>
+      {copy.keywordValues.map((tag) => (
+        <Tag key={tag} onRemove={() => {}}>
+          {tag}
+        </Tag>
+      ))}
+    </>
+  ),
+  tagsinput: (copy) => (
+    <TagsInput size="sm" defaultValue={copy.keywordValues.slice(0, 2)} aria-label={copy.keywords} />
   ),
   text: () => (
     <div className="preview__stack">

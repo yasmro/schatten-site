@@ -500,6 +500,21 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
     border-top: 1px solid var(--color-border);
   }
 
+  /* Examples that need the whole width, and must show how they wrap. */
+  .variants__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    padding: var(--spacing-4) var(--spacing-5) var(--spacing-5);
+  }
+
+  .variants__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
   /* Props */
   .props {
     display: flex;

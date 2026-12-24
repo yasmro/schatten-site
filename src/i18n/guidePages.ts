@@ -371,8 +371,8 @@ export const accessibilityPage = {
         'すべての操作に名前を付ける。入力欄は <code>label</code> のある Field に入れ、アイコンだけの Button には <code>aria-label</code> を渡す。',
       ),
       l(
-        'Some built-in names are in English: “Close” on Toast, “Breadcrumb” on Breadcrumb. On a page in another language, pass <code>closeLabel</code> and <code>aria-label</code>.',
-        'はじめから付いている名前には、英語のものがある（Toast の「Close」、Breadcrumb の「Breadcrumb」）。日本語のページでは、<code>closeLabel</code> と <code>aria-label</code> を渡す。',
+        'Some built-in names are in English: “Close” on Toast, “Breadcrumb” on Breadcrumb, “Remove” on Tag, and the announcements of TagsInput and MultiSelect. On a page in another language, pass <code>closeLabel</code>, <code>aria-label</code>, <code>removeLabel</code> and <code>labels</code>.',
+        'はじめから付いている名前や読み上げには、英語のものがある（Toast の「Close」、Breadcrumb の「Breadcrumb」、Tag の「Remove」、TagsInput と MultiSelect の読み上げ）。日本語のページでは、<code>closeLabel</code>・<code>aria-label</code>・<code>removeLabel</code>・<code>labels</code> を渡す。',
       ),
       l(
         'Build the heading outline yourself. Text takes the element from <code>as</code>, and AccordionTrigger the level from <code>headingLevel</code>.',
@@ -510,8 +510,8 @@ export const formPage = {
     rows: [
       [
         l(
-          'Input, Textarea, Select, Combobox, DatePicker',
-          'Input・Textarea・Select・Combobox・DatePicker',
+          'Input, Textarea, Select, Combobox, MultiSelect, TagsInput, DatePicker',
+          'Input・Textarea・Select・Combobox・MultiSelect・TagsInput・DatePicker',
         ),
         l('One Field each', '1つずつ Field で囲む'),
         l('<code>label</code> on Field', 'Field の <code>label</code>'),
@@ -636,7 +636,10 @@ export const formPage = {
         l('<code>register()</code>', '<code>register()</code>'),
       ],
       [
-        l('Select, Combobox, RadioGroup, DatePicker', 'Select・Combobox・RadioGroup・DatePicker'),
+        l(
+          'Select, Combobox, MultiSelect, TagsInput, RadioGroup, DatePicker',
+          'Select・Combobox・MultiSelect・TagsInput・RadioGroup・DatePicker',
+        ),
         l('<code>value</code>', '<code>value</code>'),
         l('<code>onValueChange</code>', '<code>onValueChange</code>'),
       ],
@@ -891,6 +894,20 @@ export const testingPage = {
         ),
       ],
       [
+        l('TagsInput', 'TagsInput'),
+        l(
+          'The <code>&lt;input&gt;</code>, not the field around it',
+          '外枠ではなく <code>&lt;input&gt;</code>',
+        ),
+      ],
+      [
+        l('MultiSelect', 'MultiSelect'),
+        l(
+          'The field of MultiSelectTrigger; MultiSelect itself takes none',
+          'MultiSelectTrigger の外枠（MultiSelect には付かない）',
+        ),
+      ],
+      [
         l('Table', 'Table'),
         l(
           'The <code>&lt;table&gt;</code>, not the box that scrolls',
@@ -923,8 +940,8 @@ export const testingPage = {
   floating: {
     title: l('Content that opens on top', '手前に開く内容'),
     lead: l(
-      'The contents of Select, Combobox, DatePicker, Popover, DropdownMenu, Tooltip and Dialog are added to the end of <code>&lt;body&gt;</code>. Search the whole page for them, not inside the element that opened them.',
-      'Select・Combobox・DatePicker・Popover・DropdownMenu・Tooltip・Dialog の中身は、<code>&lt;body&gt;</code> の末尾に追加される。開くのに使った要素の中ではなく、ページ全体から探す。',
+      'The contents of Select, Combobox, MultiSelect, DatePicker, Popover, DropdownMenu, Tooltip and Dialog are added to the end of <code>&lt;body&gt;</code>. Search the whole page for them, not inside the element that opened them.',
+      'Select・Combobox・MultiSelect・DatePicker・Popover・DropdownMenu・Tooltip・Dialog の中身は、<code>&lt;body&gt;</code> の末尾に追加される。開くのに使った要素の中ではなく、ページ全体から探す。',
     ),
     toast: l(
       'Find a Toast by its text. It is created by calling <code>toast()</code>, so there is no element to put an attribute on.',
@@ -946,8 +963,8 @@ export const testingPage = {
   jsdom: {
     title: l('Running in jsdom', 'jsdom で動かすとき'),
     lead: l(
-      'jsdom lacks two browser features Schatten relies on. Opening a Select or a Combobox calls <code>scrollIntoView</code>, and a Checkbox, Radio or Switch in a form uses <code>ResizeObserver</code>. Add empty versions in the setup file of Vitest or Jest.',
-      'jsdom には、Schatten が使うブラウザーの機能のうち2つがない。Select や Combobox は開くときに <code>scrollIntoView</code> を呼ぶ。フォームの中の Checkbox・Radio・Switch は <code>ResizeObserver</code> を使う。Vitest や Jest のセットアップ用のファイルに、何もしない実装を足す。',
+      'jsdom lacks two browser features Schatten relies on. Opening a Select, a Combobox or a MultiSelect calls <code>scrollIntoView</code>, and a Checkbox, Radio or Switch in a form uses <code>ResizeObserver</code>. Add empty versions in the setup file of Vitest or Jest.',
+      'jsdom には、Schatten が使うブラウザーの機能のうち2つがない。Select・Combobox・MultiSelect は開くときに <code>scrollIntoView</code> を呼ぶ。フォームの中の Checkbox・Radio・Switch は <code>ResizeObserver</code> を使う。Vitest や Jest のセットアップ用のファイルに、何もしない実装を足す。',
     ),
     rules: [
       l(

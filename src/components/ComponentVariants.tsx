@@ -26,6 +26,8 @@ import {
   Field,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectTrigger,
   Progress,
   Radio,
   RadioGroup,
@@ -40,18 +42,24 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Tag,
+  TagsInput,
   Text,
   Textarea,
 } from '@yasmro/schatten'
 import { ArrowRight, Inbox, Plus, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { Counts, InCard, Preferences, Stacked, WithBadge } from './CellGroupExamples'
+import { multiSelectLabels, removeName, tagsInputLabels } from './tagLabels'
 
 /** One axis-by-axis grid. `columns` labels the cells of every row. */
 export interface VariantPanel {
   title: string
   /** Fixed props shared by every cell, e.g. `size = md`. */
   note?: string
+  /** One example per row under its label, at the panel's full width. */
+  stacked?: boolean
   columns?: readonly string[]
   rows: readonly { label: string; cells: readonly ReactNode[] }[]
 }
@@ -167,6 +175,31 @@ const builders: Record<string, Builder> = {
           )),
         },
       ],
+    },
+  ],
+  multiselect: (copy, l) => [
+    {
+      // One size per row: side by side the fields are too narrow for a tag.
+      title: `size × ${l.state}`,
+      stacked: true,
+      rows: sizes.flatMap((s) =>
+        choiceStates.map(({ key, ...state }) => ({
+          label: `${s} / ${{ default: l.default, disabled: l.disabled, error: l.error }[key]}`,
+          cells: [
+            <div key={key} className="variants__field">
+              <MultiSelect disabled={'disabled' in state} defaultValue={[copy.countries[0]]}>
+                <MultiSelectTrigger
+                  size={s}
+                  isError={'isError' in state}
+                  clearable
+                  aria-label={`${copy.country} ${s} ${key}`}
+                  labels={multiSelectLabels(copy)}
+                />
+              </MultiSelect>
+            </div>,
+          ],
+        })),
+      ),
     },
   ],
   progress: (copy) => [
@@ -286,6 +319,19 @@ const builders: Record<string, Builder> = {
             </Card>
           )),
         },
+      ],
+    },
+  ],
+  cellgroup: (copy) => [
+    {
+      title: 'layout',
+      stacked: true,
+      rows: [
+        { label: 'row, labelPosition="bottom"', cells: [<Counts key="c" copy={copy} />] },
+        { label: 'row, labelPosition="top"', cells: [<Preferences key="p" copy={copy} />] },
+        { label: 'column, children', cells: [<Stacked key="s" copy={copy} />] },
+        { label: 'variant="unframed" in a Card', cells: [<InCard key="u" copy={copy} />] },
+        { label: 'badge', cells: [<WithBadge key="b" copy={copy} />] },
       ],
     },
   ],
@@ -577,6 +623,70 @@ const builders: Record<string, Builder> = {
       },
     ]
   },
+  tag: (copy) => [
+    {
+      title: 'size',
+      columns: sizes,
+      rows: [
+        {
+          label: 'Tag',
+          cells: sizes.map((s) => (
+            <Tag key={s} size={s}>
+              {copy.keywordValues[0]}
+            </Tag>
+          )),
+        },
+        ...[false, true].map((disabled) => ({
+          label: disabled ? 'disabled' : 'onRemove',
+          cells: sizes.map((s) => (
+            <Tag
+              key={s}
+              size={s}
+              disabled={disabled}
+              removeLabel={removeName(copy)(copy.keywordValues[0])}
+              onRemove={() => {}}
+            >
+              {copy.keywordValues[0]}
+            </Tag>
+          )),
+        })),
+      ],
+    },
+  ],
+  tagsinput: (copy, l) => [
+    {
+      title: `size × ${l.state}`,
+      stacked: true,
+      rows: [
+        ...sizes.map((s) => ({
+          label: `${s} / ${l.default}`,
+          cells: [
+            <div key={s} className="variants__field">
+              <TagsInput
+                size={s}
+                defaultValue={[copy.keywordValues[0]]}
+                aria-label={`${copy.keywords} ${s}`}
+                labels={tagsInputLabels(copy)}
+              />
+            </div>,
+          ],
+        })),
+        ...inputStates.slice(1).map(({ key, ...state }) => ({
+          label: `md / ${{ default: l.default, disabled: l.disabled, readOnly: l.readOnly, error: l.error }[key]}`,
+          cells: [
+            <div key={key} className="variants__field">
+              <TagsInput
+                {...state}
+                defaultValue={[copy.keywordValues[0]]}
+                aria-label={`${copy.keywords} ${key}`}
+                labels={tagsInputLabels(copy)}
+              />
+            </div>,
+          ],
+        })),
+      ],
+    },
+  ],
   textarea: (copy, l) => [
     {
       title: l.state,
@@ -629,39 +739,52 @@ export default function ComponentVariants({
               </Text>
             )}
           </div>
-          <div className="variants__scroll">
-            <table className="variants__grid">
-              {panel.columns && (
-                <thead>
-                  <tr>
-                    <td />
-                    {panel.columns.map((c) => (
-                      <th key={c} scope="col">
-                        <Text as="span" size="xs" color="muted">
-                          {c}
+          {panel.stacked ? (
+            <div className="variants__stack">
+              {panel.rows.map((row) => (
+                <div key={row.label} className="variants__item">
+                  <Text as="span" size="sm" color="muted">
+                    {row.label}
+                  </Text>
+                  {row.cells}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="variants__scroll">
+              <table className="variants__grid">
+                {panel.columns && (
+                  <thead>
+                    <tr>
+                      <td />
+                      {panel.columns.map((c) => (
+                        <th key={c} scope="col">
+                          <Text as="span" size="xs" color="muted">
+                            {c}
+                          </Text>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                )}
+                <tbody>
+                  {panel.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">
+                        <Text as="span" size="sm" color="muted">
+                          {row.label}
                         </Text>
                       </th>
-                    ))}
-                  </tr>
-                </thead>
-              )}
-              <tbody>
-                {panel.rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">
-                      <Text as="span" size="sm" color="muted">
-                        {row.label}
-                      </Text>
-                    </th>
-                    {row.cells.map((cell, i) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional
-                      <td key={i}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      {row.cells.map((cell, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional
+                        <td key={i}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </Card>
       ))}
     </div>
