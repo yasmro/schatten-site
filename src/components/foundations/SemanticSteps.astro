@@ -3,7 +3,7 @@
 // the token. The components are read from the package's per-component CSS, so
 // "Applied" and "Defined only" follow the installed release. Both badges are
 // neutral: a token nobody uses yet is a state, not a warning.
-import { Badge, Text } from '@yasmro/schatten'
+import { Badge, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import type { SemanticStep } from '../../i18n/foundations'
 import { statusLabels } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
@@ -21,27 +21,29 @@ const consumers = await tokenConsumers(steps.map(({ name }) => name))
 const separator = locale === 'ja' ? '、' : ', '
 ---
 
-<ul class="fnd__list">
+<CellGroup role="list">
   {
     steps.map(({ name, use }) => {
       const users = consumers[name] ?? []
       return (
-        <li class:list={['fnd__semantic', { 'fnd__semantic--specimen': property }]}>
-          {property && <span class="fnd__box" style={`${property}:var(${name})`} />}
-          <div class="fnd__text">
-            <Text as="span" size="sm"><code>{name}</code></Text>
-            <Text as="span" size="sm" color="muted">{use[locale]}</Text>
-            {users.length > 0 && (
-              <Text as="span" size="xs" color="subtle">
-                {statusLabels.usedBy[locale]}: {users.join(separator)}
-              </Text>
-            )}
+        <CellGroupItem role="listitem">
+          <div class:list={['fnd__semantic', { 'fnd__semantic--specimen': property }]}>
+            {property && <span class="fnd__box" style={`${property}:var(${name})`} />}
+            <div class="fnd__text">
+              <Text as="span" size="sm"><code>{name}</code></Text>
+              <Text as="span" size="sm" color="muted">{use[locale]}</Text>
+              {users.length > 0 && (
+                <Text as="span" size="xs" color="subtle">
+                  {statusLabels.usedBy[locale]}: {users.join(separator)}
+                </Text>
+              )}
+            </div>
+            <Badge variant="neutral" appearance={users.length > 0 ? 'subtle' : 'outline'} size="sm">
+              {statusLabels[users.length > 0 ? 'applied' : 'defined'][locale]}
+            </Badge>
           </div>
-          <Badge variant="neutral" appearance={users.length > 0 ? 'subtle' : 'outline'} size="sm">
-            {statusLabels[users.length > 0 ? 'applied' : 'defined'][locale]}
-          </Badge>
-        </li>
+        </CellGroupItem>
       )
     })
   }
-</ul>
+</CellGroup>

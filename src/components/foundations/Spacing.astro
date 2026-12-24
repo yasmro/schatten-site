@@ -1,5 +1,5 @@
 ---
-import { Button, Text } from '@yasmro/schatten'
+import { Button, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import { spacingPage as s } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import { listTokens } from '../../lib/library.mjs'
@@ -16,17 +16,19 @@ const tokens = listTokens().spacing
 ---
 
 <Section title={s.scaleTitle[locale]} lead={s.scaleLead[locale]}>
-  <ul class="fnd__list">
+  <CellGroup role="list">
     {
       tokens.map(({ name, value }) => (
-        <li class="fnd__row">
-          <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
-          <Text as="span" size="xs" color="subtle">{value}</Text>
-          <span class="fnd__bar" style={`width:var(${name})`} />
-        </li>
+        <CellGroupItem role="listitem">
+          <div class="fnd__row">
+            <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+            <Text as="span" size="xs" color="subtle">{value}</Text>
+            <span class="fnd__bar" style={`width:var(${name})`} />
+          </div>
+        </CellGroupItem>
       ))
     }
-  </ul>
+  </CellGroup>
 </Section>
 
 <Section title={s.recommendedTitle[locale]}>
