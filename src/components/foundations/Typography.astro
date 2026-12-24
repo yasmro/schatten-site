@@ -1,7 +1,7 @@
 ---
 // Typography page. Role samples are real `<Text>`; primitives paint through
 // `var(--token)`.
-import { Text } from '@yasmro/schatten'
+import { CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import { typeFaces, typeRoles, typographyPage as t } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import { listTokens } from '../../lib/library.mjs'
@@ -16,18 +16,20 @@ const tokens = listTokens()
 ---
 
 <Section title={t.familiesTitle[locale]}>
-  <ul class="fnd__list">
+  <CellGroup role="list">
     {
       typeFaces.map(({ token, name, note }) => (
-        <li class="fnd__face">
-          <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleLatin}</span>
-          <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleJa}</span>
-          <Text as="span" size="sm"><code>{token}</code> · {name}</Text>
-          <Text as="span" size="sm" color="muted" leading="relaxed" set:html={note[locale]} />
-        </li>
+        <CellGroupItem role="listitem">
+          <div class="fnd__face">
+            <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleLatin}</span>
+            <span class="fnd__specimen" style={`font-family:var(${token})`}>{t.sampleJa}</span>
+            <Text as="span" size="sm"><code>{token}</code> · {name}</Text>
+            <Text as="span" size="sm" color="muted" leading="relaxed" set:html={note[locale]} />
+          </div>
+        </CellGroupItem>
       ))
     }
-  </ul>
+  </CellGroup>
   <Section title={t.sizeAdjustTitle[locale]} lead={t.sizeAdjustLead[locale]} level="h3" />
 </Section>
 
@@ -35,14 +37,16 @@ const tokens = listTokens()
   {
     typeRoles.map(({ title, note, variant, sizes }) => (
       <Section title={title[locale]} lead={note[locale]} level="h3">
-        <ul class="fnd__list">
+        <CellGroup role="list">
           {sizes.map(({ size, use }) => (
-            <li class="fnd__role">
-              <Text as="span" variant={variant} size={size}>{use[locale]}</Text>
-              <Text as="span" size="xs" color="muted"><code>{variant}-{size}</code></Text>
-            </li>
+            <CellGroupItem role="listitem">
+              <div class="fnd__role">
+                <Text as="span" variant={variant} size={size}>{use[locale]}</Text>
+                <Text as="span" size="xs" color="muted"><code>{variant}-{size}</code></Text>
+              </div>
+            </CellGroupItem>
           ))}
-        </ul>
+        </CellGroup>
       </Section>
     ))
   }
@@ -50,28 +54,32 @@ const tokens = listTokens()
 
 <Section title={t.primitivesTitle[locale]} lead={t.primitivesLead[locale]}>
   <Section title={t.sizesTitle[locale]} level="h3">
-    <ul class="fnd__list">
+    <CellGroup role="list">
       {
         tokens.text.map(({ name, value }) => (
-          <li class="fnd__row">
-            <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
-            <Text as="span" size="xs" color="subtle">{value}</Text>
-            <span class="fnd__specimen" style={`font-size:var(${name})`}>{t.sample[locale]}</span>
-          </li>
+          <CellGroupItem role="listitem">
+            <div class="fnd__row">
+              <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+              <Text as="span" size="xs" color="subtle">{value}</Text>
+              <span class="fnd__specimen" style={`font-size:var(${name})`}>{t.sample[locale]}</span>
+            </div>
+          </CellGroupItem>
         ))
       }
-    </ul>
+    </CellGroup>
   </Section>
   <Section title={t.leadingTitle[locale]} level="h3">
-    <ul class="fnd__list">
+    <CellGroup role="list">
       {
         tokens.leading.map(({ name, value }) => (
-          <li class="fnd__row">
-            <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
-            <Text as="span" size="xs" color="subtle">{value}</Text>
-          </li>
+          <CellGroupItem role="listitem">
+            <div class="fnd__row">
+              <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+              <Text as="span" size="xs" color="subtle">{value}</Text>
+            </div>
+          </CellGroupItem>
         ))
       }
-    </ul>
+    </CellGroup>
   </Section>
 </Section>

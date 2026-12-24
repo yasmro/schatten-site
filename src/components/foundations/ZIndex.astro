@@ -1,5 +1,5 @@
 ---
-import { Text } from '@yasmro/schatten'
+import { CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import { zIndexPage as z } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import { listTokens } from '../../lib/library.mjs'
@@ -14,17 +14,19 @@ const { locale } = Astro.props
 ---
 
 <Section title={z.scaleTitle[locale]} lead={z.scaleLead[locale]}>
-  <ul class="fnd__list">
+  <CellGroup role="list">
     {
       listTokens().z.map(({ name, value }) => (
-        <li class="fnd__row">
-          <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
-          <Text as="span" size="xs" color="subtle">{value}</Text>
-          <Text as="span" size="sm" color="muted">{z.layers[name]?.[locale]}</Text>
-        </li>
+        <CellGroupItem role="listitem">
+          <div class="fnd__row">
+            <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+            <Text as="span" size="xs" color="subtle">{value}</Text>
+            <Text as="span" size="sm" color="muted">{z.layers[name]?.[locale]}</Text>
+          </div>
+        </CellGroupItem>
       ))
     }
-  </ul>
+  </CellGroup>
 </Section>
 
 <Section title={z.paintTitle[locale]} lead={z.paintLead[locale]}>

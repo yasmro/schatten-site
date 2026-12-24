@@ -1,7 +1,7 @@
 ---
 // `st-backdrop` is a CSS-only class with no component, so the specimens carry
 // the class themselves. The text and the panels on them are Schatten components.
-import { Card, CardHeader, CardTitle, Text } from '@yasmro/schatten'
+import { Card, CardHeader, CardTitle, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import { backdropPage as b } from '../../i18n/foundations'
 import { type Locale, ui } from '../../i18n/ui'
 import { listBackdropVariables, listSeasons } from '../../lib/library.mjs'
@@ -63,16 +63,18 @@ const seasons = listSeasons()
 </Section>
 
 <Section title={b.variablesTitle[locale]} lead={b.variablesLead[locale]}>
-  <ul class="fnd__list">
+  <CellGroup role="list">
     {
       variables.map((name) => (
-        <li class="fnd__variable">
-          <Text as="span" size="xs"><code>{name}</code></Text>
-          <Text as="span" size="sm" color="muted" set:html={b.variables[name][locale]} />
-        </li>
+        <CellGroupItem role="listitem">
+          <div class="fnd__variable">
+            <Text as="span" size="xs"><code>{name}</code></Text>
+            <Text as="span" size="sm" color="muted" set:html={b.variables[name][locale]} />
+          </div>
+        </CellGroupItem>
       ))
     }
-  </ul>
+  </CellGroup>
 </Section>
 
 <Section title={b.rulesTitle[locale]}>
@@ -101,7 +103,6 @@ const seasons = listSeasons()
     display: flex;
     flex-direction: column;
     gap: var(--spacing-1);
-    padding: var(--spacing-3) 0;
     overflow-wrap: anywhere;
   }
 </style>
