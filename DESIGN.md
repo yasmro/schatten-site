@@ -347,7 +347,7 @@ Stacking order uses the `--z-*` tokens (`--z-dropdown` through `--z-toast`).
 
 The `rounded` keys map to `--radius-<key>`. Corners are small. Use the
 role tokens: `pill` for badges, radios, and switches; `control` for buttons and
-inputs; `surface` for dialogs and menus. Buttons, inputs, and dialogs render
+inputs; `surface` for dialogs and menus. Buttons, inputs, dialogs, and tags render
 square today; `control` and `surface` are defined for when that changes.
 
 ## Motion & Micro-interaction
@@ -362,7 +362,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 
 Build UI from Schatten's components before writing new CSS.
 
-- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Text`, `Textarea`, `Toast`, `Tooltip`
+- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `CellGroup`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `MultiSelect`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Tag`, `TagsInput`, `Text`, `Textarea`, `Toast`, `Tooltip`
 - **Composites (lv2)** — React only: `AvatarGroup`, `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
@@ -405,6 +405,9 @@ only the `true` side, and `false` is the same as leaving them out.
 | `Callout` | `.st-callout` | `variant` | `neutral` (default), `success`, `error`, `warning`, `info` |
 | `Callout` | `.st-callout` | `appearance` | `subtle` (default), `solid` |
 | `Card` | `.st-card` | `variant` | `filled` (default), `plain` |
+| `CellGroup` | `.st-cell-group` | `direction` | `column` (default), `row` |
+| `CellGroup` | `.st-cell-group` | `variant` | `framed` (default), `unframed` |
+| `CellGroup` | `.st-cell-group` | `labelPosition` | `top` (default), `bottom` |
 | `Checkbox` | `.st-checkbox` | `size` | `sm`, `md` (default), `lg` |
 | `ComboboxTrigger` | `.st-combobox__trigger` | `size` | `sm`, `md` (default), `lg` |
 | `DropdownMenuItem` | `.st-dropdown-menu__item` | `variant` | `default` (default), `destructive` |
@@ -425,6 +428,7 @@ only the `true` side, and `false` is the same as leaving them out.
 | `Icon` | `.st-icon` | `size` | `sm`, `md` (default), `lg` |
 | `Icon` | `.st-icon` | `color` | `inherit` (default), `default`, `muted`, `subtle`, `vermillion`, `indigo`, `error`, `success`, `warning`, `info`, `inverted`, `inverted-muted`, `inverted-subtle` |
 | `Input` | `.st-input-wrapper` | `size` | `sm`, `md` (default), `lg` |
+| `MultiSelectTrigger` | `.st-multi-select__trigger` | `size` | `sm`, `md` (default), `lg` |
 | `PageHeader` | `.st-page-header` | `size` | `sm`, `md` (default), `lg` |
 | `Progress` | `.st-progress` | `size` | `sm`, `md` (default), `lg` |
 | `Radio` | `.st-radio` | `size` | `sm`, `md` (default), `lg` |
@@ -436,6 +440,8 @@ only the `true` side, and `false` is the same as leaving them out.
 | `Table` | `.st-table` | `striped` | `true` |
 | `Table` | `.st-table` | `bordered` | `true` |
 | `Table` | `.st-table` | `hoverable` | `true` |
+| `Tag` | `.st-tag` | `size` | `sm`, `md` (default), `lg` |
+| `TagsInput` | `.st-tags-input` | `size` | `sm`, `md` (default), `lg` |
 | `Text` | `.st-text` | `variant` | `body` (default), `label`, `heading` |
 | `Text` | `.st-text` | `family` | `sans` (default), `serif` |
 | `Text` | `.st-text` | `leading` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` |
