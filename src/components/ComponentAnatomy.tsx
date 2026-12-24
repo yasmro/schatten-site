@@ -41,6 +41,8 @@ import {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectTrigger,
   PageHeader,
   Progress,
   Radio,
@@ -67,6 +69,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
+  TagsInput,
   Text,
   Textarea,
   TooltipProvider,
@@ -86,7 +90,9 @@ import {
 import type { ReactNode } from 'react'
 import type { AnatomyPart } from '../i18n/anatomy'
 import type { DemoCopy } from '../i18n/ui'
+import { WithBadge } from './CellGroupExamples'
 import { layoutFrame } from './layoutFrame'
+import { removeName } from './tagLabels'
 
 const DEMO_DATE = '2026-11-14'
 
@@ -311,6 +317,20 @@ const stages: Record<string, Stage> = {
       description: { sel: '.st-card__description', side: 'right' },
       content: { sel: '.st-card__content', side: 'right', frame: true },
       footer: { sel: '.st-card__footer', side: 'right', frame: true },
+    },
+  },
+  cellgroup: {
+    render: (copy) => (
+      <div className="mock__wide">
+        <WithBadge copy={copy} />
+      </div>
+    ),
+    targets: {
+      frame: { sel: '.st-cell-group', side: 'right', at: 0.85 },
+      item: { sel: '.st-cell-group__item:last-child', at: 0.7, frame: true },
+      label: { sel: '.st-cell-group__label', at: 0.1 },
+      value: { sel: '.st-cell-group__value', side: 'bottom', at: 0.05 },
+      badge: { sel: '.st-cell-group__badge', at: 0.5 },
     },
   },
   checkbox: {
@@ -571,6 +591,37 @@ const stages: Record<string, Stage> = {
       textRight: { sel: '.st-input__text-right' },
     },
   },
+  multiselect: {
+    mock: true,
+    render: (copy) => (
+      <div className="mock__stack mock__narrow">
+        <MultiSelect defaultValue={[copy.countries[0]]}>
+          <MultiSelectTrigger clearable aria-label={copy.country} />
+        </MultiSelect>
+        <Card className="mock__menu" data-part="content">
+          <span className="mock__menu-item mock__menu-item--between" data-part="item">
+            <Text as="span" size="sm">
+              {copy.countries[0]}
+            </Text>
+            <Icon icon={Check} size="sm" />
+          </span>
+          <span className="mock__menu-item">
+            <Text as="span" size="sm">
+              {copy.countries[1]}
+            </Text>
+          </span>
+        </Card>
+      </div>
+    ),
+    targets: {
+      trigger: { sel: '.st-multi-select__trigger', side: 'right', at: 0.8 },
+      tag: { sel: '.st-multi-select__tag-item', at: 0.3 },
+      clear: { sel: '.st-multi-select__clear' },
+      icon: { sel: '.st-multi-select__icon' },
+      content: { sel: part('content'), side: 'right', at: 0.9 },
+      item: { sel: part('item'), side: 'right' },
+    },
+  },
   pageheader: {
     render: (copy) => (
       <PageHeader
@@ -795,6 +846,40 @@ const stages: Record<string, Stage> = {
       trigger: { sel: '.st-tabs__trigger[data-state="inactive"]' },
       active: { sel: '.st-tabs__trigger[data-state="active"]' },
       content: { sel: '.st-tabs__content[data-state="active"]', side: 'right', frame: true },
+    },
+  },
+  tag: {
+    render: (copy) => (
+      <Tag
+        size="lg"
+        icon={Search}
+        removeLabel={removeName(copy)(copy.keywords)}
+        onRemove={() => {}}
+      >
+        {copy.keywords}
+      </Tag>
+    ),
+    targets: {
+      frame: { sel: '.st-tag', side: 'right' },
+      icon: { sel: '.st-tag > svg' },
+      label: { sel: '.st-tag__label' },
+      remove: { sel: '.st-tag__remove', side: 'bottom' },
+    },
+  },
+  tagsinput: {
+    render: (copy) => (
+      <div className="mock__narrow">
+        <TagsInput
+          defaultValue={copy.keywordValues.slice(0, 2)}
+          placeholder={copy.keywordPlaceholder}
+          aria-label={copy.keywords}
+        />
+      </div>
+    ),
+    targets: {
+      field: { sel: '.st-tags-input', side: 'right' },
+      tag: { sel: '.st-tags-input__item', at: 0.3 },
+      input: { sel: '.st-tags-input__input', side: 'bottom', at: 0.4 },
     },
   },
   text: {

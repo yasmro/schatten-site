@@ -341,6 +341,37 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.3.1', '2.4.6'],
   },
+  cellgroup: {
+    builtIn: [
+      {
+        en: '<code>as="dl"</code> renders <code>label</code> as a <code>&lt;dt&gt;</code> and <code>value</code> as a <code>&lt;dd&gt;</code>, and <code>ul</code> or <code>ol</code> renders each cell as an <code>&lt;li&gt;</code>.',
+        ja: '<code>as="dl"</code> では <code>label</code> が <code>&lt;dt&gt;</code>、<code>value</code> が <code>&lt;dd&gt;</code> になる。<code>ul</code> や <code>ol</code> では、各区画が <code>&lt;li&gt;</code> になる。',
+      },
+      {
+        en: 'The label always comes first in the HTML, so it is read before the value even with <code>labelPosition="bottom"</code>. The <code>badge</code> follows the value.',
+        ja: 'HTML ではラベルが常に先なので、<code>labelPosition="bottom"</code> でもラベル、値の順に読み上げられる。<code>badge</code> は値の後ろになる。',
+      },
+      {
+        en: 'It adds no role, keyboard or focus behaviour. A focus ring on a control inside a cell is not clipped.',
+        ja: 'role、キーボード操作、フォーカスの動きは足さない。区画の中の操作要素のフォーカスリングは欠けない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Use <code>as="dl"</code> for label and value pairs. With <code>div</code> or <code>ul</code>, the two are linked only by reading order.',
+        ja: 'ラベルと値の組には <code>as="dl"</code> を使う。<code>div</code> や <code>ul</code> では、ラベルと値は読み上げの順序でしか結び付かない。',
+      },
+      {
+        en: 'In a <code>dl</code>, a cell without <code>label</code> and <code>value</code> must contain its own <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code>.',
+        ja: '<code>dl</code> で <code>label</code> と <code>value</code> のない区画には、<code>&lt;dt&gt;</code> と <code>&lt;dd&gt;</code> を自分で書く。',
+      },
+      {
+        en: 'With <code>as="ul"</code> or <code>as="ol"</code>, pass <code>role="list"</code>. The preflight removes <code>list-style</code>, and Safari (VoiceOver) then drops the list semantics.',
+        ja: '<code>as="ul"</code> や <code>as="ol"</code> では <code>role="list"</code> を渡す。preflight が <code>list-style</code> を外すので、Safari（VoiceOver）では一覧の意味が消える。',
+      },
+    ],
+    wcag: ['1.3.1', '1.3.2'],
+  },
   checkbox: {
     builtIn: [
       {
@@ -898,6 +929,75 @@ export const a11y: Record<string, ComponentA11y> = {
     ],
     wcag: ['1.3.1', '1.3.5', '3.3.2', '4.1.2'],
   },
+  multiselect: {
+    builtIn: [
+      {
+        en: 'The input in the field is <code>role="combobox"</code>. Focus stays there while the panel is open, and the highlighted option is exposed through <code>aria-activedescendant</code>. The list is <code>aria-multiselectable</code>.',
+        ja: '入力欄の中の input は <code>role="combobox"</code>。パネルを開いてもフォーカスはそこに留まり、強調中の項目は <code>aria-activedescendant</code> で伝わる。一覧には <code>aria-multiselectable</code> が付く。',
+      },
+      {
+        en: 'Inside a Field, the Field label names the input, the panel, the list and the chosen values.',
+        ja: 'Field の中では、Field のラベルが入力欄・パネル・一覧・選んだ値の一覧の名前になる。',
+      },
+      {
+        en: 'Selecting, removing and reaching <code>max</code> are announced through a <code>role="status"</code> region.',
+        ja: '選択、削除、<code>max</code> への到達は、<code>role="status"</code> の領域で読み上げられる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Put it in <code>&lt;Field label="…"&gt;</code> or pass <code>aria-label</code> to MultiSelectTrigger.',
+        ja: '<code>&lt;Field label="…"&gt;</code> の中に置くか、MultiSelectTrigger に <code>aria-label</code> を渡す。',
+      },
+      {
+        en: 'The announcements and button names are in English. On a page in another language, pass <code>labels</code> to MultiSelectTrigger.',
+        ja: '読み上げの文言とボタンの名前は英語である。日本語のページでは、MultiSelectTrigger に <code>labels</code> を渡す。',
+      },
+      {
+        en: 'When an item renders no text, such as an icon only, pass <code>textValue</code>.',
+        ja: '項目の中身が文字を含まないとき（アイコンだけなど）は、<code>textValue</code> を渡す。',
+      },
+    ],
+    keys: [
+      {
+        key: '↑ / ↓',
+        action: {
+          en: 'Opens the panel, then moves the highlight to the previous or next option.',
+          ja: 'パネルを開く。開いているときは、強調を前後の項目に移す。',
+        },
+      },
+      {
+        key: 'Enter',
+        action: {
+          en: 'Selects or removes the highlighted option. Without <code>searchable</code>, it also opens the panel.',
+          ja: '強調中の項目を選ぶ、または外す。<code>searchable</code> でないときは、パネルを開くこともできる。',
+        },
+      },
+      {
+        key: 'Space',
+        action: {
+          en: 'Without <code>searchable</code>, opens the panel, then selects or removes the highlighted option.',
+          ja: '<code>searchable</code> でないときに、パネルを開く。開いているときは、強調中の項目を選ぶか外す。',
+        },
+      },
+      {
+        key: 'Backspace',
+        action: {
+          en: 'With nothing typed, removes the last value.',
+          ja: '何も入力していないときに、最後の値を外す。',
+        },
+      },
+      { key: 'Esc', action: { en: 'Closes the panel.', ja: 'パネルを閉じる。' } },
+      {
+        key: 'Tab',
+        action: {
+          en: 'Closes the panel and moves on. The × buttons of the tags are not in the Tab order.',
+          ja: 'パネルを閉じて次の要素に移る。タグの × ボタンには Tab で移れない。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '3.3.2', '4.1.2', '4.1.3'],
+  },
   pageheader: {
     builtIn: [
       {
@@ -1370,6 +1470,105 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['2.1.1', '2.4.7', '4.1.2'],
+  },
+  tag: {
+    builtIn: [
+      {
+        en: 'The remove button is a native <code>&lt;button&gt;</code> named “Remove” and the tag’s text, such as “Remove Apple”.',
+        ja: '削除ボタンはブラウザ標準の <code>&lt;button&gt;</code> で、名前は「Remove Apple」のように「Remove」とタグの文字になる。',
+      },
+      {
+        en: 'On the <code>sm</code> size, the button looks smaller than 24px, but its hit area is 24 × 24px.',
+        ja: '<code>sm</code> の削除ボタンは 24px より小さく見えるが、押せる範囲は 24 × 24px ある。',
+      },
+      {
+        en: 'The tag itself has no role, and the icon is hidden from assistive technology.',
+        ja: 'タグ自体は role を持たない。アイコンは支援技術から隠れる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Where several tags form a list, wrap them in <code>&lt;ul role="list"&gt;</code> with one <code>&lt;li&gt;</code> each.',
+        ja: '複数のタグを一覧として示すときは、<code>&lt;ul role="list"&gt;</code> と <code>&lt;li&gt;</code> で囲む。',
+      },
+      {
+        en: 'After a removal, move focus to another control. Tag does not move it.',
+        ja: '削除のあとは、ほかの要素にフォーカスを移す。Tag は移さない。',
+      },
+      {
+        en: 'On a page in another language, or when the content is not plain text, pass <code>removeLabel</code>.',
+        ja: '日本語のページや、中身が文字だけでないときは、<code>removeLabel</code> を渡す。',
+      },
+    ],
+    keys: [
+      { key: 'Tab', action: { en: 'Moves to the remove button.', ja: '削除ボタンに移る。' } },
+      {
+        key: 'Enter / Space',
+        action: { en: 'Presses the remove button.', ja: '削除ボタンを押す。' },
+      },
+    ],
+    wcag: ['2.1.1', '2.4.3', '4.1.2'],
+  },
+  tagsinput: {
+    builtIn: [
+      {
+        en: 'The input is a native text box. Inside a Field, the Field label names it and the list of tags, and the error and description are linked to it.',
+        ja: '入力欄はブラウザ標準のテキスト入力。Field の中では、Field のラベルが入力欄とタグの一覧の名前になり、エラーと説明が入力欄に関連付けられる。',
+      },
+      {
+        en: 'Adding, removing and refusing a tag are announced through a <code>role="status"</code> region. After a removal, focus returns to the input.',
+        ja: 'タグの追加、削除、拒否は <code>role="status"</code> の領域で読み上げられる。削除のあと、フォーカスは入力欄に戻る。',
+      },
+      {
+        en: 'Enter and delimiters do nothing while an IME is converting, so Japanese input is not cut off.',
+        ja: 'IME で変換している間は、Enter も区切り文字も働かない。日本語の入力が途中で区切られない。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Name it with <code>&lt;Field label="…"&gt;</code> or <code>aria-label</code>.',
+        ja: '<code>&lt;Field label="…"&gt;</code> か <code>aria-label</code> で名前を付ける。',
+      },
+      {
+        en: 'The announcements and button names are in English. On a page in another language, pass <code>labels</code>.',
+        ja: '読み上げの文言とボタンの名前は英語である。日本語のページでは <code>labels</code> を渡す。',
+      },
+      {
+        en: 'A refusal is only announced. Show it on screen with <code>onReject</code>.',
+        ja: '追加できなかったときは、読み上げるだけで画面は変わらない。<code>onReject</code> を使って画面にも表示する。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Enter',
+        action: {
+          en: 'Adds the typed text as a tag. With nothing typed, submits the surrounding form.',
+          ja: '入力中の文字をタグにする。何も入力していないときは、フォームを送信する。',
+        },
+      },
+      {
+        key: ',',
+        action: {
+          en: 'Adds the typed text as a tag. Other characters can be set with <code>delimiters</code>.',
+          ja: '入力中の文字をタグにする。ほかの文字は <code>delimiters</code> で指定する。',
+        },
+      },
+      {
+        key: 'Backspace',
+        action: {
+          en: 'With nothing typed, removes the last tag.',
+          ja: '何も入力していないときに、最後のタグを削除する。',
+        },
+      },
+      {
+        key: 'Tab',
+        action: {
+          en: 'Moves through the remove buttons of the tags and the input.',
+          ja: 'タグの削除ボタンと入力欄を順に移る。',
+        },
+      },
+    ],
+    wcag: ['2.1.1', '3.3.1', '3.3.2', '4.1.2', '4.1.3'],
   },
   text: {
     builtIn: [

@@ -22,6 +22,7 @@ export type ExampleId =
   | 'field-label'
   | 'field-error'
   | 'table-align'
+  | 'tag-or-badge'
   | 'accordion-content'
   | 'avatar-fallback'
   | 'card-footer'
@@ -276,6 +277,20 @@ export const guides: Record<string, ComponentGuide> = {
         example: 'badge-tone',
       },
       {
+        title: { en: 'Badge or Tag', ja: 'Badge と Tag の使い分け' },
+        rules: [
+          {
+            en: 'Use Badge for a state the system reports, such as “Active” or “Failed”. It is a pill with a fill.',
+            ja: '「有効」「失敗」のようにシステムが示す状態には Badge を使う。丸い形で、塗りがある。',
+          },
+          {
+            en: 'Use Tag for a value the user added and can take away. Do not put a remove button on a Badge.',
+            ja: '利用者が足し、外せる値には、角が直角の Tag を使う。Badge に削除ボタンを付けない。',
+          },
+        ],
+        example: 'tag-or-badge',
+      },
+      {
         title: { en: 'Appearance', ja: '見た目の強さ' },
         rules: [
           {
@@ -504,8 +519,98 @@ export const guides: Record<string, ComponentGuide> = {
             en: 'Use <code>variant="plain"</code> for nested or low-emphasis grouping.',
             ja: '入れ子のグループや、強調の弱いまとまりには <code>variant="plain"</code> を使う。',
           },
+          {
+            en: 'To divide one frame into several items of equal weight, use CellGroup. Inside a Card, pass it <code>variant="unframed"</code>.',
+            ja: '1つの枠を同じ重みの区画に分けるときは CellGroup を使う。Card の中に置くときは <code>variant="unframed"</code> を渡す。',
+          },
         ],
         example: 'card-footer',
+      },
+    ],
+  },
+  cellgroup: {
+    category: 'display',
+    summary: {
+      en: 'Cells of equal weight inside one thin frame, divided by hairlines.',
+      ja: '同じ重みの区画を、1つの細い枠の中に仕切り線で区切って並べる。',
+    },
+    usage: `import { CellGroup, CellGroupItem } from '@yasmro/schatten'
+
+<CellGroup direction="row" as="dl" labelPosition="bottom">
+  <CellGroupItem value="530" label="Visits" />
+  <CellGroupItem value="159" label="Interested" />
+</CellGroup>`,
+    sections: [
+      {
+        title: {
+          en: 'CellGroup, Card, Table or Separator',
+          ja: 'CellGroup・Card・Table・Separator の使い分け',
+        },
+        rules: [
+          {
+            en: 'Use CellGroup to show several items of equal weight in one frame, such as a few counts or a list of label and value pairs.',
+            ja: '件数の一覧や、ラベルと値の組のように、同じ重みの項目を 1つの枠にまとめるときは CellGroup を使う。',
+          },
+          {
+            en: 'Use Card for one subject with its own title, body and actions.',
+            ja: '見出し・本文・操作を持つ 1つのまとまりは Card にする。',
+          },
+          {
+            en: 'Use Table when the data has column headings and is compared both across and down.',
+            ja: '列の見出しがあり、横にも縦にも比べるデータは Table にする。',
+          },
+          {
+            en: 'Use Separator to draw a single line in a layout of your own.',
+            ja: '自分で組んだ配置に線を 1本引くだけなら Separator を使う。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Layout and frame', ja: '並べ方と枠' },
+        rules: [
+          {
+            en: '<code>direction="column"</code>, the default, stacks the cells. <code>row</code> puts them side by side and wraps them when the width runs out.',
+            ja: '標準の <code>direction="column"</code> は区画を縦に積む。<code>row</code> は横に並べ、幅が足りないと折り返す。',
+          },
+          {
+            en: 'Inside a Card, pass <code>variant="unframed"</code> so the frame is not doubled. The sides of the outer cells then line up with the heading above.',
+            ja: 'Card の中では <code>variant="unframed"</code> にして、枠が二重にならないようにする。端の区画の中身は、左右の位置が上の見出しとそろう。',
+          },
+          {
+            en: 'Do not change a cell’s padding or its vertical alignment with <code>className</code>. The line above the cell is placed from the top of its content, so it moves off the boundary. Arrange the content in an element inside the cell instead.',
+            ja: '区画の余白や縦の配置を <code>className</code> で変えない。区画の上の横線は中身の上端を基準に引くので、区画の境目からずれる。中身の配置は、区画の中に要素を置いて指定する。',
+          },
+          {
+            en: 'The group clips what reaches past its edge. Open popups from a cell through a portal, as the Schatten popovers do.',
+            ja: '枠は、外にはみ出す内容を切り取る。区画の中から開くポップアップは、Schatten のポップオーバーと同じように portal で描く。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Cell content', ja: '区画の中身' },
+        rules: [
+          {
+            en: 'Pass <code>label</code> and <code>value</code> together; the types refuse one without the other. <code>labelPosition</code> on CellGroup puts the label above (<code>top</code>, the default) or below (<code>bottom</code>) the value.',
+            ja: '<code>label</code> と <code>value</code> は組で渡す。片方だけは型エラーになる。ラベルを値の上（標準の <code>top</code>）と下（<code>bottom</code>）のどちらに置くかは、CellGroup の <code>labelPosition</code> で決める。',
+          },
+          {
+            en: '<code>children</code> take free content. With <code>label</code> and <code>value</code>, they follow the pair.',
+            ja: '<code>children</code> には自由な内容を入れる。<code>label</code> と <code>value</code> を併せて渡すと、その後ろに表示される。',
+          },
+          {
+            en: '<code>badge</code> puts a small mark, such as a Badge, at the top right of the cell. When it does not fit beside the label, it moves to its own line.',
+            ja: '<code>badge</code> は、Badge などの小さな印を区画の右上に置く。ラベルの横に入らないときは、別の行に移る。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Without React', ja: 'React を使わないとき' },
+        rules: [
+          {
+            en: 'Put <code>.st-cell-group</code> with <code>--column</code> or <code>--row</code>, <code>--framed</code> or <code>--unframed</code> and <code>--label-top</code> or <code>--label-bottom</code> on the root. Write each <code>__item</code> in the order <code>__label</code>, <code>__value</code>, <code>__badge</code>, <code>__content</code>.',
+            ja: '外側の要素に <code>.st-cell-group</code> と、<code>--column</code> か <code>--row</code>、<code>--framed</code> か <code>--unframed</code>、<code>--label-top</code> か <code>--label-bottom</code> を付ける。<code>__item</code> の中は <code>__label</code>・<code>__value</code>・<code>__badge</code>・<code>__content</code> の順に書く。',
+          },
+        ],
       },
     ],
   },
@@ -596,6 +701,10 @@ export const guides: Record<string, ComponentGuide> = {
           {
             en: 'Always add <code>ComboboxEmpty</code>, so the panel says so when nothing matches.',
             ja: '一致する選択肢がないときに知らせられるよう、<code>ComboboxEmpty</code> を必ず置く。',
+          },
+          {
+            en: 'To choose several values, use MultiSelect.',
+            ja: '複数の値を選ぶときは MultiSelect を使う。',
           },
         ],
       },
@@ -1131,6 +1240,87 @@ import { Search } from 'lucide-react'
       },
     ],
   },
+  multiselect: {
+    category: 'form',
+    summary: {
+      en: 'Chooses several values from a given list. The chosen values are shown as Tags in the field.',
+      ja: '決まった一覧から複数の値を選ぶ。選んだ値は入力欄の中に Tag で並ぶ。',
+    },
+    usage: `import {
+  Field,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectEmpty,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
+} from '@yasmro/schatten'
+
+<Field label="Countries">
+  <MultiSelect name="countries">
+    <MultiSelectTrigger placeholder="Choose" searchable clearable />
+    <MultiSelectContent>
+      <MultiSelectList>
+        <MultiSelectItem value="jp">Japan</MultiSelectItem>
+      </MultiSelectList>
+      <MultiSelectEmpty>No matching country.</MultiSelectEmpty>
+    </MultiSelectContent>
+  </MultiSelect>
+</Field>`,
+    sections: [
+      {
+        title: { en: 'MultiSelect or TagsInput', ja: 'MultiSelect と TagsInput の使い分け' },
+        rules: [
+          {
+            en: 'Use MultiSelect when the reader chooses from a list you give, such as countries or members.',
+            ja: '国やメンバーのように、用意した一覧から選んでもらうときは MultiSelect を使う。',
+          },
+          {
+            en: 'Use TagsInput when the reader types words that no list can hold in advance, such as keywords.',
+            ja: 'キーワードのように、前もって一覧にできない言葉を自由に入力してもらうときは TagsInput を使う。',
+          },
+          {
+            en: 'For a single value, use Select or Combobox.',
+            ja: '選ぶ値が 1つなら、Select か Combobox を使う。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Name and options', ja: '名前と選択肢' },
+        rules: [
+          {
+            en: 'Put it in <code>&lt;Field label="…"&gt;</code> or pass <code>aria-label</code> to MultiSelectTrigger. The placeholder is not its name.',
+            ja: '<code>&lt;Field label="…"&gt;</code> の中に置くか、MultiSelectTrigger に <code>aria-label</code> を渡す。プレースホルダーは名前にならない。',
+          },
+          {
+            en: '<code>searchable</code> lets the reader type to narrow the list, and <code>clearable</code> adds a button that removes every value. Both are off by default.',
+            ja: '<code>searchable</code> は入力した文字で一覧を絞り込めるようにし、<code>clearable</code> はすべての値を外すボタンを足す。標準はどちらも無効。',
+          },
+          {
+            en: '<code>max</code> limits how many values can be chosen. At the limit, the other options cannot be chosen.',
+            ja: '<code>max</code> は選べる数の上限。上限に達すると、ほかの項目は選べなくなる。',
+          },
+          {
+            en: 'Give each item its own <code>value</code>. In HTML rendered on the server, and until React takes over, a selected tag shows the <code>value</code> instead of the item’s text.',
+            ja: '項目の <code>value</code> は重複させない。サーバーで描画した HTML では、React が動き出すまで、選択済みのタグに項目の文字ではなく <code>value</code> が表示される。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Forms and CSS', ja: 'フォームと CSS' },
+        rules: [
+          {
+            en: 'With <code>name</code>, each value is submitted as its own entry, read with <code>FormData.getAll(name)</code>. <code>required</code> on MultiSelect blocks submission while nothing is chosen; <code>required</code> on Field does not.',
+            ja: '<code>name</code> を渡すと、値が 1つずつ送信され、<code>FormData.getAll(name)</code> で受け取れる。MultiSelect の <code>required</code> は、何も選んでいない間の送信を止める。Field の <code>required</code> は止めない。',
+          },
+          {
+            en: 'When you load the per-component CSS, import <code>css/tag</code> with <code>css/multiselect</code>. The values are drawn with Tag.',
+            ja: 'コンポーネントごとの CSS を読み込むときは、<code>css/multiselect</code> と一緒に <code>css/tag</code> も読み込む。値の表示に Tag を使うためである。',
+          },
+        ],
+      },
+    ],
+  },
   pageheader: {
     category: 'navigation',
     summary: {
@@ -1356,6 +1546,10 @@ import { Search } from 'lucide-react'
             en: 'Use DropdownMenu when the items are actions rather than values.',
             ja: '項目が値ではなく操作のときは DropdownMenu を使う。',
           },
+          {
+            en: 'To choose several values, use MultiSelect.',
+            ja: '複数の値を選ぶときは MultiSelect を使う。',
+          },
         ],
       },
     ],
@@ -1380,6 +1574,10 @@ import { Search } from 'lucide-react'
           {
             en: 'Set <code>decorative={false}</code> when the line marks a real boundary between sections. It is then exposed with <code>role="separator"</code>.',
             ja: '線が内容の区切りそのものを示すときは <code>decorative={false}</code> にする。支援技術には <code>role="separator"</code> として伝わる。',
+          },
+          {
+            en: 'To divide cells of equal weight inside one frame, use CellGroup. It draws the dividers itself.',
+            ja: '1つの枠の中で同じ重みの区画を区切るときは CellGroup を使う。仕切り線は CellGroup が引く。',
           },
         ],
       },
@@ -1568,6 +1766,10 @@ import { Search } from 'lucide-react'
             en: 'Pass <code>scope="col"</code> or <code>scope="row"</code> to <code>TableHead</code>. Table does not set it for you.',
             ja: '<code>TableHead</code> に <code>scope="col"</code> または <code>scope="row"</code> を渡す。Table は自動では設定しない。',
           },
+          {
+            en: 'For a few counts or label and value pairs with no column headings, use CellGroup.',
+            ja: '列の見出しがない少数の件数や、ラベルと値の組は CellGroup で示す。',
+          },
         ],
       },
       {
@@ -1621,6 +1823,118 @@ import { Search } from 'lucide-react'
           },
         ],
         example: 'tabs-navigation',
+      },
+    ],
+  },
+  tag: {
+    category: 'display',
+    summary: {
+      en: 'A small label for a value the user adds and removes, such as a filter or a keyword.',
+      ja: '絞り込みの条件やキーワードのように、利用者が足したり外したりする値を示す小さなラベル。',
+    },
+    usage: `import { Tag } from '@yasmro/schatten'
+
+<Tag onRemove={() => remove('design')}>Design</Tag>`,
+    sections: [
+      {
+        title: { en: 'Tag or Badge', ja: 'Tag と Badge の使い分け' },
+        rules: [
+          {
+            en: 'Use Tag for a value the user added and can take away. Its corners are square, and it has only a border.',
+            ja: '利用者が足し、外せる値には Tag を使う。角は直角で、枠線だけで描かれる。',
+          },
+          {
+            en: 'Use Badge for a state the system reports, such as “Active” or “Failed”. It is a pill with a fill.',
+            ja: '「有効」「失敗」のようにシステムが示す状態には Badge を使う。丸い形で、塗りがある。',
+          },
+          {
+            en: 'A Tag has no tone, so do not colour it by state. A Tag is not an action either; use Button for one.',
+            ja: 'Tag にはトーンがないので、状態の色を付けない。操作でもないので、操作には Button を使う。',
+          },
+        ],
+        example: 'tag-or-badge',
+      },
+      {
+        title: { en: 'Removing', ja: '削除' },
+        rules: [
+          {
+            en: 'The remove button appears only when <code>onRemove</code> is given. Tag does not hold the list, so remove the value from your own state.',
+            ja: '削除ボタンは <code>onRemove</code> を渡したときだけ付く。Tag は一覧を持たないので、値は自分の状態から取り除く。',
+          },
+          {
+            en: 'After a removal, move focus yourself, for example to the next tag’s remove button. The pressed button leaves the page with its tag.',
+            ja: '削除のあとは、次のタグの削除ボタンなどに自分でフォーカスを移す。押したボタンはタグと一緒に消える。',
+          },
+          {
+            en: 'The button is named “Remove” followed by the tag’s text. In another language, pass the whole name as <code>removeLabel</code>.',
+            ja: '削除ボタンの名前は、「Remove」にタグの文字を続けたものになる。日本語のページでは、<code>removeLabel</code> で名前の全体を渡す。',
+          },
+        ],
+      },
+    ],
+  },
+  tagsinput: {
+    category: 'form',
+    summary: {
+      en: 'One field where typed words become Tags.',
+      ja: '入力した言葉が Tag になって並ぶ入力欄。',
+    },
+    usage: `import { Field, TagsInput } from '@yasmro/schatten'
+
+<Field label="Keywords">
+  <TagsInput name="keywords" defaultValue={['design']} />
+</Field>`,
+    sections: [
+      {
+        title: { en: 'TagsInput or MultiSelect', ja: 'TagsInput と MultiSelect の使い分け' },
+        rules: [
+          {
+            en: 'Use TagsInput when the reader types words freely, such as keywords or email addresses.',
+            ja: 'キーワードやメールアドレスのように、言葉を自由に入力してもらうときは TagsInput を使う。',
+          },
+          {
+            en: 'Use MultiSelect when the values must come from a list you give.',
+            ja: '用意した一覧の中から選んでもらうときは MultiSelect を使う。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Adding and refusing', ja: '追加と拒否' },
+        rules: [
+          {
+            en: "Enter or a delimiter turns the text into a tag. <code>delimiters</code> is <code>[',']</code> by default. Pasted text is split on them, on new lines and on tabs.",
+            ja: "Enter か区切り文字で、入力中の文字がタグになる。<code>delimiters</code> の標準は <code>[',']</code>。貼り付けた文字は、区切り文字・改行・タブで分割される。",
+          },
+          {
+            en: 'Leaving the field adds the text too. Pass <code>addOnBlur={false}</code> to stop that.',
+            ja: '入力欄からフォーカスが外れたときも追加される。追加したくないときは <code>addOnBlur={false}</code> を渡す。',
+          },
+          {
+            en: 'Duplicates are refused unless <code>allowDuplicates</code> is set. <code>maxTags</code> limits the number, and <code>validate</code> refuses a word by returning <code>false</code>.',
+            ja: '同じタグは、<code>allowDuplicates</code> を渡さない限り追加されない。<code>maxTags</code> は数の上限で、<code>validate</code> が <code>false</code> を返した言葉も追加されない。',
+          },
+          {
+            en: 'A refused word is removed from the input, and nothing appears on screen. Use <code>onReject</code> to show why, for example as the <code>error</code> of the Field.',
+            ja: '追加されなかった言葉は入力欄から消え、画面には何も表示されない。<code>onReject</code> で理由を受け取り、Field の <code>error</code> などで表示する。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Forms and CSS', ja: 'フォームと CSS' },
+        rules: [
+          {
+            en: 'With <code>name</code>, each tag is submitted as its own entry, read with <code>FormData.getAll(name)</code>. Text still being typed is not submitted.',
+            ja: '<code>name</code> を渡すと、タグが 1つずつ送信され、<code>FormData.getAll(name)</code> で受け取れる。入力中の文字は送信されない。',
+          },
+          {
+            en: '<code>ref</code> and the other attributes go to the <code>&lt;input&gt;</code>, and <code>className</code> goes to the field around it.',
+            ja: '<code>ref</code> などの属性は <code>&lt;input&gt;</code> に付き、<code>className</code> は外側の枠に付く。',
+          },
+          {
+            en: 'When you load the per-component CSS, import <code>css/tag</code> with <code>css/tagsinput</code>. The values are drawn with Tag.',
+            ja: 'コンポーネントごとの CSS を読み込むときは、<code>css/tagsinput</code> と一緒に <code>css/tag</code> も読み込む。値の表示に Tag を使うためである。',
+          },
+        ],
       },
     ],
   },

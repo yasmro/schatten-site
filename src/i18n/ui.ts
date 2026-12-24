@@ -248,6 +248,26 @@ export interface DemoCopy {
   uploadName: string
   /** Accessible name of the "+N" chip; `{n}` is replaced by the count. */
   moreMembers: string
+  // Tag, TagsInput and MultiSelect. `{t}` is replaced by a value, `{n}` by a number.
+  keywords: string
+  keywordValues: readonly string[]
+  keywordPlaceholder: string
+  removeValue: string
+  restoreTags: string
+  valueAdded: string
+  valuesAdded: string
+  valueRemoved: string
+  valueSelected: string
+  valueDuplicate: string
+  valueRefused: string
+  maxSelected: string
+  clearAll: string
+  // CellGroup
+  counts: readonly { value: string; label: string }[]
+  preferences: readonly { label: string; value: string }[]
+  applications: string
+  applicationsNote: string
+  increased: string
 }
 
 interface Strings {
@@ -559,6 +579,31 @@ export const ui: Record<Locale, Strings> = {
       online: 'Online',
       uploadName: 'Upload',
       moreMembers: '{n} more members',
+      keywords: 'Keywords',
+      keywordValues: ['Design', 'React', 'CSS'],
+      keywordPlaceholder: 'Type and press Enter',
+      removeValue: 'Remove {t}',
+      restoreTags: 'Restore tags',
+      valueAdded: '{t} added',
+      valuesAdded: '{n} tags added',
+      valueRemoved: '{t} removed',
+      valueSelected: '{t} selected',
+      valueDuplicate: '{t} is already added',
+      valueRefused: '{t} was not added',
+      maxSelected: 'Maximum of {n} selected',
+      clearAll: 'Clear all',
+      counts: [
+        { value: '530', label: 'Visits' },
+        { value: '159', label: 'Interested' },
+        { value: '0', label: 'Comments' },
+      ],
+      preferences: [
+        { label: 'Side work', value: 'Open to offers' },
+        { label: 'Job change', value: 'Open to offers' },
+      ],
+      applications: 'Applications',
+      applicationsNote: '3 more than last week',
+      increased: 'Up',
     },
   },
   ja: {
@@ -838,6 +883,31 @@ export const ui: Record<Locale, Strings> = {
       online: 'オンライン',
       uploadName: 'アップロード',
       moreMembers: '他 {n} 人',
+      keywords: 'キーワード',
+      keywordValues: ['デザイン', 'React', 'CSS'],
+      keywordPlaceholder: '入力して Enter',
+      removeValue: '{t}を削除',
+      restoreTags: 'タグを元に戻す',
+      valueAdded: '{t}を追加しました',
+      valuesAdded: '{n}件のタグを追加しました',
+      valueRemoved: '{t}を削除しました',
+      valueSelected: '{t}を選びました',
+      valueDuplicate: '{t}は追加済みです',
+      valueRefused: '{t}は追加できませんでした',
+      maxSelected: '選べるのは{n}件までです',
+      clearAll: 'すべて外す',
+      counts: [
+        { value: '530', label: 'あしあと' },
+        { value: '159', label: '気になる' },
+        { value: '0', label: '紹介コメント' },
+      ],
+      preferences: [
+        { label: '副業意欲', value: 'よい案件があれば' },
+        { label: '転職意欲', value: 'よい案件があれば' },
+      ],
+      applications: '応募',
+      applicationsNote: '先週より 3件多い',
+      increased: '増加',
     },
   },
 }

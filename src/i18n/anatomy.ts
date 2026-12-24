@@ -310,6 +310,50 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  cellgroup: [
+    {
+      id: 'frame',
+      name: { en: 'Frame', ja: '枠' },
+      api: 'direction / variant / as',
+      desc: {
+        en: 'Holds the cells and divides them with hairlines. <code>variant="unframed"</code> leaves only the dividers.',
+        ja: '区画を囲み、仕切り線で区切る。<code>variant="unframed"</code> では仕切り線だけになる。',
+      },
+    },
+    {
+      id: 'item',
+      name: { en: 'Cell', ja: '区画' },
+      api: '<CellGroupItem>',
+      desc: {
+        en: 'One item. <code>children</code> take free content.',
+        ja: '1つの項目。<code>children</code> に自由な内容を入れる。',
+      },
+    },
+    {
+      id: 'label',
+      name: { en: 'Label', ja: 'ラベル' },
+      api: 'label / labelPosition',
+      desc: { en: 'What the value is.', ja: '値が何を示すか。' },
+    },
+    {
+      id: 'value',
+      name: { en: 'Value', ja: '値' },
+      api: 'value',
+      desc: {
+        en: 'The emphasised value. <code>0</code> is shown.',
+        ja: '強調して示す値。<code>0</code> も表示される。',
+      },
+    },
+    {
+      id: 'badge',
+      name: { en: 'Badge', ja: '右上の印' },
+      api: 'badge',
+      desc: {
+        en: 'Optional. A small mark at the top right.',
+        ja: '省略できる。右上に置く小さな印。',
+      },
+    },
+  ],
   checkbox: [
     {
       id: 'box',
@@ -767,6 +811,54 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  multiselect: [
+    {
+      id: 'trigger',
+      name: { en: 'Field', ja: '入力欄' },
+      api: '<MultiSelectTrigger>',
+      desc: {
+        en: 'Holds the chosen values and the input. <code>size</code> and <code>isError</code> match Input.',
+        ja: '選んだ値と input を含む。<code>size</code> と <code>isError</code> は Input と同じ。',
+      },
+    },
+    {
+      id: 'tag',
+      name: { en: 'Tag', ja: 'タグ' },
+      desc: {
+        en: 'One chosen value, with a button that removes it.',
+        ja: '選んだ値の 1つ。外すボタンが付く。',
+      },
+    },
+    {
+      id: 'clear',
+      name: { en: 'Clear button', ja: 'すべて外すボタン' },
+      api: 'clearable',
+      desc: { en: 'Removes every value.', ja: 'すべての値を外す。' },
+    },
+    {
+      id: 'icon',
+      name: { en: 'Chevron', ja: '矢印' },
+      desc: { en: 'Marks the field as a list.', ja: '一覧が開く入力欄であることを示す。' },
+    },
+    {
+      id: 'content',
+      name: { en: 'Panel', ja: 'パネル' },
+      api: '<MultiSelectContent>',
+      desc: {
+        en: 'Opens under the field and stays open while values are picked.',
+        ja: '入力欄の下に開き、値を選んでいる間は開いたままになる。',
+      },
+    },
+    {
+      id: 'item',
+      name: { en: 'Item', ja: '項目' },
+      api: '<MultiSelectItem value>',
+      desc: {
+        en: 'One option. A chosen one carries a check mark.',
+        ja: '1つの選択肢。選んだ項目にはチェックの印が付く。',
+      },
+    },
+  ],
   pageheader: [
     {
       id: 'breadcrumb',
@@ -1120,6 +1212,64 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
         en: 'The content of the active tab.',
         ja: '選択中のタブの内容。',
       },
+    },
+  ],
+  tag: [
+    {
+      id: 'frame',
+      name: { en: 'Frame', ja: '枠' },
+      api: 'size / disabled',
+      desc: { en: 'A square-cornered border with no fill.', ja: '角が直角の枠線で、塗りはない。' },
+    },
+    {
+      id: 'icon',
+      name: { en: 'Icon', ja: 'アイコン' },
+      api: 'icon',
+      desc: {
+        en: 'Optional. A Lucide icon before the text.',
+        ja: '省略できる。文字の前に置く Lucide のアイコン。',
+      },
+    },
+    {
+      id: 'label',
+      name: { en: 'Text', ja: '文字' },
+      api: 'children',
+      desc: { en: 'The value the tag stands for.', ja: 'タグが示す値。' },
+    },
+    {
+      id: 'remove',
+      name: { en: 'Remove button', ja: '削除ボタン' },
+      api: 'onRemove / removeLabel',
+      desc: {
+        en: 'Appears only with <code>onRemove</code>.',
+        ja: '<code>onRemove</code> を渡したときだけ付く。',
+      },
+    },
+  ],
+  tagsinput: [
+    {
+      id: 'field',
+      name: { en: 'Field', ja: '枠' },
+      api: 'size / isError / className',
+      desc: {
+        en: 'The border around the tags and the input. It grows as the tags wrap.',
+        ja: 'タグと入力欄を囲む枠。タグが折り返すと高くなる。',
+      },
+    },
+    {
+      id: 'tag',
+      name: { en: 'Tag', ja: 'タグ' },
+      api: 'value / defaultValue',
+      desc: {
+        en: 'One value, drawn with Tag: a faint fill and no border.',
+        ja: '値の 1つ。枠線のない薄い塗りの Tag で描く。',
+      },
+    },
+    {
+      id: 'input',
+      name: { en: 'Input', ja: '入力欄' },
+      api: 'placeholder / delimiters',
+      desc: { en: 'Where the next tag is typed.', ja: '次のタグを入力する欄。' },
     },
   ],
   text: [

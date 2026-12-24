@@ -47,6 +47,12 @@ import {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectEmpty,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
   PageHeader,
   Popover,
   PopoverContent,
@@ -78,6 +84,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
+  TagsInput,
   Text,
   Textarea,
   Toaster,
@@ -88,9 +96,11 @@ import {
   toast,
 } from '@yasmro/schatten'
 import { Bell, Inbox, Plus, Search } from 'lucide-react'
-import { type MouseEvent, type ReactNode, useState } from 'react'
+import { type MouseEvent, type ReactNode, useRef, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { Counts, Preferences } from './CellGroupExamples'
 import { layoutFrame } from './layoutFrame'
+import { multiSelectLabels, removeName, tagsInputLabels } from './tagLabels'
 
 function DialogDemo({ copy }: { copy: DemoCopy }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -149,6 +159,40 @@ function SidebarDemo({ copy }: { copy: DemoCopy }) {
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
+  )
+}
+
+// Tag holds no list and moves no focus, so the demo does both: after a removal
+// the focus goes to the neighbouring remove button, or to the button that
+// brings the tags back.
+function TagDemo({ copy }: { copy: DemoCopy }) {
+  const [tags, setTags] = useState(copy.keywordValues)
+  const list = useRef<HTMLDivElement>(null)
+  const remove = (index: number) => {
+    setTags(tags.filter((_, i) => i !== index))
+    requestAnimationFrame(() => {
+      const buttons = list.current?.querySelectorAll('button')
+      buttons?.[Math.min(index, buttons.length - 1)]?.focus()
+    })
+  }
+  return (
+    <div ref={list}>
+      {tags.length > 0 ? (
+        <Flex as="ul" role="list" wrap gap={2}>
+          {tags.map((tag, index) => (
+            <li key={tag}>
+              <Tag removeLabel={removeName(copy)(tag)} onRemove={() => remove(index)}>
+                {tag}
+              </Tag>
+            </li>
+          ))}
+        </Flex>
+      ) : (
+        <Button variant="secondary" onClick={() => setTags(copy.keywordValues)}>
+          {copy.restoreTags}
+        </Button>
+      )}
+    </div>
   )
 }
 
@@ -253,6 +297,12 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         <Badge variant="success">{copy.status}</Badge>
       </CardContent>
     </Card>
+  ),
+  cellgroup: (copy) => (
+    <Flex direction="column" gap={4} style={{ width: '100%' }}>
+      <Counts copy={copy} />
+      <Preferences copy={copy} />
+    </Flex>
   ),
   checkbox: (copy) => <Checkbox label={copy.terms} defaultChecked />,
   combobox: (copy) => (
@@ -373,6 +423,30 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
     <Field label={copy.email}>
       <Input type="email" iconLeft={Search} />
     </Field>
+  ),
+  multiselect: (copy) => (
+    <div style={{ width: '100%', maxWidth: '24rem' }}>
+      <Field label={copy.country}>
+        <MultiSelect defaultValue={[copy.countries[0]]}>
+          <MultiSelectTrigger
+            searchable
+            clearable
+            placeholder={copy.searchCountry}
+            labels={multiSelectLabels(copy)}
+          />
+          <MultiSelectContent>
+            <MultiSelectList>
+              {copy.countries.map((country) => (
+                <MultiSelectItem key={country} value={country}>
+                  {country}
+                </MultiSelectItem>
+              ))}
+            </MultiSelectList>
+            <MultiSelectEmpty>{copy.noMatch}</MultiSelectEmpty>
+          </MultiSelectContent>
+        </MultiSelect>
+      </Field>
+    </div>
   ),
   pageheader: (copy) => (
     <PageHeader
@@ -503,6 +577,18 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
         <Text size="sm">{copy.tabBodyB}</Text>
       </TabsContent>
     </Tabs>
+  ),
+  tag: (copy) => <TagDemo copy={copy} />,
+  tagsinput: (copy) => (
+    <div style={{ width: '100%', maxWidth: '24rem' }}>
+      <Field label={copy.keywords}>
+        <TagsInput
+          defaultValue={[...copy.keywordValues]}
+          placeholder={copy.keywordPlaceholder}
+          labels={tagsInputLabels(copy)}
+        />
+      </Field>
+    </div>
   ),
   text: (copy) => (
     <div>

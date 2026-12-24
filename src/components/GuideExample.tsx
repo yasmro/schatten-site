@@ -60,6 +60,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
   Text,
   Textarea,
 } from '@yasmro/schatten'
@@ -649,6 +650,10 @@ const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> =
         </Button>
       </Card>
     ),
+  },
+  'tag-or-badge': {
+    do: (copy) => <Badge variant="success">{copy.status}</Badge>,
+    dont: (copy) => <Tag onRemove={() => {}}>{copy.status}</Tag>,
   },
   'table-align': {
     do: (copy) => amounts(copy, 'end'),
