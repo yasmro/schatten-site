@@ -6,7 +6,8 @@
 //
 // Scope: every claim rests on the installed package — its TSDoc, its compiled
 // output, or the documented keyboard behaviour of the Radix primitive a
-// component is built on. Contrast ratios and target sizes are not claimed.
+// component is built on. Contrast ratios and target sizes are not claimed,
+// except where a release states a limit of its own.
 import type { Localized } from './guides'
 
 /** WCAG 2.2 success criteria referenced below, by number. */
@@ -16,6 +17,7 @@ export const wcagCriteria = {
   '1.3.2': { en: 'Meaningful Sequence', ja: '意味のある順序' },
   '1.3.5': { en: 'Identify Input Purpose', ja: '入力目的の特定' },
   '1.4.1': { en: 'Use of Color', ja: '色の使用' },
+  '1.4.3': { en: 'Contrast (Minimum)', ja: 'コントラスト (最低限)' },
   '1.4.13': {
     en: 'Content on Hover or Focus',
     ja: 'ホバー又はフォーカスで表示されるコンテンツ',
@@ -408,6 +410,29 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['2.1.1', '3.3.2', '4.1.2'],
+  },
+  code: {
+    builtIn: [
+      {
+        en: 'Renders a native <code>&lt;code&gt;</code> element. It adds no role, keyboard or focus behaviour.',
+        ja: 'ネイティブの <code>&lt;code&gt;</code> 要素を描画する。role、キーボード操作、フォーカスの動きは足さない。',
+      },
+      {
+        en: 'The text takes the colour of the text around it, and ligatures are off, so <code>!=</code> and <code>=&gt;</code> show each character.',
+        ja: '文字の色は周りの文章と同じになる。合字は使わないので、<code>!=</code> や <code>=&gt;</code> は1文字ずつ表示される。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Do not rely on the typeface and the fill alone to say what a word is. Where it matters, say it in the sentence, as in “the <code>data-theme</code> attribute”.',
+        ja: '語の種類を、書体と背景だけで伝えない。読み手に必要なときは、「<code>data-theme</code> 属性」のように文の中で書く。',
+      },
+      {
+        en: 'Where 4.5:1 is required, do not use it in these: a light <code>solid</code> <code>warning</code> surface (4.37:1), <code>success</code> text on the dark hover surface (4.41:1), and <code>vermillion</code> text on the light <code>--color-surface-readonly</code> surface (4.46:1).',
+        ja: '4.5:1 が必要な画面では、次の3つで使わない。light の <code>solid</code> の <code>warning</code> の面（4.37:1）、dark の hover の面の上の <code>success</code> の文字（4.41:1）、light の <code>--color-surface-readonly</code> の面の上の <code>vermillion</code> の文字（4.46:1）。',
+      },
+    ],
+    wcag: ['1.3.1', '1.4.3'],
   },
   combobox: {
     builtIn: [
@@ -1534,8 +1559,8 @@ export const a11y: Record<string, ComponentA11y> = {
         ja: '読み上げの文言とボタンの名前は英語である。日本語のページでは <code>labels</code> を渡す。',
       },
       {
-        en: 'A refusal is only announced. Show it on screen with <code>onReject</code>.',
-        ja: '追加できなかったときは、読み上げるだけで画面は変わらない。<code>onReject</code> を使って画面にも表示する。',
+        en: 'A refused word is announced and stays in the input, but nothing on screen says why. Show the reason with <code>onReject</code>.',
+        ja: '追加できなかった言葉は、読み上げられ、入力欄に残る。しかし理由は画面に出ないので、<code>onReject</code> を使って表示する。',
       },
     ],
     keys: [

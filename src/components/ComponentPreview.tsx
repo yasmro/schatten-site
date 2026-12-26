@@ -71,6 +71,7 @@ import { Bell, Check, Copy, Inbox, Pencil, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
 import { Counts } from './CellGroupExamples'
+import { withCode } from './CodeExamples'
 import { layoutFrame } from './layoutFrame'
 
 const DEMO_DATE = '2026-11-14'
@@ -178,6 +179,11 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Checkbox size="sm" label={copy.terms} defaultChecked />
       <Checkbox size="sm" label={copy.notifications} />
     </div>
+  ),
+  code: (copy) => (
+    <Text size="sm" leading="relaxed">
+      {withCode(copy.codeShort)}
+    </Text>
   ),
   combobox: (copy) => (
     <Card className="preview__menu">

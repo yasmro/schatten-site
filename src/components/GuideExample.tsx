@@ -28,6 +28,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Code,
   Combobox,
   ComboboxTrigger,
   ComboboxValue,
@@ -68,6 +69,7 @@ import { CircleAlert, Copy, Inbox, Pencil, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { ExampleId } from '../i18n/guides'
 import type { DemoCopy } from '../i18n/ui'
+import { withCode } from './CodeExamples'
 
 type Side = 'do' | 'dont'
 
@@ -654,6 +656,14 @@ const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> =
   'tag-or-badge': {
     do: (copy) => <Badge variant="success">{copy.status}</Badge>,
     dont: (copy) => <Tag onRemove={() => {}}>{copy.status}</Tag>,
+  },
+  'code-inline': {
+    do: (copy) => <Text size="sm">{withCode(copy.codeShort)}</Text>,
+    dont: () => (
+      <Text size="sm" leading="relaxed" style={{ whiteSpace: 'pre-wrap' }}>
+        <Code>{'pnpm add @yasmro/schatten\npnpm dev'}</Code>
+      </Text>
+    ),
   },
   'table-align': {
     do: (copy) => amounts(copy, 'end'),
