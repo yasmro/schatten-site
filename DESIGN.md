@@ -362,7 +362,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 
 Build UI from Schatten's components before writing new CSS.
 
-- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `CellGroup`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `MultiSelect`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Tag`, `TagsInput`, `Text`, `Textarea`, `Toast`, `Tooltip`
+- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `CellGroup`, `Checkbox`, `Code`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `MultiSelect`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Tag`, `TagsInput`, `Text`, `Textarea`, `Toast`, `Tooltip`
 - **Composites (lv2)** — React only: `AvatarGroup`, `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
