@@ -21,6 +21,8 @@ type Html = string
 interface Common {
   langSwitchLabel: string
   themeToggleLabel: string
+  headingTypeText: string
+  headingTypeLabel: string
   navBrand: string
   navComponents: string
   navFoundations: string
@@ -290,6 +292,8 @@ export const ui: Record<Locale, Strings> = {
     common: {
       langSwitchLabel: '日本語',
       themeToggleLabel: 'Toggle light / dark mode',
+      headingTypeText: 'Headings: fluid',
+      headingTypeLabel: 'Headings: fluid size and tighter Japanese punctuation',
       navBrand: 'Brand',
       navComponents: 'Components',
       navFoundations: 'Foundations',
@@ -622,6 +626,8 @@ export const ui: Record<Locale, Strings> = {
     common: {
       langSwitchLabel: 'English',
       themeToggleLabel: 'ライト / ダークを切り替え',
+      headingTypeText: '見出し: 流動',
+      headingTypeLabel: '見出し: 流動サイズと約物の詰め',
       navBrand: 'ブランド',
       navComponents: 'コンポーネント',
       navFoundations: 'ファンデーション',
