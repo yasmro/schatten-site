@@ -1,0 +1,1 @@
+import{r as e,t}from"./react.DvXU6kJ2.js";import{a as n,o as r}from"./dist.e80wGyZZ.js";import{r as i}from"./chunk-LTSAVE6I.sudqJ-bq.js";var a=e(t(),1),o=n(),s=i(`st-code`),c=(0,a.forwardRef)(({className:e,...t},n)=>(0,o.jsx)(`code`,{ref:n,className:r(s(),e),...t}));c.displayName=`Code`;export{c as t};
