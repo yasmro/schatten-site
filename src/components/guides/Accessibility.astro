@@ -1,7 +1,6 @@
 ---
 import {
   Card,
-  Code,
   Table,
   TableBody,
   TableCell,
@@ -85,7 +84,7 @@ const forcedColors = `@media (forced-colors: active) {
             <TableCell>{pair.use[locale]}</TableCell>
             <TableCell>
               <Text as="span" size="xs">
-                <Code>{pair.foreground}</Code> / <Code>{pair.background}</Code>
+                <code data-plain="label">{pair.foreground}</code> / <code data-plain="label">{pair.background}</code>
               </Text>
             </TableCell>
             <TableCell align="end">{pair.light.toFixed(2)}</TableCell>
@@ -143,7 +142,7 @@ const forcedColors = `@media (forced-colors: active) {
       {
         p.aria.rows.map((row) => (
           <TableRow>
-            <TableCell><Code>{row.attribute}</Code></TableCell>
+            <TableCell><code>{row.attribute}</code></TableCell>
             <TableCell><Text as="span" size="sm" set:html={inlineCode(row.when[locale])} /></TableCell>
             <TableCell><Text as="span" size="sm" set:html={inlineCode(row.meaning[locale])} /></TableCell>
           </TableRow>

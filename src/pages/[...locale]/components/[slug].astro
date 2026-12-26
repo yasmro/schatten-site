@@ -19,7 +19,6 @@ import {
   BreadcrumbPage,
   Card,
   CardContent,
-  Code,
   Table,
   TableBody,
   TableCell,
@@ -200,14 +199,14 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                           <TableRow>
                             <TableCell>
                               <span class="props__name">
-                                <Code>{row.name}</Code>
+                                <code data-plain="props name">{row.name}</code>
                                 {row.required && (
                                   <Badge variant="warning" size="sm">{t.detail.propsRequired}</Badge>
                                 )}
                               </span>
                             </TableCell>
                             <TableCell><code class="props__type" data-plain="props type">{row.type}</code></TableCell>
-                            <TableCell>{row.defaultValue ? <Code>{row.defaultValue}</Code> : '—'}</TableCell>
+                            <TableCell>{row.defaultValue ? <code>{row.defaultValue}</code> : '—'}</TableCell>
                             <TableCell>
                               <div class="props__doc">
                                 {row.doc.map((block) =>
@@ -243,7 +242,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                 <Text as="p" size="sm" color="muted">{t.detail.propsBare}</Text>
                 <ul class="props__bare">
                   {bare.map((table) => (
-                    <li><Code>{table.part}</Code></li>
+                    <li><code>{table.part}</code></li>
                   ))}
                 </ul>
               </div>

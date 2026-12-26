@@ -4,15 +4,24 @@
 
 const CODE_OR_PRE = /(<pre\b[\s\S]*?<\/pre>)|<code(?=[\s>])([^>]*)>/g
 
+/** Whether anything but punctuation stands outside the `<code>` elements. */
+const hasWordsAroundCode = (html) =>
+  /[\p{L}\p{N}]/u.test(
+    html.replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>|&[#\w]+;/g, ''),
+  )
+
 /**
- * Adds `st-code` to every `<code>` outside `<pre>`. One that already has a class,
- * or is marked `data-plain`, is left as written.
+ * Adds `st-code` to the `<code>` that are part of a sentence. A string that is
+ * only code (a table cell naming an attribute, `a / b`) is a label: its `<code>`
+ * are marked plain. One inside `<pre>`, with a class or already marked is left
+ * as written.
  *
  * @param {string} html
  * @returns {string}
  */
 export function inlineCode(html) {
+  const mark = hasWordsAroundCode(html) ? 'class="st-code"' : 'data-plain="label"'
   return html.replace(CODE_OR_PRE, (tag, pre, attrs) =>
-    pre || /\s(class|data-plain)\b/.test(attrs) ? tag : `<code class="st-code"${attrs}>`,
+    pre || /\s(class|data-plain)\b/.test(attrs) ? tag : `<code ${mark}${attrs}>`,
   )
 }

@@ -1,12 +1,22 @@
 // Runs at the end of `astro build`: every `<code>` in a sentence has the look of
-// `Code`. A `<code>` may stay plain only inside `<pre>`, on the pages with CSS of
-// their own (landing and brand), or with `data-plain="<reason>"`.
+// `Code`, and a label does not. The line between them: a `<code>` with other text
+// in the same element is part of a sentence; one that is all its element holds (a
+// table cell, a token name, a heading) is a label and stays plain.
+// A `<code>` may also stay plain inside `<pre>`, on the pages with CSS of their
+// own (landing and brand), or with `data-plain="<reason>"`.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const OWN_CSS_PAGES = /^(?:ja\/)?(?:brand\/)?index\.html$/
+
+/** Whether the `<code>` starting at `start` is all its parent element holds. */
+function isAlone(html, start) {
+  const parent = html.slice(0, start).match(/<([a-z][\w-]*)(?:\s[^<>]*)?>\s*$/i)?.[1]
+  const end = html.indexOf('</code>', start) + '</code>'.length
+  return !!parent && new RegExp(`^\\s*</${parent}>`, 'i').test(html.slice(end))
+}
 
 export default function checkInlineCode() {
   return {
@@ -30,11 +40,12 @@ export default function checkInlineCode() {
             return ''
           })
           const ownCss = OWN_CSS_PAGES.test(file.replaceAll('\\', '/'))
-          for (const [tag] of html.matchAll(/<code(?=[\s>])[^>]*>/g)) {
+          for (const { 0: tag, index } of html.matchAll(/<code(?=[\s>])[^>]*>/g)) {
             const reason = tag.match(/\sdata-plain="([^"]*)"/)?.[1]
             if (/\sclass="[^"]*\bst-code\b/.test(tag)) add('st-code')
             else if (ownCss) add('plain: landing or brand page')
             else if (reason) add(`plain: ${reason}`)
+            else if (isAlone(html, index)) add('plain: alone in its element')
             else missed.push(`${relative('.', join(root, file))}: ${tag}`)
           }
         }
@@ -42,7 +53,7 @@ export default function checkInlineCode() {
         if (missed.length) {
           throw new Error(
             `${missed.length} <code> without the look of Code. Pass the string through inlineCode() ` +
-              `(src/lib/inline-code.mjs), write <Code>, or mark it data-plain="<reason>".\n` +
+              `(src/lib/inline-code.mjs), write <Code>, or mark a label that shares its element with other text data-plain="<reason>".\n` +
               missed.slice(0, 20).join('\n'),
           )
         }

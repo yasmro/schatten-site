@@ -1,7 +1,7 @@
 ---
 // `st-backdrop` is a CSS-only class with no component, so the specimens carry
 // the class themselves. The text and the panels on them are Schatten components.
-import { Card, CardHeader, CardTitle, CellGroup, CellGroupItem, Code, Text } from '@yasmro/schatten'
+import { Card, CardHeader, CardTitle, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import { inlineCode } from '../../lib/inline-code.mjs'
 import { backdropPage as b } from '../../i18n/foundations'
 import { type Locale, ui } from '../../i18n/ui'
@@ -43,7 +43,7 @@ const seasons = listSeasons()
             </Card>
           )}
         </div>
-        <Text as="p" size="xs" color="muted"><Code>{`class="${className}"`}</Code></Text>
+        <Text as="p" size="xs" color="muted"><code>{`class="${className}"`}</code></Text>
       </div>
     ))
   }
@@ -56,7 +56,7 @@ const seasons = listSeasons()
         <li>
           <span class="st-backdrop st-backdrop--vivid fnd__backdrop-tile" data-theme={id} />
           <Text as="span" size="sm">{seasonNames[i]}</Text>
-          <Text as="span" size="xs" color="muted"><Code>{id}</Code></Text>
+          <Text as="span" size="xs" color="muted"><code>{id}</code></Text>
         </li>
       ))
     }
@@ -69,7 +69,7 @@ const seasons = listSeasons()
       variables.map((name) => (
         <CellGroupItem role="listitem">
           <div class="fnd__variable">
-            <Text as="span" size="xs"><Code>{name}</Code></Text>
+            <Text as="span" size="xs"><code>{name}</code></Text>
             <Text as="span" size="sm" color="muted" set:html={inlineCode(b.variables[name][locale])} />
           </div>
         </CellGroupItem>

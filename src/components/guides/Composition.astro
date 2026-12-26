@@ -1,5 +1,5 @@
 ---
-import { Card, Code, Text } from '@yasmro/schatten'
+import { Card, Text } from '@yasmro/schatten'
 import * as variants from '@yasmro/schatten/variants'
 import { CreditCard } from 'lucide-react'
 import { compositionPage as p } from '../../i18n/guidePages'
@@ -65,7 +65,7 @@ const trigger = `<PopoverTrigger>
   <Rules rules={inLocale(p.classes.rules)} />
   <Section level="h3" title={p.classes.listTitle[locale]} lead={p.classes.listLead[locale]}>
     <ul class="guide-page__names">
-      {functions.map((name) => <li><Text as="span" size="sm"><Code>{name}</Code></Text></li>)}
+      {functions.map((name) => <li><Text as="span" size="sm"><code>{name}</code></Text></li>)}
     </ul>
   </Section>
 </Section>

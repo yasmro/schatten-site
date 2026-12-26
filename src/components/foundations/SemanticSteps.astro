@@ -3,7 +3,7 @@
 // the token. The components are read from the package's per-component CSS, so
 // "Applied" and "Defined only" follow the installed release. Both badges are
 // neutral: a token nobody uses yet is a state, not a warning.
-import { Badge, CellGroup, CellGroupItem, Code, Text } from '@yasmro/schatten'
+import { Badge, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import type { SemanticStep } from '../../i18n/foundations'
 import { statusLabels } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
@@ -30,7 +30,7 @@ const separator = locale === 'ja' ? '、' : ', '
           <div class:list={['fnd__semantic', { 'fnd__semantic--specimen': property }]}>
             {property && <span class="fnd__box" style={`${property}:var(${name})`} />}
             <div class="fnd__text">
-              <Text as="span" size="sm"><Code>{name}</Code></Text>
+              <Text as="span" size="sm"><code>{name}</code></Text>
               <Text as="span" size="sm" color="muted">{use[locale]}</Text>
               {users.length > 0 && (
                 <Text as="span" size="xs" color="subtle">

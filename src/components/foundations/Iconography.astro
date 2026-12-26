@@ -1,5 +1,5 @@
 ---
-import { Code, Icon, Text, type IconProps } from '@yasmro/schatten'
+import { Icon, type IconProps, Text } from '@yasmro/schatten'
 import {
   ArrowLeft,
   ArrowRight,
@@ -82,7 +82,7 @@ import { Search, Trash2 } from 'lucide-react'
       sizes.map(({ size, px }) => (
         <li>
           <Icon icon={Search} size={size} />
-          <Text as="span" size="xs"><Code>{size}</Code></Text>
+          <Text as="span" size="xs"><code>{size}</code></Text>
           <Text as="span" size="xs" color="muted">{px}</Text>
         </li>
       ))
@@ -96,7 +96,7 @@ import { Search, Trash2 } from 'lucide-react'
       colors.map((color) => (
         <li>
           <Icon icon={Star} size="lg" color={color} />
-          <Text as="span" size="xs"><Code>{color}</Code></Text>
+          <Text as="span" size="xs"><code>{color}</code></Text>
         </li>
       ))
     }
@@ -127,7 +127,7 @@ import { Search, Trash2 } from 'lucide-react'
       Object.entries(gallery).map(([name, icon]) => (
         <li>
           <Icon icon={icon} size="lg" />
-          <Text as="span" size="xs" color="muted"><Code>{name}</Code></Text>
+          <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
         </li>
       ))
     }

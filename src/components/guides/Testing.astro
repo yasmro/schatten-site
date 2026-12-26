@@ -1,6 +1,5 @@
 ---
 import {
-  Code,
   Table,
   TableBody,
   TableCell,
@@ -87,7 +86,7 @@ globalThis.ResizeObserver ??= class {
             <TableCell>{tool}</TableCell>
             {queries.map((query) => (
               <TableCell>
-                <Text as="span" size="xs"><Code>{query}</Code></Text>
+                <Text as="span" size="xs"><code>{query}</code></Text>
               </TableCell>
             ))}
           </TableRow>
