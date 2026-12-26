@@ -374,6 +374,26 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  code: [
+    {
+      id: 'code',
+      name: { en: 'Code', ja: 'Code' },
+      api: 'children / className',
+      desc: {
+        en: 'The word in a monospace face, on a faint fill with a border.',
+        ja: '等幅の書体で示す語。薄い背景と枠が付く。',
+      },
+    },
+    {
+      id: 'text',
+      name: { en: 'Surrounding text', ja: '周りの文章' },
+      api: '<Text>',
+      desc: {
+        en: 'Sets the colour and the size of the Code inside it.',
+        ja: '中に置いた Code の文字の色と大きさは、この文章で決まる。',
+      },
+    },
+  ],
   combobox: [
     {
       id: 'trigger',

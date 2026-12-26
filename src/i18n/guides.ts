@@ -27,6 +27,7 @@ export type ExampleId =
   | 'avatar-fallback'
   | 'card-footer'
   | 'checkbox-indeterminate'
+  | 'code-inline'
   | 'combobox-label'
   | 'datecalendar-form'
   | 'datepicker-label'
@@ -573,8 +574,8 @@ export const guides: Record<string, ComponentGuide> = {
             ja: '標準の <code>direction="column"</code> は区画を縦に積む。<code>row</code> は横に並べ、幅が足りないと折り返す。',
           },
           {
-            en: 'Inside a Card, pass <code>variant="unframed"</code> so the frame is not doubled. The sides of the outer cells then line up with the heading above.',
-            ja: 'Card の中では <code>variant="unframed"</code> にして、枠が二重にならないようにする。端の区画の中身は、左右の位置が上の見出しとそろう。',
+            en: 'Inside a Card, pass <code>variant="unframed"</code> so the frame is not doubled. It has no padding at its outer edges, so the outer cells line up with the heading above. For space around the group, pad an element that wraps it with <code>--spacing-4</code>.',
+            ja: 'Card の中では <code>variant="unframed"</code> にして、枠が二重にならないようにする。グループの端に余白はないので、端の区画の中身は上の見出しとそろう。周りに余白が必要なときは、グループを包む要素に <code>--spacing-4</code> の余白を付ける。',
           },
           {
             en: 'Do not change a cell’s padding or its vertical alignment with <code>className</code>. The line above the cell is placed from the top of its content, so it moves off the boundary. Arrange the content in an element inside the cell instead.',
@@ -637,6 +638,80 @@ export const guides: Record<string, ComponentGuide> = {
           },
         ],
         example: 'checkbox-indeterminate',
+      },
+    ],
+  },
+  code: {
+    category: 'display',
+    summary: {
+      en: 'An inline word in a monospace face, with a faint background and border.',
+      ja: '文章の中の語を、等幅の書体と薄い背景・枠で示す。',
+    },
+    usage: `import { Code, Text } from '@yasmro/schatten'
+
+<Text>
+  Switch the theme with the <Code>data-theme</Code> attribute.
+</Text>`,
+    sections: [
+      {
+        title: { en: 'In running text', ja: '本文の中での使い方' },
+        rules: [
+          {
+            en: 'Use Code for a short expression inside a sentence, such as an identifier, a file name, an attribute or a value.',
+            ja: '識別子・ファイル名・属性名・値のように、文の中の短い語に使う。',
+          },
+          {
+            en: 'It can sit in a Text, a list item, a table cell, a link or a heading.',
+            ja: 'Text、箇条書きの項目、表のセル、リンク、見出しの中に置ける。',
+          },
+          {
+            en: 'It takes its colour from the text around it and is 0.9375 times as large. It has no <code>size</code> or <code>color</code> prop; set them on the surrounding text.',
+            ja: '文字の色は周りの文章と同じになり、大きさは周りの 0.9375 倍になる。<code>size</code> と <code>color</code> の prop はないので、周りの文章で指定する。',
+          },
+          {
+            en: 'It is not a code block. Show code of several lines in a block of its own.',
+            ja: 'コードブロックではない。複数行のコードは、文章と分けたブロックで示す。',
+          },
+        ],
+        example: 'code-inline',
+      },
+      {
+        title: { en: 'Low-contrast combinations', ja: 'コントラストが足りない組み合わせ' },
+        rules: [
+          {
+            en: 'The fill of Code puts the following three combinations below a contrast ratio of 4.5:1. Where 4.5:1 is required, do not use Code in them.',
+            ja: 'Code の背景の分だけ、次の3つの組み合わせは、文字のコントラスト比が 4.5:1 を下回る。4.5:1 が必要な画面では、この組み合わせで Code を使わない。',
+          },
+          {
+            en: 'Light mode: the text of a <code>warning</code> surface in <code>solid</code> (4.37:1).',
+            ja: 'light の、<code>solid</code> の <code>warning</code> の面の文字（4.37:1）。',
+          },
+          {
+            en: 'Dark mode: <code>success</code> text on the hover surface (4.41:1).',
+            ja: 'dark の、hover の面の上の <code>success</code> の文字（4.41:1）。',
+          },
+          {
+            en: 'Light mode: <code>vermillion</code> text on the <code>--color-surface-readonly</code> surface (4.46:1).',
+            ja: 'light の、<code>--color-surface-readonly</code> の面の上の <code>vermillion</code> の文字（4.46:1）。',
+          },
+        ],
+      },
+      {
+        title: { en: 'CSS', ja: 'CSS' },
+        rules: [
+          {
+            en: 'Only Code and <code>.st-code</code> get this look. Other <code>&lt;code&gt;</code> elements on the page stay as they are.',
+            ja: 'この見た目が付くのは、Code と <code>.st-code</code> だけである。ページのほかの <code>&lt;code&gt;</code> 要素は変わらない。',
+          },
+          {
+            en: 'Without React, or in a translated string that carries HTML, write <code>&lt;code class="st-code"&gt;</code>.',
+            ja: 'React を使わないときや、HTML を含む翻訳文では、<code>&lt;code class="st-code"&gt;</code> と書く。',
+          },
+          {
+            en: 'To give your own element the same look, use <code>codeVariants()</code> from <code>@yasmro/schatten/variants</code>.',
+            ja: '自分の要素を同じ見た目にするときは、<code>@yasmro/schatten/variants</code> の <code>codeVariants()</code> を使う。',
+          },
+        ],
       },
     ],
   },
@@ -1301,8 +1376,8 @@ import { Search } from 'lucide-react'
             ja: '<code>max</code> は選べる数の上限。上限に達すると、ほかの項目は選べなくなる。',
           },
           {
-            en: 'Give each item its own <code>value</code>. In HTML rendered on the server, and until React takes over, a selected tag shows the <code>value</code> instead of the item’s text.',
-            ja: '項目の <code>value</code> は重複させない。サーバーで描画した HTML では、React が動き出すまで、選択済みのタグに項目の文字ではなく <code>value</code> が表示される。',
+            en: 'Give each item its own <code>value</code>. A selected tag shows the item’s text, also in HTML rendered on the server. When a MultiSelectItem is created inside a component of your own, or written in a React Server Component, the tag shows the <code>value</code> until hydration ends.',
+            ja: '項目の <code>value</code> は重複させない。選択済みのタグには、サーバーで描画した HTML でも項目の文字が出る。ただし、MultiSelectItem を独自コンポーネントの中で作る場合と、React Server Component に書く場合は、ハイドレーションが終わるまで <code>value</code> が出る。',
           },
         ],
       },
@@ -1914,8 +1989,12 @@ import { Search } from 'lucide-react'
             ja: '同じタグは、<code>allowDuplicates</code> を渡さない限り追加されない。<code>maxTags</code> は数の上限で、<code>validate</code> が <code>false</code> を返した言葉も追加されない。',
           },
           {
-            en: 'A refused word is removed from the input, and nothing appears on screen. Use <code>onReject</code> to show why, for example as the <code>error</code> of the Field.',
-            ja: '追加されなかった言葉は入力欄から消え、画面には何も表示されない。<code>onReject</code> で理由を受け取り、Field の <code>error</code> などで表示する。',
+            en: 'A refused word stays in the input, and nothing on screen says why. Use <code>onReject</code> to show the reason, for example as the <code>error</code> of the Field.',
+            ja: '追加されなかった言葉は入力欄に残るが、理由は画面に表示されない。<code>onReject</code> で理由を受け取り、Field の <code>error</code> などで表示する。',
+          },
+          {
+            en: 'A word left in the input is tried again, and <code>onReject</code> called again, on Enter, when the field loses focus, and when another delimiter is typed. Words refused from a paste are joined by the first delimiter.',
+            ja: '残った言葉は、Enter を押したとき、入力欄からフォーカスが外れたとき、区切り文字をもう一度入力したときに、追加を再び試みる。そのたびに <code>onReject</code> も呼ばれる。貼り付けで複数を拒否した場合は、先頭の区切り文字でつないで残す。',
           },
         ],
       },
@@ -1962,6 +2041,10 @@ import { Search } from 'lucide-react'
           {
             en: '<code>family="serif"</code> suits long-form and display copy. You must load the serif webfonts yourself.',
             ja: '<code>family="serif"</code> は長文や見出し向け。serif の Web フォントは利用側で読み込む。',
+          },
+          {
+            en: 'For an identifier or a file name inside a sentence, use Code.',
+            ja: '文の中の識別子やファイル名には Code を使う。',
           },
         ],
         example: 'text-color',

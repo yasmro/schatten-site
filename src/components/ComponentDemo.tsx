@@ -99,6 +99,7 @@ import { Bell, Inbox, Plus, Search } from 'lucide-react'
 import { type MouseEvent, type ReactNode, useRef, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
 import { Counts, Preferences } from './CellGroupExamples'
+import { InProse } from './CodeExamples'
 import { layoutFrame } from './layoutFrame'
 import { multiSelectLabels, removeName, tagsInputLabels } from './tagLabels'
 
@@ -305,6 +306,7 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
     </Flex>
   ),
   checkbox: (copy) => <Checkbox label={copy.terms} defaultChecked />,
+  code: (copy) => <InProse copy={copy} />,
   combobox: (copy) => (
     <Field label={copy.country}>
       <Combobox>

@@ -51,6 +51,7 @@ import { ArrowRight, Inbox, Plus, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
 import { Counts, InCard, Preferences, Stacked, WithBadge } from './CellGroupExamples'
+import { withCode } from './CodeExamples'
 import { multiSelectLabels, removeName, tagsInputLabels } from './tagLabels'
 
 /** One axis-by-axis grid. `columns` labels the cells of every row. */
@@ -349,6 +350,41 @@ const builders: Record<string, Builder> = {
           <Checkbox key="e" size={s} isError aria-label={copy.terms} />,
         ],
       })),
+    },
+  ],
+  code: (copy) => [
+    {
+      // Code has no props of its own: what changes it is the text around it.
+      title: 'surrounding text',
+      stacked: true,
+      rows: [
+        ...(['default', 'muted', 'error'] as const).map((color) => ({
+          label: `Text color="${color}"`,
+          cells: [
+            <Text key={color} color={color}>
+              {withCode(copy.codeShort)}
+            </Text>,
+          ],
+        })),
+        {
+          label: 'Text variant="heading" size="lg"',
+          cells: [
+            <Text key="h" as="span" variant="heading" size="lg">
+              {withCode(copy.codeHeading)}
+            </Text>,
+          ],
+        },
+        {
+          label: 'link',
+          cells: [
+            <Text key="a">
+              <a href="#code" style={{ textDecoration: 'underline' }}>
+                {withCode(copy.codeLink)}
+              </a>
+            </Text>,
+          ],
+        },
+      ],
     },
   ],
   combobox: (copy, l) => [

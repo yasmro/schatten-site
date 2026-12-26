@@ -91,6 +91,7 @@ import type { ReactNode } from 'react'
 import type { AnatomyPart } from '../i18n/anatomy'
 import type { DemoCopy } from '../i18n/ui'
 import { WithBadge } from './CellGroupExamples'
+import { withCode } from './CodeExamples'
 import { layoutFrame } from './layoutFrame'
 import { removeName } from './tagLabels'
 
@@ -338,6 +339,17 @@ const stages: Record<string, Stage> = {
     targets: {
       box: { sel: '.st-checkbox' },
       label: { sel: '.st-checkbox-wrapper__label' },
+    },
+  },
+  code: {
+    render: (copy) => (
+      <div className="mock__narrow">
+        <Text size="lg">{withCode(copy.codeShort)}</Text>
+      </div>
+    ),
+    targets: {
+      code: { sel: '.st-code' },
+      text: { sel: '.st-text', side: 'right' },
     },
   },
   combobox: {

@@ -268,6 +268,12 @@ export interface DemoCopy {
   applications: string
   applicationsNote: string
   increased: string
+  // Code. A word between backticks is drawn with Code.
+  codeText: string
+  codeItems: readonly string[]
+  codeShort: string
+  codeHeading: string
+  codeLink: string
 }
 
 interface Strings {
@@ -604,6 +610,12 @@ export const ui: Record<Locale, Strings> = {
       applications: 'Applications',
       applicationsNote: '3 more than last week',
       increased: 'Up',
+      codeText:
+        'Wrap the app in `ThemeProvider`. The theme is switched with the `data-theme` attribute, and `themes.css` overrides variables such as `--color-theme-500`.',
+      codeItems: ['`name` is required.', 'Save the file as `config.yml`.'],
+      codeShort: 'Set `aria-invalid` on the input.',
+      codeHeading: 'Props of `Code`',
+      codeLink: 'Read about `ThemeProvider`',
     },
   },
   ja: {
@@ -908,6 +920,12 @@ export const ui: Record<Locale, Strings> = {
       applications: '応募',
       applicationsNote: '先週より 3件多い',
       increased: '増加',
+      codeText:
+        'アプリケーションの最上位を `ThemeProvider` で囲む。テーマは `data-theme` 属性で切り替え、`themes.css` が `--color-theme-500` などの変数を上書きする。',
+      codeItems: ['`name` は必須。', 'ファイルは `config.yml` の名前で保存する。'],
+      codeShort: '入力欄に `aria-invalid` を付ける。',
+      codeHeading: '`Code` の props',
+      codeLink: '`ThemeProvider` の説明を読む',
     },
   },
 }
