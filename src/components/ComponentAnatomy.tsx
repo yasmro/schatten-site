@@ -344,7 +344,7 @@ const stages: Record<string, Stage> = {
   code: {
     render: (copy) => (
       <div className="mock__narrow">
-        <Text size="lg">{withCode(copy.codeShort)}</Text>
+        <Text>{withCode(copy.codeShort)}</Text>
       </div>
     ),
     targets: {
