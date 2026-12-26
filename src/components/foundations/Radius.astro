@@ -1,5 +1,5 @@
 ---
-import { Text } from '@yasmro/schatten'
+import { Code, Text } from '@yasmro/schatten'
 import { radiusPage as r } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import { listTokens } from '../../lib/library.mjs'
@@ -21,7 +21,7 @@ const scale = listTokens().radius.filter(({ name }) => !semantic.has(name))
       scale.map(({ name, value }) => (
         <li>
           <span class="fnd__box" style={`border-radius:var(${name})`} />
-          <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+          <Text as="span" size="xs" color="muted"><Code>{name}</Code></Text>
           <Text as="span" size="xs" color="subtle">{value}</Text>
         </li>
       ))

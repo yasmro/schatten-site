@@ -4,6 +4,7 @@
 // components named in it are read from the package, so they cannot drift.
 import { Icon, Text } from '@yasmro/schatten'
 import { ArrowRight } from 'lucide-react'
+import { inlineCode } from '../../lib/inline-code.mjs'
 import { colorPage as c } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import {
@@ -80,7 +81,7 @@ const sections = [
   <Text as="p" size="sm" color="muted" leading="relaxed" className="fnd__measure">
     {fill(c.flowCaption[locale])}
   </Text>
-  <Text as="p" size="xs" color="muted" leading="relaxed" className="fnd__measure" set:html={c.approxNote[locale]} />
+  <Text as="p" size="xs" color="muted" leading="relaxed" className="fnd__measure" set:html={inlineCode(c.approxNote[locale])} />
 </div>
 
 {

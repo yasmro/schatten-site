@@ -1,5 +1,5 @@
 ---
-import { Button, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
+import { Button, CellGroup, CellGroupItem, Code, Text } from '@yasmro/schatten'
 import { spacingPage as s } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import { listTokens } from '../../lib/library.mjs'
@@ -21,7 +21,7 @@ const tokens = listTokens().spacing
       tokens.map(({ name, value }) => (
         <CellGroupItem role="listitem">
           <div class="fnd__row">
-            <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+            <Text as="span" size="xs" color="muted"><Code>{name}</Code></Text>
             <Text as="span" size="xs" color="subtle">{value}</Text>
             <span class="fnd__bar" style={`width:var(${name})`} />
           </div>
@@ -42,7 +42,7 @@ const tokens = listTokens().spacing
           {steps.map((step) => (
             <li>
               <span class="fnd__bar" style={`width:var(--spacing-${step})`} />
-              <Text as="span" size="xs" color="muted"><code>{step}</code></Text>
+              <Text as="span" size="xs" color="muted"><Code>{step}</Code></Text>
             </li>
           ))}
         </ul>

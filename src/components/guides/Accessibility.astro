@@ -1,6 +1,7 @@
 ---
 import {
   Card,
+  Code,
   Table,
   TableBody,
   TableCell,
@@ -9,6 +10,7 @@ import {
   TableRow,
   Text,
 } from '@yasmro/schatten'
+import { inlineCode } from '../../lib/inline-code.mjs'
 import { a11y } from '../../i18n/a11y'
 import { accessibilityPage as p, type ContrastPair } from '../../i18n/guidePages'
 import { type Locale, localePath, ui } from '../../i18n/ui'
@@ -83,7 +85,7 @@ const forcedColors = `@media (forced-colors: active) {
             <TableCell>{pair.use[locale]}</TableCell>
             <TableCell>
               <Text as="span" size="xs">
-                <code>{pair.foreground}</code> / <code>{pair.background}</code>
+                <Code>{pair.foreground}</Code> / <Code>{pair.background}</Code>
               </Text>
             </TableCell>
             <TableCell align="end">{pair.light.toFixed(2)}</TableCell>
@@ -141,9 +143,9 @@ const forcedColors = `@media (forced-colors: active) {
       {
         p.aria.rows.map((row) => (
           <TableRow>
-            <TableCell><code>{row.attribute}</code></TableCell>
-            <TableCell><Text as="span" size="sm" set:html={row.when[locale]} /></TableCell>
-            <TableCell><Text as="span" size="sm" set:html={row.meaning[locale]} /></TableCell>
+            <TableCell><Code>{row.attribute}</Code></TableCell>
+            <TableCell><Text as="span" size="sm" set:html={inlineCode(row.when[locale])} /></TableCell>
+            <TableCell><Text as="span" size="sm" set:html={inlineCode(row.meaning[locale])} /></TableCell>
           </TableRow>
         ))
       }

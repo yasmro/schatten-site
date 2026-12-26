@@ -19,6 +19,7 @@ import {
   BreadcrumbPage,
   Card,
   CardContent,
+  Code,
   Table,
   TableBody,
   TableCell,
@@ -27,6 +28,7 @@ import {
   TableRow,
   Text,
 } from '@yasmro/schatten'
+import { inlineCode } from '../../../lib/inline-code.mjs'
 import { GitHubIcon, StorybookIcon } from '../../../components/BrandIcons'
 import CodeBlock from '../../../components/CodeBlock.astro'
 import ComponentAnatomy, { isAnatomyMock } from '../../../components/ComponentAnatomy'
@@ -175,12 +177,12 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
 
         <section class="detail__section">
           <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.propsTitle}</Text>
-          <Text as="p" size="sm" color="muted" leading="relaxed" set:html={t.detail.propsLead} />
+          <Text as="p" size="sm" color="muted" leading="relaxed" set:html={inlineCode(t.detail.propsLead)} />
           {
             tables.map((table) => (
               <div class="props">
                 {allTables.length > 1 && (
-                  <Text as="h3" variant="heading" size="md"><code>{table.part}</code></Text>
+                  <Text as="h3" variant="heading" size="md"><code data-plain="props heading">{table.part}</code></Text>
                 )}
                 {table.rows.length > 0 ? (
                   <div class="props__scroll">
@@ -198,23 +200,23 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                           <TableRow>
                             <TableCell>
                               <span class="props__name">
-                                <code>{row.name}</code>
+                                <Code>{row.name}</Code>
                                 {row.required && (
                                   <Badge variant="warning" size="sm">{t.detail.propsRequired}</Badge>
                                 )}
                               </span>
                             </TableCell>
-                            <TableCell><code class="props__type">{row.type}</code></TableCell>
-                            <TableCell>{row.defaultValue ? <code>{row.defaultValue}</code> : '—'}</TableCell>
+                            <TableCell><code class="props__type" data-plain="props type">{row.type}</code></TableCell>
+                            <TableCell>{row.defaultValue ? <Code>{row.defaultValue}</Code> : '—'}</TableCell>
                             <TableCell>
                               <div class="props__doc">
                                 {row.doc.map((block) =>
                                   block.type === 'p' ? (
-                                    <Text as="p" size="sm" leading="relaxed" set:html={block.html} />
+                                    <Text as="p" size="sm" leading="relaxed" set:html={inlineCode(block.html)} />
                                   ) : (
                                     <ul>
                                       {block.items.map((item) => (
-                                        <li><Text as="span" size="sm" leading="relaxed" set:html={item} /></li>
+                                        <li><Text as="span" size="sm" leading="relaxed" set:html={inlineCode(item)} /></li>
                                       ))}
                                     </ul>
                                   ),
@@ -241,7 +243,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                 <Text as="p" size="sm" color="muted">{t.detail.propsBare}</Text>
                 <ul class="props__bare">
                   {bare.map((table) => (
-                    <li><code>{table.part}</code></li>
+                    <li><Code>{table.part}</Code></li>
                   ))}
                 </ul>
               </div>
@@ -269,9 +271,9 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                 <div class="anatomy__entry">
                   <span class="anatomy__name">
                     <Text as="span" variant="heading" size="md">{p.name[locale]}</Text>
-                    {p.api && <code class="anatomy__api">{p.api}</code>}
+                    {p.api && <code class="anatomy__api" data-plain="diagram API name">{p.api}</code>}
                   </span>
-                  <Text as="span" size="sm" leading="relaxed" color="muted" set:html={p.desc[locale]} />
+                  <Text as="span" size="sm" leading="relaxed" color="muted" set:html={inlineCode(p.desc[locale])} />
                 </div>
               </li>
             ))}
@@ -285,7 +287,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
               <ul class="guide__rules">
                 {section.rules.map((rule) => (
                   <li>
-                    <Text as="span" size="md" leading="relaxed" set:html={rule[locale]} />
+                    <Text as="span" size="md" leading="relaxed" set:html={inlineCode(rule[locale])} />
                   </li>
                 ))}
               </ul>
@@ -308,7 +310,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
           </div>
           <ul class="guide__rules">
             {access.builtIn.map((item) => (
-              <li><Text as="span" size="md" leading="relaxed" set:html={item[locale]} /></li>
+              <li><Text as="span" size="md" leading="relaxed" set:html={inlineCode(item[locale])} /></li>
             ))}
           </ul>
         </section>
@@ -320,7 +322,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
           </div>
           <ul class="guide__rules">
             {access.yourJob.map((item) => (
-              <li><Text as="span" size="md" leading="relaxed" set:html={item[locale]} /></li>
+              <li><Text as="span" size="md" leading="relaxed" set:html={inlineCode(item[locale])} /></li>
             ))}
           </ul>
         </section>
@@ -340,7 +342,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                   {access.keys.map(({ key, action }) => (
                     <TableRow>
                       <TableCell><kbd class="a11y__key">{key}</kbd></TableCell>
-                      <TableCell><Text as="span" size="sm" set:html={action[locale]} /></TableCell>
+                      <TableCell><Text as="span" size="sm" set:html={inlineCode(action[locale])} /></TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

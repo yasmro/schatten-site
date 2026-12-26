@@ -41,6 +41,11 @@ Three mechanics that follow from "React components inside Astro":
   written in the template; the elements a React component renders carry no scope
   attribute. Keep selectors page-prefixed (`.hero__…`, `.brand__…`).
 
+A word of code in a sentence looks like `Code`: write `<Code>` in a template, and pass copy that
+carries `<code>` through `inlineCode()` ([`src/lib/inline-code.mjs`](src/lib/inline-code.mjs)) on its way to
+`set:html`. `pnpm build` fails on a `<code>` that has neither; one that is not part of a sentence and must
+stay plain is marked `data-plain="<reason>"`.
+
 ## Page structure
 
 | Route                  | Content                                                                                                                                                              | Source                                                                                                                                                                                                                                                                                                |

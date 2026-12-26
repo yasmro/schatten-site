@@ -3,7 +3,7 @@
 // the demo follows the rule the Motion page states.
 //
 // Copy arrives as props from the Astro side so the island stays i18n-agnostic.
-import { Button, Text } from '@yasmro/schatten'
+import { Button, Code, Text } from '@yasmro/schatten'
 import { useEffect, useState } from 'react'
 
 export interface MotionDemoProps {
@@ -40,7 +40,7 @@ export default function MotionDemo({ steps, runLabel, resetLabel, reducedNote }:
       {steps.map(({ name, value }) => (
         <div key={name} className="fnd__motion-row">
           <Text as="span" size="xs" color="muted">
-            <code>{name}</code>
+            <Code>{name}</Code>
           </Text>
           <div className="fnd__motion-track">
             <div

@@ -1,5 +1,5 @@
 ---
-import { CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
+import { CellGroup, CellGroupItem, Code, Text } from '@yasmro/schatten'
 import { zIndexPage as z } from '../../i18n/foundations'
 import type { Locale } from '../../i18n/ui'
 import { listTokens } from '../../lib/library.mjs'
@@ -19,7 +19,7 @@ const { locale } = Astro.props
       listTokens().z.map(({ name, value }) => (
         <CellGroupItem role="listitem">
           <div class="fnd__row">
-            <Text as="span" size="xs" color="muted"><code>{name}</code></Text>
+            <Text as="span" size="xs" color="muted"><Code>{name}</Code></Text>
             <Text as="span" size="xs" color="subtle">{value}</Text>
             <Text as="span" size="sm" color="muted">{z.layers[name]?.[locale]}</Text>
           </div>
@@ -38,7 +38,7 @@ const { locale } = Astro.props
           class="fnd__layer"
           style={`z-index:var(${name});--offset:${z.paintTokens.length - 1 - i}`}
         >
-          <Text as="span" size="xs"><code>{name}</code></Text>
+          <Text as="span" size="xs"><Code>{name}</Code></Text>
         </div>
       ))
     }

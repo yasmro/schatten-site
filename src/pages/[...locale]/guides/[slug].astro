@@ -2,6 +2,7 @@
 // One page per guide that spans components. Each page's content is a component
 // in src/components/guides/; the shell is here. Copy: src/i18n/guidePages.ts.
 import { Text } from '@yasmro/schatten'
+import { inlineCode } from '../../../lib/inline-code.mjs'
 import Accessibility from '../../../components/guides/Accessibility.astro'
 import Composition from '../../../components/guides/Composition.astro'
 import DataTable from '../../../components/guides/DataTable.astro'
@@ -66,7 +67,7 @@ const navGroups = [
           color="muted"
           leading="relaxed"
           className="fnd__measure"
-          set:html={page.lead[locale]}
+          set:html={inlineCode(page.lead[locale])}
         />
       </section>
       <Content locale={locale} />
