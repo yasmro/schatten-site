@@ -1,6 +1,15 @@
 ---
 // A text table of a guide page. Cells may carry inline <code>.
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Text } from '@yasmro/schatten'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Text,
+} from '@yasmro/schatten'
+import { inlineCode } from '../../lib/inline-code.mjs'
 import type { Localized } from '../../i18n/guides'
 import type { Locale } from '../../i18n/ui'
 
@@ -25,7 +34,7 @@ const { locale, columns, rows } = Astro.props
         <TableRow>
           {cells.map((cell) => (
             <TableCell>
-              <Text as="span" size="sm" set:html={cell[locale]} />
+              <Text as="span" size="sm" set:html={inlineCode(cell[locale])} />
             </TableCell>
           ))}
         </TableRow>

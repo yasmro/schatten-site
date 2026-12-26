@@ -20,6 +20,7 @@ import {
   CardTitle,
   Text,
 } from '@yasmro/schatten'
+import { inlineCode } from '../../lib/inline-code.mjs'
 import ComponentCard from '../../components/ComponentCard.astro'
 import LiveDemo from '../../components/LiveDemo'
 import Base from '../../layouts/Base.astro'
@@ -50,7 +51,7 @@ const categories = groupByCategory(components)
     <section class="intro">
       <Text as="h1" variant="heading" size="2xl" family="serif">{t.title}</Text>
       <Text as="p" size="lg" color="muted" leading="relaxed" className="intro__lead">{t.lead}</Text>
-      <Text as="p" size="sm" color="muted" leading="relaxed" className="intro__lead" set:html={t.listLead} />
+      <Text as="p" size="sm" color="muted" leading="relaxed" className="intro__lead" set:html={inlineCode(t.listLead)} />
     </section>
 
     {
@@ -73,7 +74,7 @@ const categories = groupByCategory(components)
 
     <section>
       <Callout variant="info" appearance="subtle" role="note" title={t.storybookTitle}>
-        <Fragment slot="description" set:html={t.storybookNote.replace('%STORYBOOK%', STORYBOOK_ORIGIN)} />
+        <Fragment slot="description" set:html={inlineCode(t.storybookNote.replace('%STORYBOOK%', STORYBOOK_ORIGIN))} />
       </Callout>
     </section>
 

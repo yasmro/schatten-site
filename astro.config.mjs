@@ -1,5 +1,6 @@
 import react from '@astrojs/react'
 import { defineConfig } from 'astro/config'
+import checkInlineCode from './scripts/check-inline-code.mjs'
 
 // Two delivery layers, dogfooded on one site: every page is static `.st-*`
 // markup + the published `schatten.css` by default, and React mounts ONLY as
@@ -15,7 +16,7 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
   site: 'https://yasmro.github.io',
   base: process.env.SITE_BASE || '/',
-  integrations: [react()],
+  integrations: [react(), checkInlineCode()],
   // Pre-bundle the islands' dependencies at dev-server start. Discovered lazily,
   // they can go stale mid-session: the requests fail with 504 and the islands
   // stay unhydrated static HTML, with no visible error.

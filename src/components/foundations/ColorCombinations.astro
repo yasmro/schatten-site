@@ -18,13 +18,13 @@ const { locale } = Astro.props
       class="fnd__sample"
       style="background:var(--color-surface-disabled);color:var(--color-foreground-disabled);border-color:var(--color-border-disabled)"
     >
-      <code>disabled</code><span>{c.sample[locale]}</span>
+      <code data-plain="colour sample">disabled</code><span>{c.sample[locale]}</span>
     </div>
     <div
       class="fnd__sample"
       style="background:var(--color-surface-readonly);color:var(--color-foreground);border-color:var(--color-border-readonly)"
     >
-      <code>readOnly</code><span>{c.sample[locale]}</span>
+      <code data-plain="colour sample">readOnly</code><span>{c.sample[locale]}</span>
     </div>
   </div>
 </Section>
@@ -36,7 +36,7 @@ const { locale } = Astro.props
           class="fnd__sample"
           style={`background:var(--color-${state});color:var(--color-${state}-foreground);border-color:transparent`}
         >
-          <code>{state}</code><span>{c.sample[locale]}</span>
+          <code data-plain="colour sample">{state}</code><span>{c.sample[locale]}</span>
         </div>
       ))
     }
@@ -50,7 +50,7 @@ const { locale } = Astro.props
           class="fnd__sample"
           style={`background:var(--color-${state}-subtle);color:var(--color-${state}-emphasis)`}
         >
-          <code>{state}</code><span>{c.sample[locale]}</span>
+          <code data-plain="colour sample">{state}</code><span>{c.sample[locale]}</span>
         </div>
       ))
     }

@@ -2,6 +2,7 @@
 // `st-backdrop` is a CSS-only class with no component, so the specimens carry
 // the class themselves. The text and the panels on them are Schatten components.
 import { Card, CardHeader, CardTitle, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
+import { inlineCode } from '../../lib/inline-code.mjs'
 import { backdropPage as b } from '../../i18n/foundations'
 import { type Locale, ui } from '../../i18n/ui'
 import { listBackdropVariables, listSeasons } from '../../lib/library.mjs'
@@ -27,7 +28,7 @@ const seasons = listSeasons()
     b.variants.map(({ className, title, body }, i) => (
       <div class="fnd__group">
         <Text as="h3" variant="heading" size="lg">{title[locale]}</Text>
-        <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={body[locale]} />
+        <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={inlineCode(body[locale])} />
         <div class:list={[className, 'fnd__backdrop']}>
           {i === 0 ? (
             <div class="fnd__text">
@@ -69,7 +70,7 @@ const seasons = listSeasons()
         <CellGroupItem role="listitem">
           <div class="fnd__variable">
             <Text as="span" size="xs"><code>{name}</code></Text>
-            <Text as="span" size="sm" color="muted" set:html={b.variables[name][locale]} />
+            <Text as="span" size="sm" color="muted" set:html={inlineCode(b.variables[name][locale])} />
           </div>
         </CellGroupItem>
       ))
