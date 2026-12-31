@@ -24,8 +24,10 @@ const seasons = listSeasons()
 ---
 
 <Section title={b.variantsTitle[locale]}>
-  <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={inlineCode(b.movingLead[locale])} />
-  <Text as="p" size="sm"><a class="fnd__link" href={`${localePath(locale)}components/backdrop/`}>{b.movingLink[locale]}</a></Text>
+  <div class="fnd__group">
+    <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={inlineCode(b.movingLead[locale])} />
+    <Text as="p" size="sm"><a class="fnd__link" href={`${localePath(locale)}components/backdrop/`}>{b.movingLink[locale]}</a></Text>
+  </div>
   {
     b.variants.map(({ className, title, body }, i) => (
       <div class="fnd__group">

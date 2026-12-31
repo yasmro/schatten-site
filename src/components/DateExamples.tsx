@@ -22,7 +22,7 @@ const DEMO_DATE = '2026-11-14'
  */
 const holidayCss = `
 .st-date-calendar__cell[data-holiday]:not([aria-selected="true"], [aria-disabled="true"], :hover) {
-  color: var(--color-destructive-emphasis);
+  color: var(--color-vermillion);
 }
 .st-date-calendar__cell[data-holiday] .st-date-calendar__day {
   position: relative;

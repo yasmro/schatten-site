@@ -212,7 +212,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                               </span>
                             </TableCell>
                             <TableCell><code class="props__type" data-plain="props type">{row.type}</code></TableCell>
-                            <TableCell>{row.defaultValue ? <code>{row.defaultValue}</code> : '—'}</TableCell>
+                            <TableCell>{row.defaultValue ? <code class={row.defaultValue.length > 20 ? 'props__default' : undefined}>{row.defaultValue}</code> : '—'}</TableCell>
                             <TableCell>
                               <div class="props__doc">
                                 {row.doc.map((block) =>
@@ -598,6 +598,13 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
   .props__type {
     display: inline-block;
     min-width: 12rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* A long default wraps, so it does not push the description out of view. */
+  .props__default {
+    display: inline-block;
+    min-width: 5rem;
     overflow-wrap: anywhere;
   }
 

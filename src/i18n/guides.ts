@@ -896,7 +896,7 @@ import '@yasmro/schatten/schatten.css'
         lang: 'css',
         code: `/* Outside @layer. Selected and unavailable days keep their own colors. */
 .st-date-calendar__cell[data-holiday]:not([aria-selected='true'], [aria-disabled='true'], :hover) {
-  color: var(--color-destructive-emphasis);
+  color: var(--color-vermillion);
 }
 .st-date-calendar__cell[data-holiday] .st-date-calendar__day {
   position: relative;
