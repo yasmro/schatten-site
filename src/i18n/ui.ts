@@ -198,6 +198,27 @@ export interface DemoCopy {
   openCalendar: string
   invalidDate: string
   dueDate: string
+  // Day info on the date components (DateExamples.tsx)
+  rangeStart: string
+  rangeEnd: string
+  startDate: string
+  endDate: string
+  stayDates: string
+  holidays: string
+  holidayCulture: string
+  holidayLabor: string
+  prices: string
+  /** `%s` is the amount. */
+  priceYen: string
+  soldOut: string
+  /** Under the day number, so a few characters only. */
+  soldOutShort: string
+  // Backdrop
+  backdropHeading: string
+  backdropBody: string
+  backdropCard: string
+  backdropPause: string
+  backdropPlay: string
   emptyTitle: string
   emptyBody: string
   newProject: string
@@ -530,6 +551,23 @@ export const ui: Record<Locale, Strings> = {
       openCalendar: 'Choose date',
       invalidDate: 'Enter a valid date.',
       dueDate: 'Due date',
+      rangeStart: 'range start',
+      rangeEnd: 'range end',
+      startDate: 'Start date',
+      endDate: 'End date',
+      stayDates: 'Stay',
+      holidays: 'Holidays: color and dot',
+      holidayCulture: 'Culture Day',
+      holidayLabor: 'Labor Thanksgiving Day',
+      prices: 'Fetched prices',
+      priceYen: '¥%s',
+      soldOut: 'Sold out',
+      soldOutShort: 'Full',
+      backdropHeading: 'Write it down',
+      backdropBody: 'A quiet place for notes.',
+      backdropCard: 'Text on a Card',
+      backdropPause: 'Pause background animation',
+      backdropPlay: 'Play background animation',
       emptyTitle: 'No projects yet',
       emptyBody: 'Create a project to get started.',
       newProject: 'New project',
@@ -848,6 +886,23 @@ export const ui: Record<Locale, Strings> = {
       openCalendar: '日付を選ぶ',
       invalidDate: '正しい日付を入力してください。',
       dueDate: '期日',
+      rangeStart: '開始日',
+      rangeEnd: '終了日',
+      startDate: '開始日',
+      endDate: '終了日',
+      stayDates: '宿泊日',
+      holidays: '祝日: 色と点',
+      holidayCulture: '文化の日',
+      holidayLabor: '勤労感謝の日',
+      prices: '取得した料金',
+      priceYen: '%s円',
+      soldOut: '満室',
+      soldOutShort: '満室',
+      backdropHeading: '書きとめる',
+      backdropBody: '静かに書ける場所。',
+      backdropCard: 'Card に載せた文字',
+      backdropPause: '背景の動きを止める',
+      backdropPlay: '背景を動かす',
       emptyTitle: 'プロジェクトはまだありません',
       emptyBody: 'プロジェクトを作成して始めましょう。',
       newProject: '新しいプロジェクト',

@@ -69,6 +69,7 @@ import { CircleAlert, Copy, Inbox, Pencil, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { ExampleId } from '../i18n/guides'
 import type { DemoCopy } from '../i18n/ui'
+import { BackdropStill, BackdropText } from './BackdropExamples'
 import { withCode } from './CodeExamples'
 
 type Side = 'do' | 'dont'
@@ -375,6 +376,14 @@ const examples: Record<ExampleId, Record<Side, (copy: DemoCopy) => ReactNode>> =
           <ComboboxValue placeholder={copy.countries[0]} />
         </ComboboxTrigger>
       </Combobox>
+    ),
+  },
+  'backdrop-text': {
+    do: (copy) => <BackdropStill copy={copy} variant="soft" />,
+    dont: (copy) => (
+      <div className="st-backdrop st-backdrop--vivid backdrop__stage backdrop__stage--center">
+        <BackdropText copy={copy} />
+      </div>
     ),
   },
   'datecalendar-form': {

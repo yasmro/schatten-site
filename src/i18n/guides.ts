@@ -1,4 +1,4 @@
-// Per-component guide copy: one entry per lv1 / lv2, en + ja side by side, so the two
+// Per-component guide copy: one entry per component, en + ja side by side, so the two
 // editions cannot differ in shape. `rules` strings carry inline <code> and are
 // injected with `set:html` — authored constants, never user input.
 //
@@ -14,6 +14,7 @@ export type Localized = Record<Locale, string>
 
 /** Do / Don't panel, rendered from real components in GuideExample.tsx. */
 export type ExampleId =
+  | 'backdrop-text'
   | 'breadcrumb-current'
   | 'button-priority'
   | 'button-destructive'
@@ -68,6 +69,8 @@ export interface ComponentGuide {
   summary: Localized
   /** Minimal usage. The `import` line is part of the snippet. */
   usage: string
+  /** Further snippets under the usage, each with its own heading. */
+  examples?: readonly { title: Localized; lang: 'tsx' | 'css'; code: string }[]
   sections: readonly GuideSection[]
 }
 
@@ -244,6 +247,87 @@ export const guides: Record<string, ComponentGuide> = {
           {
             en: 'AvatarGroup is lv2 and ships for React only. Without React, compose the <code>.st-avatar</code> classes directly.',
             ja: 'AvatarGroup は lv2 で、React 専用。React を使わないときは、<code>.st-avatar</code> のクラスを直接組み合わせる。',
+          },
+        ],
+      },
+    ],
+  },
+  backdrop: {
+    category: 'display',
+    summary: {
+      en: 'A background whose gradient folds and moves like cloth, with a button that stops it.',
+      ja: '布の折り目のようなグラデーションがゆっくり動く背景。止めるボタンが付く。',
+    },
+    usage: `import { Text } from '@yasmro/schatten'
+import { Backdrop } from '@yasmro/schatten/backdrop'
+import '@yasmro/schatten/schatten.css'
+
+<Backdrop className="hero">
+  <Text as="h1" variant="heading" size="2xl">Write it down</Text>
+</Backdrop>`,
+    sections: [
+      {
+        title: { en: 'Where to use it', ja: '使う場所' },
+        rules: [
+          {
+            en: 'Use Backdrop behind a large section such as a hero or a sign-in screen. It is not the dimming layer behind a Dialog.',
+            ja: 'Backdrop は、ヒーローやログイン画面のような大きな区画の背景に使う。Dialog の後ろを暗くする層とは別のものである。',
+          },
+          {
+            en: 'Put one or two on a page. The library is designed for that number, and it has not measured the drawing load or battery use on low-end devices.',
+            ja: '1ページに置くのは1〜2個にする。本体はこの数を想定していて、性能の低い端末での描画の負荷と電池の消費は測っていない。',
+          },
+          {
+            en: 'Import it from <code>@yasmro/schatten/backdrop</code>, and load <code>schatten.css</code>. The per-component <code>css/</code> files do not hold the background styles.',
+            ja: '<code>@yasmro/schatten/backdrop</code> から読み込み、<code>schatten.css</code> を使う。コンポーネント別の <code>css/</code> のファイルには、背景のスタイルが入っていない。',
+          },
+        ],
+      },
+      {
+        title: { en: 'Text on it', ja: '文字の置き方' },
+        rules: [
+          {
+            en: 'On <code>soft</code>, the default, <code>--color-foreground</code> and <code>--color-foreground-muted</code> keep AA contrast in the top 40%. Keep text there, and check narrow screens, where it wraps and takes more height.',
+            ja: '既定の <code>soft</code> では、上から40%の範囲で、<code>--color-foreground</code> と <code>--color-foreground-muted</code> の文字が AA のコントラストを保つ。文字はこの範囲に置く。狭い画面では文字が折り返して高くなるので、そこでも確認する。',
+          },
+          {
+            en: 'On <code>vivid</code> no contrast is guaranteed. Put text on a Card or another opaque panel.',
+            ja: '<code>vivid</code> では文字のコントラストが保証されない。文字は Card などの不透明なパネルに載せる。',
+          },
+          {
+            en: 'Overriding <code>--st-backdrop-base</code> or <code>--st-backdrop-stop-1</code> to <code>-4</code> removes the guarantee on <code>soft</code> too.',
+            ja: '<code>--st-backdrop-base</code> か <code>--st-backdrop-stop-1</code>〜<code>-4</code> を上書きすると、<code>soft</code> でも保証されなくなる。',
+          },
+        ],
+        example: 'backdrop-text',
+      },
+      {
+        title: { en: 'Motion', ja: '動き' },
+        rules: [
+          {
+            en: 'Keep the pause button. It meets WCAG 2.2.2, which asks for a way to stop moving content. With <code>showPauseButton={false}</code>, provide your own control and drive <code>paused</code> with it.',
+            ja: '停止ボタンは表示したままにする。動き続ける内容には止める手段が要る（WCAG 2.2.2）。<code>showPauseButton={false}</code> にするときは、自分で操作を用意し、<code>paused</code> を切り替える。',
+          },
+          {
+            en: 'With <code>prefers-reduced-motion: reduce</code> the background stays still and the button is not shown, whatever <code>paused</code> says.',
+            ja: '<code>prefers-reduced-motion: reduce</code> の環境では、<code>paused</code> の値にかかわらず背景は動かず、ボタンも表示されない。',
+          },
+          {
+            en: '<code>duration</code> is the number of seconds for one loop: 20 by default, and at least 6.',
+            ja: '<code>duration</code> は1周の秒数で、既定は20秒。6秒より短い値は6秒になる。',
+          },
+          {
+            en: 'Server output, a browser without WebGL, forced colors, more contrast, reduced transparency and print show only the CSS background, without the button.',
+            ja: 'サーバー描画の HTML、WebGL のないブラウザ、強制カラー、コントラストを上げる設定、透明度を下げる設定、印刷では、CSS の背景だけが表示され、ボタンは出ない。',
+          },
+        ],
+      },
+      {
+        title: { en: 'A still background', ja: '動かさない背景' },
+        rules: [
+          {
+            en: 'For a background that never moves, put <code>st-backdrop</code> and <code>st-backdrop--soft</code> or <code>st-backdrop--vivid</code> on your own element. No React or JavaScript is needed.',
+            ja: '動かさない背景には、要素に <code>st-backdrop</code> と、<code>st-backdrop--soft</code> か <code>st-backdrop--vivid</code> を付ける。React も JavaScript も要らない。',
           },
         ],
       },
@@ -794,6 +878,66 @@ export const guides: Record<string, ComponentGuide> = {
     usage: `import { DateCalendar } from '@yasmro/schatten'
 
 <DateCalendar defaultValue="2026-11-14" onValueChange={setDate} />`,
+    examples: [
+      {
+        title: { en: 'Holidays: a color and a dot', ja: '祝日を色と点で示す' },
+        lang: 'tsx',
+        code: `const holidays: Partial<Record<DateValue, string>> = { '2026-11-03': 'Culture Day' }
+
+<DateCalendar
+  getDayInfo={(date) => {
+    const name = holidays[date]
+    return name ? { description: name, attributes: { 'data-holiday': true } } : undefined
+  }}
+/>`,
+      },
+      {
+        title: { en: 'The holiday style', ja: '祝日のスタイル' },
+        lang: 'css',
+        code: `/* Outside @layer. Selected and unavailable days keep their own colors. */
+.st-date-calendar__cell[data-holiday]:not([aria-selected='true'], [aria-disabled='true'], :hover) {
+  color: var(--color-destructive-emphasis);
+}
+.st-date-calendar__cell[data-holiday] .st-date-calendar__day {
+  position: relative;
+}
+/* A border, not a background, so forced colors keeps the dot. */
+.st-date-calendar__cell[data-holiday] .st-date-calendar__day::before {
+  content: '';
+  position: absolute;
+  inset: auto auto 2px calc(50% - 2px);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}`,
+      },
+      {
+        title: { en: 'Prices fetched by month', ja: '月ごとに料金を取得する' },
+        lang: 'tsx',
+        code: `const [days, setDays] = useState<Partial<Record<DateValue, { price: string; soldOut: boolean }>>>({})
+
+<DateCalendar
+  // Keep every month you have fetched: isDateDisabled answers from it.
+  onVisibleMonthsChange={async (months) => {
+    for (const month of months) {
+      const fetched = await fetchDays(month)
+      setDays((known) => ({ ...known, ...fetched }))
+    }
+  }}
+  getDayInfo={(date) => ({
+    description: days[date]?.price ?? '',
+    content: days[date]?.price ?? '',
+  })}
+  isDateDisabled={(date) => days[date]?.soldOut === true}
+/>`,
+      },
+      {
+        title: { en: 'A larger cell for the content', ja: '内容に合わせてセルを大きくする' },
+        lang: 'css',
+        code: `:root {
+  --st-date-calendar-cell-size: 2.5rem;
+}`,
+      },
+    ],
     sections: [
       {
         title: { en: 'Choosing the control', ja: 'コントロールの選び方' },
@@ -826,6 +970,31 @@ export const guides: Record<string, ComponentGuide> = {
           },
         ],
       },
+      {
+        title: { en: 'Information on a day', ja: '日ごとの情報' },
+        rules: [
+          {
+            en: '<code>getDayInfo</code> adds a description, content under the number and <code>data-*</code> attributes to single days. It runs on every render, so return data you already hold, and fetch in <code>onVisibleMonthsChange</code>. Both work in DateRangeCalendar too.',
+            ja: '<code>getDayInfo</code> で、日ごとに説明、数字の下の内容、<code>data-*</code> 属性を足す。描画のたびに呼ばれるので、取得済みのデータから返し、取得は <code>onVisibleMonthsChange</code> で行う。どちらも DateRangeCalendar でも使える。',
+          },
+          {
+            en: '<code>content</code> is one line, cut off where it does not fit, and is not read out. Write the same facts in <code>description</code>. The default cell is 2.25rem; for longer content, set <code>--st-date-calendar-cell-size</code> on the calendar or an ancestor.',
+            ja: '<code>content</code> は1行で、入りきらない分は切れる。読み上げられないので、同じ内容を <code>description</code> にも書く。セルは既定で 2.25rem。長い内容を出すときは、<code>--st-date-calendar-cell-size</code> をカレンダーかその祖先に指定する。',
+          },
+          {
+            en: 'Mark a holiday with something besides color, such as a dot. Color alone is lost in forced colors and to many color-blind readers.',
+            ja: '祝日は、色のほかに点などの印でも示す。色だけでは、強制カラーの環境と、色の見え方が異なる多くの人に伝わらない。',
+          },
+          {
+            en: 'If <code>isDateDisabled</code> answers from fetched data, keep a month’s data after it leaves the screen. Completing a range needs the answer for the start, and without <code>allowDisabledInRange</code> for every day in between.',
+            ja: '<code>isDateDisabled</code> を取得したデータから答えるときは、月が画面から消えても、その月のデータを保持する。期間を確定するには開始日の答えが必要で、<code>allowDisabledInRange</code> を付けないときは、間の日の答えもすべて必要になる。',
+          },
+          {
+            en: '<code>onVisibleMonthsChange</code> can report the same month more than once, so cache what you fetch.',
+            ja: '<code>onVisibleMonthsChange</code> は同じ月を2回以上知らせることがあるので、取得した結果はキャッシュする。',
+          },
+        ],
+      },
     ],
   },
   datepicker: {
@@ -839,6 +1008,27 @@ export const guides: Record<string, ComponentGuide> = {
 <Field label="Due date">
   <DatePicker name="due" defaultValue="2026-11-14" />
 </Field>`,
+    examples: [
+      {
+        title: { en: 'Day info in the panel', ja: 'パネルの日ごとの情報' },
+        lang: 'tsx',
+        code: `<Field label="Stay">
+  <DateRangePicker
+    getDayInfo={getDayInfo}
+    onVisibleMonthsChange={loadMonths}
+    isDateDisabled={(date) => days[date]?.soldOut === true}
+  />
+</Field>`,
+      },
+      {
+        title: { en: 'The cell size in the panel', ja: 'パネルのセルの大きさ' },
+        lang: 'css',
+        code: `/* The panel is rendered under <body>, so a wrapper of the picker does not reach it. */
+.st-date-picker-panel {
+  --st-date-calendar-cell-size: 2.5rem;
+}`,
+      },
+    ],
     sections: [
       {
         title: { en: 'Label', ja: 'ラベル' },
@@ -864,6 +1054,23 @@ export const guides: Record<string, ComponentGuide> = {
           {
             en: "<code>onValueChange</code> receives <code>''</code> while the input holds an unfinished or invalid date. Treat <code>''</code> as no value.",
             ja: "入力途中や無効な日付の間、<code>onValueChange</code> には <code>''</code> が渡る。<code>''</code> は値がないものとして扱う。",
+          },
+        ],
+      },
+      {
+        title: { en: 'Information on a day', ja: '日ごとの情報' },
+        rules: [
+          {
+            en: '<code>getDayInfo</code> and <code>onVisibleMonthsChange</code> work as on DateCalendar, in DatePicker and DateRangePicker. The months are reported each time the panel opens and when the month changes, so cache what you fetch.',
+            ja: '<code>getDayInfo</code> と <code>onVisibleMonthsChange</code> は、DatePicker と DateRangePicker でも DateCalendar と同じように使える。月は、パネルを開くたびと、月が変わったときに知らされるので、取得した結果はキャッシュする。',
+          },
+          {
+            en: 'The panel is rendered under <code>body</code>. Set <code>--st-date-calendar-cell-size</code> on <code>:root</code> or <code>.st-date-picker-panel</code>; on a wrapper of the picker it does not reach the panel.',
+            ja: 'パネルは <code>body</code> の直下に描画される。<code>--st-date-calendar-cell-size</code> は <code>:root</code> か <code>.st-date-picker-panel</code> に指定する。ピッカーを囲む要素に指定しても、パネルには届かない。',
+          },
+          {
+            en: 'If <code>isDateDisabled</code> answers from fetched data, keep it after the month leaves the panel. A range needs the answer for its start, and without <code>allowDisabledInRange</code> for every day in between.',
+            ja: '<code>isDateDisabled</code> を取得したデータから答えるときは、月がパネルから消えてもデータを保持する。期間を確定するには開始日の答えが必要で、<code>allowDisabledInRange</code> を付けないときは、間の日の答えもすべて必要になる。',
           },
         ],
       },

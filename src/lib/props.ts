@@ -1,5 +1,5 @@
 // Props tables for /components/[slug], read at build time from the installed
-// package's type declarations (`dist/components/{lv1,lv2}/index.d.ts`). The
+// package's type declarations (`dist/components/{lv1,lv2}` and `dist/backdrop`). The
 // descriptions are the library's own TSDoc, so they are English in both
 // locales and change only when the package does.
 //
@@ -40,7 +40,9 @@ let cache: { checker: ts.TypeChecker; exports: Map<string, ts.Symbol> } | undefi
 
 function load() {
   if (cache) return cache
-  const roots = ['lv1', 'lv2'].map((level) => `${distDir()}/components/${level}/index.d.ts`)
+  const roots = ['components/lv1', 'components/lv2', 'backdrop'].map(
+    (entry) => `${distDir()}/${entry}/index.d.ts`,
+  )
   const program = ts.createProgram(roots, {
     noEmit: true,
     skipLibCheck: true,

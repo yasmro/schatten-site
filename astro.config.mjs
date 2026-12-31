@@ -26,7 +26,7 @@ export default defineConfig({
     // server reads, and every island would fail with "_jsxDEV is not a function".
     cacheDir: process.argv.includes('dev') ? 'node_modules/.vite' : 'node_modules/.vite-build',
     optimizeDeps: {
-      include: ['@yasmro/schatten', 'lucide-react'],
+      include: ['@yasmro/schatten', '@yasmro/schatten/backdrop', 'lucide-react'],
     },
   },
 })

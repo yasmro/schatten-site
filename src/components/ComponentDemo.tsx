@@ -98,6 +98,7 @@ import {
 import { Bell, Inbox, Plus, Search } from 'lucide-react'
 import { type MouseEvent, type ReactNode, useRef, useState } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { BackdropDemo } from './BackdropExamples'
 import { Counts, Preferences } from './CellGroupExamples'
 import { InProse } from './CodeExamples'
 import { layoutFrame } from './layoutFrame'
@@ -306,6 +307,7 @@ const demos: Record<string, (copy: DemoCopy) => ReactNode> = {
     </Flex>
   ),
   checkbox: (copy) => <Checkbox label={copy.terms} defaultChecked />,
+  backdrop: (copy) => <BackdropDemo copy={copy} />,
   code: (copy) => <InProse copy={copy} />,
   combobox: (copy) => (
     <Field label={copy.country}>

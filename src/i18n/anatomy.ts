@@ -102,6 +102,35 @@ export const anatomy: Record<string, readonly AnatomyPart[]> = {
       },
     },
   ],
+  backdrop: [
+    {
+      id: 'background',
+      name: { en: 'Background', ja: '背景' },
+      api: 'variant',
+      desc: {
+        en: 'The gradient in the colors of the season, <code>soft</code> or <code>vivid</code>.',
+        ja: '季節の色のグラデーション。<code>soft</code> か <code>vivid</code> を選ぶ。',
+      },
+    },
+    {
+      id: 'content',
+      name: { en: 'Content', ja: '内容' },
+      api: 'children',
+      desc: {
+        en: 'What you put inside. On <code>soft</code>, keep text in the top 40%.',
+        ja: '中に置く内容。<code>soft</code> では、文字を上から40%の範囲に置く。',
+      },
+    },
+    {
+      id: 'pause',
+      name: { en: 'Pause button', ja: '停止ボタン' },
+      api: 'labels / showPauseButton',
+      desc: {
+        en: 'Stops and starts the motion. It is shown while the background can move.',
+        ja: '動きを止める・再開するボタン。背景が動ける環境でだけ表示される。',
+      },
+    },
+  ],
   badge: [
     {
       id: 'container',

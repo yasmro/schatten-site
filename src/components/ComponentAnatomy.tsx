@@ -75,12 +75,14 @@ import {
   Textarea,
   TooltipProvider,
 } from '@yasmro/schatten'
+import { Backdrop } from '@yasmro/schatten/backdrop'
 import {
   Bell,
   Check,
   Copy,
   Inbox,
   MoreHorizontal,
+  Pause,
   Pencil,
   Plus,
   Search,
@@ -90,6 +92,7 @@ import {
 import type { ReactNode } from 'react'
 import type { AnatomyPart } from '../i18n/anatomy'
 import type { DemoCopy } from '../i18n/ui'
+import { BackdropText } from './BackdropExamples'
 import { WithBadge } from './CellGroupExamples'
 import { withCode } from './CodeExamples'
 import { layoutFrame } from './layoutFrame'
@@ -391,6 +394,25 @@ const stages: Record<string, Stage> = {
       content: { sel: part('content'), side: 'right', at: 0.9 },
       input: { sel: part('input'), side: 'right' },
       item: { sel: part('item'), side: 'right' },
+    },
+  },
+  backdrop: {
+    render: (copy) => (
+      // The server renders the still background without the button, which
+      // appears once the motion runs: a Button stands in for it here.
+      <Backdrop className="mock__wide backdrop__stage">
+        <span data-part="content">
+          <BackdropText copy={copy} />
+        </span>
+        <span data-part="pause" className="backdrop__mock-button">
+          <Button size="sm" variant="tertiary" icon={Pause} aria-label={copy.backdropPause} />
+        </span>
+      </Backdrop>
+    ),
+    targets: {
+      background: { sel: '.st-backdrop', side: 'right', at: 0.3, frame: true },
+      content: { sel: part('content') },
+      pause: { sel: part('pause'), side: 'bottom' },
     },
   },
   datecalendar: {

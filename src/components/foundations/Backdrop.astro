@@ -4,7 +4,7 @@
 import { Card, CardHeader, CardTitle, CellGroup, CellGroupItem, Text } from '@yasmro/schatten'
 import { inlineCode } from '../../lib/inline-code.mjs'
 import { backdropPage as b } from '../../i18n/foundations'
-import { type Locale, ui } from '../../i18n/ui'
+import { type Locale, localePath, ui } from '../../i18n/ui'
 import { listBackdropVariables, listSeasons } from '../../lib/library.mjs'
 import Rules from './Rules.astro'
 import Section from './Section.astro'
@@ -24,13 +24,17 @@ const seasons = listSeasons()
 ---
 
 <Section title={b.variantsTitle[locale]}>
+  <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={inlineCode(b.movingLead[locale])} />
+  <Text as="p" size="sm"><a class="fnd__link" href={`${localePath(locale)}components/backdrop/`}>{b.movingLink[locale]}</a></Text>
   {
     b.variants.map(({ className, title, body }, i) => (
       <div class="fnd__group">
         <Text as="h3" variant="heading" size="lg">{title[locale]}</Text>
         <Text as="p" color="muted" leading="relaxed" className="fnd__measure" set:html={inlineCode(body[locale])} />
-        <div class:list={[className, 'fnd__backdrop']}>
-          {i === 0 ? (
+        <div class:list={[className, 'fnd__backdrop', { 'fnd__backdrop--top': className.endsWith('--soft') }]}>
+          {/* Text sits on the backdrop itself where the contrast is guaranteed:
+              anywhere on the default, the top 40% of soft. */}
+          {i === 0 || className.endsWith('--soft') ? (
             <div class="fnd__text">
               <Text as="span" variant="heading" size="lg" family="serif">{b.sampleTitle[locale]}</Text>
               <Text as="span" size="sm" color="muted">{b.sampleBody[locale]}</Text>
@@ -91,6 +95,11 @@ const seasons = listSeasons()
     text-align: center;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-surface);
+  }
+
+  .fnd__backdrop--top {
+    align-content: start;
+    padding-top: var(--spacing-5);
   }
 
   .fnd__backdrop-tile {
