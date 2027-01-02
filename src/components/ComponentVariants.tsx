@@ -415,8 +415,13 @@ const builders: Record<string, Builder> = {
       title: 'variant',
       stacked: true,
       rows: (['soft', 'vivid'] as const).map((variant) => ({
-        label: `class="st-backdrop st-backdrop--${variant}"`,
-        cells: [<BackdropStill key={variant} copy={copy} variant={variant} />],
+        label: { soft: copy.backdropSoft, vivid: copy.backdropVivid }[variant],
+        cells: [
+          <BackdropStill key={variant} copy={copy} variant={variant} />,
+          <Text key="class" as="p" size="xs" color="muted">
+            <code>{`class="st-backdrop st-backdrop--${variant}"`}</code>
+          </Text>,
+        ],
       })),
     },
   ],

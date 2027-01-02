@@ -217,6 +217,8 @@ export interface DemoCopy {
   backdropHeading: string
   backdropBody: string
   backdropCard: string
+  backdropSoft: string
+  backdropVivid: string
   backdropPause: string
   backdropPlay: string
   emptyTitle: string
@@ -566,6 +568,8 @@ export const ui: Record<Locale, Strings> = {
       backdropHeading: 'Write it down',
       backdropBody: 'A quiet place for notes.',
       backdropCard: 'Text on a Card',
+      backdropSoft: 'Soft: page color at the top',
+      backdropVivid: 'Vivid: color all over',
       backdropPause: 'Pause background animation',
       backdropPlay: 'Play background animation',
       emptyTitle: 'No projects yet',
@@ -901,6 +905,8 @@ export const ui: Record<Locale, Strings> = {
       backdropHeading: '書きとめる',
       backdropBody: '静かに書ける場所。',
       backdropCard: 'Card に載せた文字',
+      backdropSoft: '上はページの色のまま（soft）',
+      backdropVivid: '全体に色が付く（vivid）',
       backdropPause: '背景の動きを止める',
       backdropPlay: '背景を動かす',
       emptyTitle: 'プロジェクトはまだありません',

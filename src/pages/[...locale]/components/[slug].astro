@@ -541,7 +541,8 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
     padding: var(--spacing-5);
     text-align: center;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-surface);
+    /* `.st-card` is square, so the specimens are too. */
+    border-radius: var(--radius-none);
   }
 
   .backdrop__stage--center {
