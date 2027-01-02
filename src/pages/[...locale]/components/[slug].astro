@@ -1,5 +1,5 @@
 ---
-// One page per lv1 / lv2 the installed package ships, in three tabs:
+// One page per component the installed package ships (lv1 / lv2 and Backdrop), in three tabs:
 // - overview: live demo, variants (ComponentVariants.tsx), usage, and the props
 //   table generated from the package's type declarations (src/lib/props.ts)
 // - guidelines: the anatomy diagram (ComponentAnatomy.tsx + src/i18n/anatomy.ts),
@@ -72,7 +72,7 @@ const { locale, slug, name, level } = Astro.props as {
   locale: Locale
   slug: string
   name: string
-  level: 'lv1' | 'lv2'
+  level: 'lv1' | 'lv2' | 'backdrop'
 }
 const t = ui[locale]
 const guide = guides[slug]
@@ -172,6 +172,12 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
         <section class="detail__section">
           <Text as="h2" variant="heading" size="xl" family="serif">{t.detail.usageTitle}</Text>
           <CodeBlock code={guide.usage} lang="tsx" />
+          {guide.examples?.map((example) => (
+            <div class="props">
+              <Text as="h3" variant="heading" size="md">{example.title[locale]}</Text>
+              <CodeBlock code={example.code} lang={example.lang} />
+            </div>
+          ))}
         </section>
 
         <section class="detail__section">
@@ -206,7 +212,7 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
                               </span>
                             </TableCell>
                             <TableCell><code class="props__type" data-plain="props type">{row.type}</code></TableCell>
-                            <TableCell>{row.defaultValue ? <code>{row.defaultValue}</code> : '—'}</TableCell>
+                            <TableCell>{row.defaultValue ? <code class={row.defaultValue.length > 20 ? 'props__default' : undefined}>{row.defaultValue}</code> : '—'}</TableCell>
                             <TableCell>
                               <div class="props__doc">
                                 {row.doc.map((block) =>
@@ -516,6 +522,48 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
     min-width: 0;
   }
 
+  /* Backdrop (BackdropExamples.tsx): text starts at the top, inside the 40% of
+     `soft` whose contrast the library guarantees. */
+  .backdrop__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--spacing-4);
+    width: 100%;
+  }
+
+  .backdrop__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 16rem;
+    padding: var(--spacing-5);
+    text-align: center;
+    border: 1px solid var(--color-border);
+    /* `.st-card` is square, so the specimens are too. */
+    border-radius: var(--radius-none);
+  }
+
+  .backdrop__stage--center {
+    justify-content: center;
+  }
+
+  .backdrop__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  /* Where `Backdrop` puts its button, for the parts diagram. */
+  .backdrop__mock-button {
+    position: absolute;
+    inset-block-end: var(--spacing-3);
+    inset-inline-end: var(--spacing-3);
+    background: var(--color-surface);
+    padding: var(--spacing-1);
+  }
+
   /* Props */
   .props {
     display: flex;
@@ -551,6 +599,13 @@ const navGroups = groupByCategory(components).map(({ id, items }) => ({
   .props__type {
     display: inline-block;
     min-width: 12rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* A long default wraps, so it does not push the description out of view. */
+  .props__default {
+    display: inline-block;
+    min-width: 5rem;
     overflow-wrap: anywhere;
   }
 

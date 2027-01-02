@@ -25,6 +25,7 @@ export const wcagCriteria = {
   '2.1.1': { en: 'Keyboard', ja: 'キーボード' },
   '2.1.2': { en: 'No Keyboard Trap', ja: 'キーボードトラップなし' },
   '2.2.1': { en: 'Timing Adjustable', ja: 'タイミング調整可能' },
+  '2.2.2': { en: 'Pause, Stop, Hide', ja: '一時停止、停止、非表示' },
   '2.4.3': { en: 'Focus Order', ja: 'フォーカス順序' },
   '2.4.6': { en: 'Headings and Labels', ja: '見出し及びラベル' },
   '2.4.7': { en: 'Focus Visible', ja: 'フォーカスの可視化' },
@@ -172,6 +173,51 @@ export const a11y: Record<string, ComponentA11y> = {
       },
     ],
     wcag: ['1.1.1', '1.3.1', '4.1.2'],
+  },
+  backdrop: {
+    builtIn: [
+      {
+        en: 'The canvas that draws the motion is hidden from assistive technology.',
+        ja: '動きを描く canvas は、支援技術から隠している。',
+      },
+      {
+        en: 'The pause button is a <code>button</code> whose name changes with its state: “Pause background animation” or “Play background animation” by default.',
+        ja: '停止ボタンは <code>button</code> で、状態に合わせて名前が変わる。既定は「Pause background animation」と「Play background animation」。',
+      },
+      {
+        en: 'With <code>prefers-reduced-motion: reduce</code> the background does not move.',
+        ja: '<code>prefers-reduced-motion: reduce</code> の環境では、背景は動かない。',
+      },
+      {
+        en: 'Forced colors, more contrast, reduced transparency and print show only the CSS background, without the motion or the button.',
+        ja: '強制カラー、コントラストを上げる設定、透明度を下げる設定、印刷では、CSS の背景だけになり、動きもボタンもなくなる。',
+      },
+    ],
+    yourJob: [
+      {
+        en: 'Pass <code>labels</code> in the language of the page. The button names are English by default.',
+        ja: '<code>labels</code> はページの言語で渡す。ボタンの名前は、既定では英語になる。',
+      },
+      {
+        en: 'Put text in the top 40% of <code>soft</code>, or on an opaque panel.',
+        ja: '文字は、<code>soft</code> の上から40%の範囲か、不透明なパネルに置く。',
+      },
+      {
+        en: 'If you hide the button with <code>showPauseButton={false}</code>, give another way to stop the motion.',
+        ja: '<code>showPauseButton={false}</code> でボタンを隠すときは、動きを止める別の手段を用意する。',
+      },
+    ],
+    keys: [
+      {
+        key: 'Tab',
+        action: { en: 'Moves focus to the pause button.', ja: '停止ボタンにフォーカスを移す。' },
+      },
+      {
+        key: 'Enter / Space',
+        action: { en: 'Stops or starts the motion.', ja: '動きを止める、または再開する。' },
+      },
+    ],
+    wcag: ['1.4.3', '2.1.1', '2.2.2', '4.1.2'],
   },
   badge: {
     builtIn: [
@@ -517,6 +563,10 @@ export const a11y: Record<string, ComponentA11y> = {
         en: 'Days marked by <code>isDateDisabled</code> stay focusable so keyboard users can pass through them, but cannot be selected.',
         ja: '<code>isDateDisabled</code> で選べなくした日も、キーボードで通過できるようフォーカスは受け取る。選択はできない。',
       },
+      {
+        en: 'The <code>description</code> from <code>getDayInfo</code> is read after the date. <code>content</code> under the number is hidden from assistive technology.',
+        ja: '<code>getDayInfo</code> の <code>description</code> は、日付に続けて読み上げられる。数字の下の <code>content</code> は、支援技術から隠している。',
+      },
     ],
     yourJob: [
       {
@@ -526,6 +576,10 @@ export const a11y: Record<string, ComponentA11y> = {
       {
         en: 'When you set <code>locale</code>, pass <code>labels</code> in the same language. The button names are English by default.',
         ja: '<code>locale</code> を指定したら、<code>labels</code> も同じ言語で渡す。ボタンの名前は、標準では英語になる。',
+      },
+      {
+        en: 'Put what <code>content</code> shows in <code>description</code> too, and mark colored days with something besides color.',
+        ja: '<code>content</code> に表示する内容は <code>description</code> にも書く。色を付ける日は、色のほかの印でも示す。',
       },
     ],
     keys: [
@@ -599,6 +653,10 @@ export const a11y: Record<string, ComponentA11y> = {
       {
         en: 'State the expected format, such as <code>YYYY-MM-DD</code>, in the Field <code>description</code>. The placeholder disappears once the user types.',
         ja: '<code>YYYY-MM-DD</code> などの入力形式は、Field の <code>description</code> に書く。プレースホルダーは入力すると消える。',
+      },
+      {
+        en: 'With <code>getDayInfo</code>, put what <code>content</code> shows in <code>description</code> too, and mark colored days with something besides color.',
+        ja: '<code>getDayInfo</code> を使うときは、<code>content</code> に表示する内容を <code>description</code> にも書き、色を付ける日は色のほかの印でも示す。',
       },
     ],
     keys: [

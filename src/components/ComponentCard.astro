@@ -79,6 +79,14 @@ const { locale, slug, name } = Astro.props
   }
 
   /* Thumbnail layout helpers (ComponentPreview.tsx). */
+  .preview__backdrop {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-surface);
+  }
+
   .preview__fill {
     width: 100%;
   }

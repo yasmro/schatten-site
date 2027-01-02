@@ -89,12 +89,12 @@ export const foundationPages = [
     slug: 'backdrop',
     title: l('Backdrop', '装飾背景'),
     summary: l(
-      'A CSS-only mesh gradient with grain, in three strengths, for large sections.',
-      '大きな区画に敷く、粒状のノイズ入りのグラデーション。濃さと配色は 3 種類。',
+      'A CSS-only mesh gradient with grain, in four variants, for large sections.',
+      '大きな区画に敷く、粒状のノイズ入りのグラデーション。濃さと配色は 4 種類。',
     ),
     lead: l(
-      'The class <code>st-backdrop</code> paints a soft mesh gradient with fine grain behind an element. It is CSS only, with no image files or JavaScript, and no component uses it by default. Use it behind large sections such as a hero or a sign-in screen, not as the surface of a Card or Popover.',
-      'クラス <code>st-backdrop</code> を付けると、要素の背面に、粒状のノイズを重ねた柔らかいグラデーションが敷かれる。CSS だけで描き、画像ファイルも JavaScript も要らない。既定で使うコンポーネントはない。ヒーローやログイン画面のような大きな区画の背景に使い、Card や Popover の面には使わない。',
+      'The class <code>st-backdrop</code> paints a soft mesh gradient with fine grain behind an element. It is CSS only, with no image files or JavaScript. Of the components, only Backdrop uses it. Use it behind large sections such as a hero or a sign-in screen, not as the surface of a Card or Popover.',
+      'クラス <code>st-backdrop</code> を付けると、要素の背面に、粒状のノイズを重ねた柔らかいグラデーションが敷かれる。CSS だけで描き、画像ファイルも JavaScript も要らない。このクラスを使うコンポーネントは Backdrop だけである。ヒーローやログイン画面のような大きな区画の背景に使い、Card や Popover の面には使わない。',
     ),
   },
   {
@@ -945,6 +945,14 @@ export const backdropPage = {
       ),
     },
     {
+      className: 'st-backdrop st-backdrop--soft',
+      title: l('Soft', '上が淡い背景'),
+      body: l(
+        'The base color at the top and the colors of the season towards the bottom. <code>--color-foreground</code> and <code>--color-foreground-muted</code> keep AA contrast in the top 40% only, and only while <code>--st-backdrop-base</code> and <code>--st-backdrop-stop-*</code> are not overridden.',
+        '上は下地の色で、下に向かって季節の色が現れる。<code>--color-foreground</code> と <code>--color-foreground-muted</code> が AA のコントラストを保つのは、上から40%の範囲だけで、<code>--st-backdrop-base</code> と <code>--st-backdrop-stop-*</code> を上書きしない場合に限る。',
+      ),
+    },
+    {
       className: 'st-backdrop st-backdrop--vivid',
       title: l('Vivid', '鮮やかな背景'),
       body: l(
@@ -953,6 +961,11 @@ export const backdropPage = {
       ),
     },
   ],
+  movingLead: l(
+    'To move these colors, use the <code>Backdrop</code> component with <code>soft</code> or <code>vivid</code>.',
+    '色をゆっくり動かすには、コンポーネント <code>Backdrop</code> を <code>soft</code> か <code>vivid</code> で使う。',
+  ),
+  movingLink: l('Backdrop component', 'Backdrop コンポーネント'),
   sampleTitle: l('Section title', '区画の見出し'),
   sampleBody: l('Body text in the muted color.', '補助的な色の本文。'),
   panelTitle: l('Text on a Card', 'Card に載せた文字'),
@@ -987,10 +1000,13 @@ export const backdropPage = {
       'Size of one tile of grain. Defaults to <code>240px</code>.',
       'ノイズの画像1枚の大きさ。既定は <code>240px</code>。',
     ),
-    '--st-backdrop-stop-1': l('Vivid: the darkest color.', '鮮やかな背景の、最も暗い色。'),
-    '--st-backdrop-stop-2': l('Vivid: the second color.', '鮮やかな背景の、2番目に暗い色。'),
-    '--st-backdrop-stop-3': l('Vivid: the third color.', '鮮やかな背景の、3番目に暗い色。'),
-    '--st-backdrop-stop-4': l('Vivid: the lightest color.', '鮮やかな背景の、最も明るい色。'),
+    '--st-backdrop-stop-1': l(
+      'Vivid and soft: the darkest of the four colors.',
+      '鮮やかな背景と上が淡い背景の4色のうち、最も暗い色。',
+    ),
+    '--st-backdrop-stop-2': l('Vivid and soft: the second color.', '同じ4色の、2番目に暗い色。'),
+    '--st-backdrop-stop-3': l('Vivid and soft: the third color.', '同じ4色の、3番目に暗い色。'),
+    '--st-backdrop-stop-4': l('Vivid and soft: the lightest color.', '同じ4色の、最も明るい色。'),
   } as Record<string, Localized>,
   rulesTitle: l('Usage', '使い方'),
   rules: [

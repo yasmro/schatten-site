@@ -50,8 +50,15 @@ import {
 import { ArrowRight, Inbox, Plus, Search, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DemoCopy } from '../i18n/ui'
+import { BackdropStill } from './BackdropExamples'
 import { Counts, InCard, Preferences, Stacked, WithBadge } from './CellGroupExamples'
 import { withCode } from './CodeExamples'
+import {
+  HolidayCalendar,
+  HolidayPicker,
+  PriceRangeCalendar,
+  PriceRangePicker,
+} from './DateExamples'
 import { multiSelectLabels, removeName, tagsInputLabels } from './tagLabels'
 
 /** One axis-by-axis grid. `columns` labels the cells of every row. */
@@ -403,6 +410,32 @@ const builders: Record<string, Builder> = {
       })),
     },
   ],
+  backdrop: (copy) => [
+    {
+      title: 'variant',
+      stacked: true,
+      rows: (['soft', 'vivid'] as const).map((variant) => ({
+        label: { soft: copy.backdropSoft, vivid: copy.backdropVivid }[variant],
+        cells: [
+          <BackdropStill key={variant} copy={copy} variant={variant} />,
+          <Text key="class" as="p" size="xs" color="muted">
+            <code>{`class="st-backdrop st-backdrop--${variant}"`}</code>
+          </Text>,
+        ],
+      })),
+    },
+  ],
+  datecalendar: (copy) => [
+    {
+      title: 'getDayInfo',
+      note: 'DateCalendar / DateRangeCalendar',
+      stacked: true,
+      rows: [
+        { label: copy.holidays, cells: [<HolidayCalendar key="holidays" copy={copy} />] },
+        { label: copy.prices, cells: [<PriceRangeCalendar key="prices" copy={copy} />] },
+      ],
+    },
+  ],
   datepicker: (copy, l) => [
     {
       // One state per row: four pickers side by side leave each one too
@@ -426,6 +459,15 @@ const builders: Record<string, Builder> = {
           </div>,
         ],
       })),
+    },
+    {
+      title: 'getDayInfo',
+      note: 'DatePicker / DateRangePicker',
+      stacked: true,
+      rows: [
+        { label: copy.holidays, cells: [<HolidayPicker key="holidays" copy={copy} />] },
+        { label: copy.prices, cells: [<PriceRangePicker key="prices" copy={copy} />] },
+      ],
     },
   ],
   emptystate: (copy) => [

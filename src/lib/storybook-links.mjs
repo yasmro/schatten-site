@@ -14,19 +14,26 @@ export const STORYBOOK_ORIGIN = 'https://yasmro.github.io/schatten/storybook/'
  * slug is just the lowercased name.
  *
  * @param {string} name - component name, e.g. "Button", "DatePicker"
- * @param {'lv1' | 'lv2'} level
+ * Backdrop is outside `Components/`: its stories are under `Tokens/Backdrop`,
+ * with no autodocs page, so it links to the story of the moving background.
+ *
+ * @param {string} name - component name, e.g. "Button", "DatePicker"
+ * @param {'lv1' | 'lv2' | 'backdrop'} level
  * @returns {string}
  */
 export function storybookDocsId(name, level) {
-  return `components-${level}-${name.toLowerCase()}--docs`
+  return level === 'backdrop'
+    ? 'tokens-backdrop--motion-soft'
+    : `components-${level}-${name.toLowerCase()}--docs`
 }
 
 /**
  * Autodocs URL for a component.
  * @param {string} name
- * @param {'lv1' | 'lv2'} level
+ * @param {'lv1' | 'lv2' | 'backdrop'} level
  * @returns {string}
  */
 export function storybookDocsUrl(name, level) {
-  return `${STORYBOOK_ORIGIN}?path=/docs/${storybookDocsId(name, level)}`
+  const view = level === 'backdrop' ? 'story' : 'docs'
+  return `${STORYBOOK_ORIGIN}?path=/${view}/${storybookDocsId(name, level)}`
 }

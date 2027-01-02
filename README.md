@@ -14,7 +14,8 @@ Published at https://yasmro.github.io/schatten-site/.
 
 The site has no workspace link to the library source. It installs `@yasmro/schatten` from
 npm like any consumer, so it can only describe what is published. The `/components` list is
-generated at build time from the package's per-component CSS subpaths, `/foundations` from its
+generated at build time from the package's per-component CSS subpaths (plus `Backdrop`, which has a
+subpath of its own), `/foundations` from its
 token manifest and token CSS, and the version badge is the installed package version. A component
 without a guide (`src/i18n/guides.ts`) and demo (`src/components/ComponentDemo.tsx`), or a semantic
 colour or colour scale without an entry in `src/i18n/foundations.ts`, fails the build, so a library

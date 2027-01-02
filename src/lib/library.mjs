@@ -10,6 +10,8 @@ import { dirname, join } from 'node:path'
 
 const require = createRequire(import.meta.url)
 
+/** @typedef {'lv1' | 'lv2' | 'backdrop'} Level */
+
 /** Absolute path of the installed package's `dist/`. */
 export function distDir() {
   // `./schatten.css` is an unconditional export, so require.resolve sees it
@@ -55,7 +57,11 @@ export function libraryVersion() {
  *   back its display name (`DropdownMenu`) and its level. `Toast` is imperative
  *   and exports `toast`, so a lowercase-only match is capitalised.
  *
- * @returns {Promise<Array<{ slug: string, name: string, level: 'lv1' | 'lv2' }>>}
+ * A component on a subpath of its own, `@yasmro/schatten/backdrop`, is listed as
+ * well. It is in neither namespace and has no `css/<slug>.css` (its styles are in
+ * `schatten.css`), so its `level` is the name of its source directory.
+ *
+ * @returns {Promise<Array<{ slug: string, name: string, level: Level }>>}
  */
 export async function listComponents() {
   const slugs = readdirSync(join(distDir(), 'css'))
@@ -68,18 +74,27 @@ export async function listComponents() {
     lv2: Object.keys(await import('@yasmro/schatten/components/lv2')),
   })
 
-  return slugs.map((slug) => {
+  const styled = slugs.map((slug) => {
     for (const level of /** @type {const} */ (['lv1', 'lv2'])) {
       const matches = levels[level].filter((k) => k.toLowerCase() === slug)
       const name =
         matches.find((k) => /^[A-Z]/.test(k)) ??
         (matches[0] ? matches[0][0].toUpperCase() + matches[0].slice(1) : null)
-      if (name) return { slug, name, level }
+      if (name) return { slug, name, level: /** @type {Level} */ (level) }
     }
     throw new Error(
       `@yasmro/schatten ships css/${slug}.css but exports no matching lv1 / lv2 component — the package layout changed; update src/lib/library.mjs`,
     )
   })
+
+  return [...styled, ...subpathComponents()].sort((a, b) => a.slug.localeCompare(b.slug, 'en'))
+}
+
+/** @returns {Array<{ slug: string, name: string, level: Level }>} */
+function subpathComponents() {
+  return existsSync(join(distDir(), 'backdrop', 'index.js'))
+    ? [{ slug: 'backdrop', name: 'Backdrop', level: 'backdrop' }]
+    : []
 }
 
 /**
@@ -87,11 +102,12 @@ export async function listComponents() {
  * release, so the code matches the version the page describes.
  *
  * @param {string} name
- * @param {'lv1' | 'lv2'} level
+ * @param {Level} level
  * @returns {string}
  */
 export function componentSourceUrl(name, level) {
-  return `https://github.com/yasmro/schatten/tree/v${libraryVersion()}/src/components/${level}/${name}`
+  const path = level === 'backdrop' ? 'backdrop' : `components/${level}/${name}`
+  return `https://github.com/yasmro/schatten/tree/v${libraryVersion()}/src/${path}`
 }
 
 /**
@@ -103,10 +119,12 @@ export function componentSourceUrl(name, level) {
  * @returns {Promise<Record<string, string[]>>} token → component names, by slug
  */
 export async function tokenConsumers(tokens) {
-  const sheets = (await listComponents()).map(({ slug, name }) => ({
-    name,
-    css: readFileSync(join(distDir(), 'css', `${slug}.css`), 'utf8'),
-  }))
+  const sheets = (await listComponents())
+    .filter(({ level }) => level !== 'backdrop')
+    .map(({ slug, name }) => ({
+      name,
+      css: readFileSync(join(distDir(), 'css', `${slug}.css`), 'utf8'),
+    }))
   return Object.fromEntries(
     tokens.map((token) => [
       token,

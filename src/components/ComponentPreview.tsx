@@ -180,6 +180,15 @@ const previews: Record<string, (copy: DemoCopy) => ReactNode> = {
       <Checkbox size="sm" label={copy.notifications} />
     </div>
   ),
+  backdrop: (copy) => (
+    <div className="st-backdrop st-backdrop--vivid preview__backdrop">
+      <Card className="preview__bubble">
+        <Text as="span" size="sm">
+          {copy.backdropCard}
+        </Text>
+      </Card>
+    </div>
+  ),
   code: (copy) => (
     <Text size="sm" leading="relaxed">
       {withCode(copy.codeShort)}
