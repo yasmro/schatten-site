@@ -938,7 +938,7 @@ export const backdropPage = {
     },
     {
       className: 'st-backdrop st-backdrop--deep',
-      title: l('Deep', '濃い背景'),
+      title: l('Deep: more accent color', 'アクセントの色を増やした背景'),
       body: l(
         'The same mesh with the accent mixed in at 40%. Contrast of text on it is not guaranteed. Put text and forms on an opaque panel such as a Card.',
         '同じグラデーションに、アクセントの色を 40% 混ぜる。この上の文字のコントラストは保証されない。文字とフォームは、Card などの不透明なパネルに載せる。',
@@ -946,7 +946,7 @@ export const backdropPage = {
     },
     {
       className: 'st-backdrop st-backdrop--soft',
-      title: l('Soft', '上が淡い背景'),
+      title: l('Soft: page color at the top', '上はページの色のまま（soft）'),
       body: l(
         'The base color at the top and the colors of the season towards the bottom. <code>--color-foreground</code> and <code>--color-foreground-muted</code> keep AA contrast in the top 40% only, and only while <code>--st-backdrop-base</code> and <code>--st-backdrop-stop-*</code> are not overridden.',
         '上は下地の色で、下に向かって季節の色が現れる。<code>--color-foreground</code> と <code>--color-foreground-muted</code> が AA のコントラストを保つのは、上から40%の範囲だけで、<code>--st-backdrop-base</code> と <code>--st-backdrop-stop-*</code> を上書きしない場合に限る。',
@@ -986,7 +986,7 @@ export const backdropPage = {
     ),
     '--st-backdrop-accent': l(
       'First color mixed in, for the default and deep. Defaults to <code>--color-theme-500</code>.',
-      '標準と濃い背景に混ぜる、1つ目の色。既定は <code>--color-theme-500</code>。',
+      '標準の背景と <code>deep</code> に混ぜる、1つ目の色。既定は <code>--color-theme-500</code>。',
     ),
     '--st-backdrop-accent-2': l(
       'Second color mixed in. Follows <code>--st-backdrop-accent</code> when that is set, and is <code>--color-theme-300</code> otherwise.',
@@ -1002,7 +1002,7 @@ export const backdropPage = {
     ),
     '--st-backdrop-stop-1': l(
       'Vivid and soft: the darkest of the four colors.',
-      '鮮やかな背景と上が淡い背景の4色のうち、最も暗い色。',
+      '鮮やかな背景と <code>soft</code> の4色のうち、最も暗い色。',
     ),
     '--st-backdrop-stop-2': l('Vivid and soft: the second color.', '同じ4色の、2番目に暗い色。'),
     '--st-backdrop-stop-3': l('Vivid and soft: the third color.', '同じ4色の、3番目に暗い色。'),
